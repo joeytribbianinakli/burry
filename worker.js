@@ -102,7 +102,7 @@ export default {
         return json(acc ? await holdings(acc) : await filings());
       }
       if (url.pathname === "/spy") {
-        const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=max&interval=1d", { headers: { "User-Agent": "Mozilla/5.0" } });
+        const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=10y&interval=1d", { headers: { "User-Agent": "Mozilla/5.0" } });
         if (!r.ok) throw new Error(`Yahoo SPY HTTP ${r.status}`);
         const j = await r.json();
         const res = j.chart.result[0];
