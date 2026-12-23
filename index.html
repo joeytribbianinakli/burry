@@ -42,7 +42,7 @@ button:hover{filter:brightness(1.06)}
 .brow .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--long));border-radius:99px}
 .donutwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.legend{font-size:14px;display:grid;gap:7px;min-width:0}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;margin:14px 0 10px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;margin:0 0 10px}
 .filters>*{min-width:0;width:100%}
 @media(max-width:820px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
 .toolbar{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:10px 0 12px;box-shadow:var(--shadow)}
@@ -77,7 +77,7 @@ button:hover{filter:brightness(1.06)}
 .workerbar input{flex:1 1 280px;min-width:0}.workerbar .setup{flex:1 1 100%;font-size:13.5px;color:var(--mut);margin:0}
 .f13controls{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.f13controls label{font-weight:680;font-size:14px}
 .f13controls select{flex:1 1 280px;min-width:0}#f13meta{font-size:14px;color:var(--mut);margin:10px 0}#f13meta b{color:var(--ink)}
-.f13card .tk{font-size:16.5px}.err{border-color:var(--short);color:var(--ink);text-align:left}.err b{color:var(--short)}
+.f13card .tk{font-size:16.5px}.err{border-color:var(--short);color:var(--ink);text-align:left}.err b{color:var(--short)}.err .diag{margin-top:10px;font-size:13px;color:var(--mut);display:grid;gap:6px}.err .diag code{word-break:break-all;color:var(--ink)}.err .diag a{color:var(--accent,#4da3ff);font-weight:680}
 code{background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
 @media(max-width:560px){.f13fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f13fields .field:last-child{grid-column:1/-1}.wrap{padding:16px 12px 48px}}
 .src{font-size:12.5px;color:var(--mut);margin:10px 0 0;overflow-wrap:anywhere}
@@ -175,7 +175,12 @@ details.spy-help summary{cursor:pointer;font-weight:700}
 details.spy-help pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.5}
 @media(max-width:560px){.warn-item{padding:16px 15px 14px}.warn-scores{gap:9px}.warn-score .wv{font-size:17px}.warn-score .wl{font-size:12px}.warn-head{padding-left:12px}}
 .fold{margin:10px 0}
-.fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--mut);background:var(--chip);border-radius:99px;padding:5px 12px;user-select:none}
+.fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--mut);padding:6px 2px;user-select:none}
+.fold>summary:focus-visible,details.section-fold>summary:focus-visible,details.pos-group>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+#setupFold{margin:14px 0 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#setupFold>summary{display:flex;width:100%;box-sizing:border-box;padding:12px 2px;font-size:14px;color:var(--ink)}
+#setupFold>summary::after{margin-left:auto}
+#setupFold .fold-body{margin:0 0 14px}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:"▾";font-size:11px;transition:transform .15s}
 .fold[open]>summary::after{transform:rotate(180deg)}
@@ -190,12 +195,15 @@ details.spy-help pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(
 .fold .workerrow label{font-weight:680;font-size:14px;color:var(--ink)}
 .fold .workerrow input{flex:1 1 260px;min-width:0}
 #bookBar{box-shadow:none;margin:0 0 12px}
-.headrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.headrow h2{margin:40px 0 6px}.headrow .fold{margin:40px 0 6px}
+.headrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:42px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.headrow h2{margin:0}.headrow .fold{margin:0 0 0 auto}.headrow .fold[open]{flex:1 1 100%;margin-left:0}
 .chartlist{max-height:196px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}
 .chartlist::-webkit-scrollbar,.warn-list::-webkit-scrollbar{width:6px}
 .chartlist::-webkit-scrollbar-thumb,.warn-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-details.section-fold{margin:34px 0 0}
+details.section-fold{margin:38px 0 0}
+details.section-fold>summary{align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+details.section-fold>summary::after,details.pos-group>summary::after{margin-left:auto;align-self:center}
+details.section-fold>summary,details.pos-group>summary{box-sizing:border-box;padding-right:6px}
 details.section-fold>summary,details.pos-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
 details.section-fold>summary::-webkit-details-marker,details.pos-group>summary::-webkit-details-marker{display:none}
 details.section-fold>summary::after,details.pos-group>summary::after{content:"▾";color:var(--mut);font-size:14px;transition:transform .15s}
@@ -204,7 +212,7 @@ details.section-fold>summary h2{margin:0}
 details.section-fold>summary .sum-note{color:var(--mut);font-size:13px;font-weight:550}
 details.section-fold .grid{margin-top:12px}
 details.pos-group{margin:14px 0}
-details.pos-group>summary{padding:10px 2px;font-size:18px;font-weight:760;letter-spacing:-.01em}
+details.pos-group>summary{padding:10px 2px;font-size:18px;font-weight:760;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
 details.pos-group>summary .gcount{color:var(--mut);font-weight:550;font-size:13.5px}
 details.pos-group>summary:hover{color:var(--accent)}
 .vstamp{display:inline-block;background:var(--longbg);color:var(--long);font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;vertical-align:middle}
@@ -242,7 +250,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub"><span class="vstamp">Build vDec23b</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
+<p class="sub"><span class="vstamp">Build vDec23c</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
 <p class="src section-src"><span class="book-origin">embedded fallback</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
@@ -263,11 +271,11 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 </div>
 <div class="workerrow">
 <label for="workerUrl">Cloudflare Worker URL</label>
-<input id="workerUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://burry-tracker.&lt;your-account&gt;.workers.dev" aria-label="Cloudflare Worker URL">
+<input id="workerUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://burry.joeytribbianinakli.workers.dev" placeholder="https://burry-tracker.&lt;your-account&gt;.workers.dev" aria-label="Cloudflare Worker URL">
 <button id="workerConnect" type="button">Save &amp; fetch</button>
 </div>
 <h4>Free Worker setup (one time)</h4>
-<p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → Create Worker → paste <code>worker.js</code> → Deploy → paste the <code>*.workers.dev</code> URL above. Free plan only; saved in this browser. Without it, 13F numbers stay hidden.</p>
+<p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → Create Worker → paste <code>worker.js</code> → Deploy → paste the <code>*.workers.dev</code> URL above. Free plan only; saved in this browser. Without it, 13F numbers stay hidden. Already deployed an older Worker? Paste the current <code>worker.js</code> over it and redeploy — it adds the <code>/spy</code> route SPY scores need.</p>
 <h4>Repo setup — no KV</h4>
 <p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Per position, optional <code>sourceUrl</code> (link target) and <code>tradingView</code> (e.g. <code>ASX:TPW</code>). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
 <h4>Sources &amp; honesty</h4>
@@ -312,7 +320,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <h4>How scoring works</h4>
 <p>Baseline: SPY close the day it went public. “12 mo later”: last close by the 12-month mark, else “Not yet”. “Worst in 12 mo”: lowest close in that window. “SPY since”: latest fetched close vs baseline. Price only, no dividends. This scores the market move, not his profit.</p>
 <h4>SPY scores not loading?</h4>
-<p>Add this route to <code>worker.js</code> beside <code>/13f</code> and <code>/feed</code>, redeploy. Free plan, no KV.</p>
+<p>Your deployed Worker may predate the <code>/spy</code> route. Replace its code with the current <code>worker.js</code> (it includes <code>/spy</code> beside <code>/13f</code> and <code>/feed</code>) and redeploy — or add just this route. Free plan, no KV. Until then the page falls back to Stooq direct, which browsers usually block.</p>
 <pre>// inside your Worker's fetch handler, before the 404:
 if (url.pathname === "/spy") {
   const r = await fetch("https://stooq.com/q/d/l/?s=spy.us&amp;i=d");
@@ -1035,18 +1043,25 @@ renderWarnings();
 // 13F: fetched live from EDGAR via the user's free Cloudflare Worker. No hardcoded rows.
 var workerInput=document.getElementById("workerUrl"),f13Select=document.getElementById("f13Select"),f13Meta=document.getElementById("f13meta"),f13Rows=document.getElementById("f13rows");
 var filingsCache=[];
-try{workerInput.value=localStorage.getItem("burryTrackerWorkerUrl")||""}catch(e){}
+var DEFAULT_WORKER="https://burry.joeytribbianinakli.workers.dev";try{workerInput.value=localStorage.getItem("burryTrackerWorkerUrl")||DEFAULT_WORKER}catch(e){workerInput.value=DEFAULT_WORKER}
 function workerBase(){var v=(workerInput.value||"").trim();if(!v)return "";
 if(!/^https?:\/\//i.test(v))v="https://"+v;
 try{var u=new URL(v);if(u.protocol!=="https:"&&u.protocol!=="http:")return "";
-u.pathname=u.pathname.replace(/\/(13f|feed|spy)\/?$/,"").replace(/\/+$/,"");u.search="";u.hash="";
-return u.origin+u.pathname}catch(e){return ""}}
+var path=u.pathname.replace(/\/(13f|feed|spy)\/?$/,"").replace(/\/+$/,"");
+return u.origin+path}catch(e){return ""}}
 function saveWorker(){var b=workerBase();try{if(b)localStorage.setItem("burryTrackerWorkerUrl",b);else localStorage.removeItem("burryTrackerWorkerUrl")}catch(e){}return b}
 function fmtNum(n){return Number(n||0).toLocaleString("en-US")}
 function fmtUSD(n){return "$"+fmtNum(Math.round(Number(n||0)))}
 function fmtWhen(iso){var d=new Date(iso);return isNaN(d)?esc(iso):d.toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}
-function f13Error(title,detail){f13State=null;f13Rows.className="";f13Rows.innerHTML='<div class="empty err"><b>'+esc(title)+'</b> '+esc(detail)+'</div>'}
-function fetchJSON(url){return fetch(url,{cache:"no-store"}).then(function(r){return r.json().catch(function(){throw new Error("Worker returned non-JSON (HTTP "+r.status+")")}).then(function(d){if(!r.ok||d.ok===false)throw new Error(d.error||("HTTP "+r.status));return d})})}
+function errText(e){if(!e)return "";var t=(e.name?e.name+": ":"")+(e.message||String(e));if(e.status)t+=" (HTTP "+e.status+")";return t}
+function f13Error(title,detail,diag){f13State=null;f13Rows.className="";var h='<div class="empty err"><b>'+esc(title)+'</b> '+esc(detail);
+if(diag){h+='<div class="diag">';
+if(diag.url)h+='<div>Tried: <code>'+esc(diag.url)+'</code></div>';
+if(diag.error)h+='<div>Error: <code>'+esc(errText(diag.error))+'</code></div>';
+var base=workerBase();if(base)h+='<div><a href="'+esc(base+"/13f")+'" target="_blank" rel="noopener">Test Worker \u2197</a> opens <code>'+esc(base+"/13f")+'</code> in a new tab — if that shows JSON, the Worker is fine and something in this page/browser is blocking the fetch.</div>';
+h+='</div>'}
+f13Rows.innerHTML=h+'</div>'}
+function fetchJSON(url){return fetch(url,{cache:"no-store"}).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(x){var er=new Error("Worker returned non-JSON: "+t.slice(0,160));er.status=r.status;throw er}if(!r.ok||d.ok===false){var e2=new Error(d.error||("HTTP "+r.status));e2.status=r.status;throw e2}return d})})}
 
 var f13State=null;
 function render13F(){if(!f13State)return;var st=f13State;
@@ -1088,7 +1103,7 @@ f13Rows.innerHTML='<div class="tblwrap"><table class="pos-table"><colgroup>'
 +'</tbody></table>'+pagerHtml("f13","",info,rows.length)+'</div>'}
 function loadHoldings(accession){var base=workerBase();if(!base||!accession)return Promise.resolve(false);
 f13Meta.innerHTML="Fetching holdings…";
-return fetchJSON(base+"/13f?accession="+encodeURIComponent(accession)).then(function(d){
+var url=base+"/13f?accession="+encodeURIComponent(accession);return fetchJSON(url).then(function(d){
 var rows=(d.rows||[]).slice().sort(function(a,b){return (b.valueUSD||0)-(a.valueUSD||0)});
 var total=Number(d.totalValueUSD)||rows.reduce(function(a,r){return a+(Number(r.valueUSD)||0)},0);
 var f=filingsCache.filter(function(x){return x.accession===accession})[0]||{};
@@ -1096,14 +1111,14 @@ f13Meta.innerHTML=esc(f.form||"13F")+" · period ending <b>"+esc(f.reportDate||"
 if(!rows.length){f13Error("No holdings rows.","This filing returned an empty table.");return true}
 f13State={rows:rows,total:total,form:f.form||"13F",reportDate:f.reportDate,filingDate:f.filingDate,accession:accession,fetchedAt:d.fetchedAt};
 render13F();
-return true}).catch(function(e){console.error(e);f13Error("Holdings fetch failed.","Check the Worker URL, then Re-fetch.");return false})}
+return true}).catch(function(e){console.error(e);f13Error("Holdings fetch failed.","Check the Worker URL, then Re-fetch.",{url:url,error:e});return false})}
 function load13F(){var base=workerBase();
 if(!base){filingsCache=[];f13Select.disabled=true;f13Select.innerHTML="<option>Worker URL needed — see Setup & about ↑</option>";
 f13Meta.innerHTML="SEC EDGAR via Worker — not connected.";
 f13Error("No Worker URL yet.","Add it in Setup & about ↑ — 13F loads live from EDGAR.");return Promise.resolve(false)}
 var keep=f13Select.value;
 f13Meta.innerHTML="Fetching filing list…";
-return fetchJSON(base+"/13f").then(function(d){
+var url=base+"/13f";return fetchJSON(url).then(function(d){
 filingsCache=(d.filings||[]).slice().sort(function(a,b){return String(b.reportDate||b.filingDate).localeCompare(String(a.reportDate||a.filingDate))});
 if(!filingsCache.length)throw new Error("EDGAR returned no 13F filings for this CIK");
 f13Select.innerHTML="";filingsCache.forEach(function(f){var o=document.createElement("option");o.value=f.accession;
@@ -1112,7 +1127,7 @@ f13Select.disabled=false;
 f13Select.value=filingsCache.some(function(f){return f.accession===keep})?keep:filingsCache[0].accession;
 return loadHoldings(f13Select.value)}).catch(function(e){console.error(e);filingsCache=[];f13Select.disabled=true;f13Select.innerHTML="<option>Filing list unavailable</option>";
 f13Meta.innerHTML="SEC EDGAR via Worker — fetch failed.";
-f13Error("Could not reach Worker / EDGAR.","Check the URL ends in .workers.dev, then Re-fetch.");return false})}
+f13Error("Could not reach Worker / EDGAR.","Check the URL ends in .workers.dev, then Re-fetch.",{url:url,error:e});return false})}
 f13Select.addEventListener("change",function(){loadHoldings(f13Select.value)});
 document.getElementById("f13Refresh").addEventListener("click",function(){saveWorker();load13F()});
 renderTimeline();
@@ -1130,6 +1145,7 @@ tick=setInterval(renderStatus,30000);renderStatus();}
 function checkFeed(){var base=workerBase();var url=base?base+"/feed":"https://michaeljburry.substack.com/feed";
 return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(txt){
 var titles=[...txt.matchAll(/<title>(?:<!\[CDATA\[)?([^<\]]+)/g)].map(function(m){return m[1].trim()}).filter(Boolean);
+if(titles.length<2)throw new Error("Feed response had no posts (Worker route missing?)");
 return {ok:true,via:base?"your Worker":"direct (no Worker set)",latest:titles.length>1?titles[1]:null};
 }).catch(function(e){return {ok:false,via:base?"your Worker":"direct (no Worker set)",error:String(e.message||e)}})}
 function check(){saveWorker();var base=workerBase();

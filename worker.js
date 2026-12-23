@@ -3,6 +3,7 @@
 //   GET /13f              -> list of Scion 13F-HR filings (from SEC EDGAR submissions API)
 //   GET /13f?accession=0001649339-25-000007 -> parsed holdings of that filing (exact qty/value, % computed client-side)
 //   GET /feed             -> Michael Burry Substack RSS (proxied, for new-post detection)
+//   GET /spy              -> SPY daily closes CSV (Stooq, proxied) for warning scores
 // Deploy: Cloudflare dashboard > Workers & Pages > Create Worker > paste this file > Deploy.
 // Then paste your worker URL (https://<name>.<account>.workers.dev) into the HTML app's Worker URL field.
 const CIK = "0001649339"; // Scion Asset Management, LLC
@@ -100,6 +101,13 @@ export default {
         const acc = url.searchParams.get("accession");
         return json(acc ? await holdings(acc) : await filings());
       }
+      if (url.pathname === "/spy") {
+        const r = await cachedFetch("https://stooq.com/q/d/l/?s=spy.us&i=d", 3600);
+        if (!r.ok) throw new Error(`Stooq SPY HTTP ${r.status}`);
+        return new Response(await r.text(), {
+          headers: { ...CORS, "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+        });
+      }
       if (url.pathname === "/feed") {
         const r = await cachedFetch("https://michaeljburry.substack.com/feed", 3600);
         if (!r.ok) throw new Error(`Substack feed HTTP ${r.status}`);
@@ -110,7 +118,7 @@ export default {
       return json({
         ok: true,
         service: "burry-tracker-worker (free plan)",
-        endpoints: ["/13f", "/13f?accession=0001649339-25-000007", "/feed"],
+        endpoints: ["/13f", "/13f?accession=0001649339-25-000007", "/feed", "/spy"],
       }, 200, 60);
     } catch (e) {
       return json({ ok: false, error: String(e.message || e) }, 502, 60);
