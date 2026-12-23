@@ -33,10 +33,12 @@ button:hover{filter:brightness(1.06)}
 .kpi .n{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em}
 .kpi:nth-child(1) .n{color:var(--long)}.kpi:nth-child(2) .n{color:var(--short)}.kpi:nth-child(3) .n{color:var(--watch)}
 .kpi .l{color:var(--mut);font-size:12.5px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
-.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
-.brow .track{grid-column:1/-1;height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 72px 26px;align-items:center;gap:10px;font-size:13.5px;margin:5px 0;font-variant-numeric:tabular-nums}
+.brow .blabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow b{text-align:right}
+.brow .track{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
 .brow .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--long));border-radius:99px}
 .donutwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.legend{font-size:14px;display:grid;gap:7px;min-width:0}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
@@ -97,30 +99,30 @@ code{background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em;ov
 .tblwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 table.pos-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;font-variant-numeric:tabular-nums}
 .pos-table th{text-align:left;font-size:11px;font-weight:780;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--thead);padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.pos-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;min-width:0}
+.pos-table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;min-width:0}
 .pos-table tbody tr:nth-child(even){background:var(--zebra)}
 .pos-table tbody tr:hover{background:var(--hover)}
 .pos-table tbody tr:last-child td{border-bottom:0}
 .pos-table .tkcell{font-weight:800;letter-spacing:.01em}
 .pos-table .coname{font-weight:650}
 .cellmeta{display:none;color:var(--mut);font-size:11.5px;line-height:1.35;margin-top:2px}
-.cellnote{display:block;color:var(--mut);font-size:12px;line-height:1.4;margin-top:2px}
+.cellnote{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12px;line-height:1.4;margin-top:2px}
 .wt-mobile{display:none;color:var(--mut);font-size:11.5px;line-height:1.35;margin-top:3px}
 .meta-type{display:none}
 .h-short{display:none}
 .srcpill{display:inline-block;background:var(--chip);color:var(--mut);border-radius:8px;padding:4px 7px;font-size:11.5px;line-height:1.35;overflow-wrap:anywhere}
 .srcpill b{color:var(--accent);font-weight:760}
 .srcpill.single b{color:var(--watch)}
-.wtwords{display:inline-block;background:var(--longbg);color:var(--long);font-weight:760;border-radius:8px;padding:3px 8px;line-height:1.35}
+.wtwords{display:inline-block;white-space:nowrap;background:var(--longbg);color:var(--long);font-weight:760;font-size:12.5px;border-radius:8px;padding:3px 8px;line-height:1.35}
 .wtsub{display:block;color:var(--mut);font-size:11.5px;font-weight:500;margin-top:3px;line-height:1.35}
 .pos-table .num{font-weight:620}
 .pos-table .num .sub2{display:block;color:var(--mut);font-size:11.5px;font-weight:500;line-height:1.35;margin-top:2px}
-col.c-ticker{width:8%}col.c-company{width:17%}col.c-dir{width:9%}col.c-country{width:11%}col.c-sector{width:12%}col.c-type{width:9%}col.c-qty{width:9%}col.c-weight{width:9%}col.c-source{width:16%}
+col.c-ticker{width:8%}col.c-company{width:19%}col.c-dir{width:8%}col.c-country{width:11%}col.c-sector{width:11%}col.c-type{width:10%}col.c-qty{width:16%}col.c-source{width:17%}
 col.f-issuer{width:24%}col.f-type{width:13%}col.f-qty{width:15%}col.f-value{width:15%}col.f-weight{width:12%}col.f-source{width:21%}
 @media(max-width:899px){
 .c-country,.c-sector{display:none}
 .cellmeta{display:block}
-col.c-ticker{width:9%}col.c-company{width:25%}col.c-dir{width:11%}col.c-type{width:11%}col.c-qty{width:11%}col.c-weight{width:11%}col.c-source{width:22%}
+col.c-ticker{width:9%}col.c-company{width:26%}col.c-dir{width:11%}col.c-type{width:12%}col.c-qty{width:19%}col.c-source{width:23%}
 }
 @media(max-width:699px){
 table.pos-table{font-size:12px}
@@ -132,6 +134,7 @@ table.pos-table{font-size:12px}
 .wt-mobile{display:block}
 .cellnote{display:none}
 .pos-table .badge{font-size:10.5px;padding:2px 6px;white-space:normal;text-align:center}
+.wtwords{white-space:normal;font-size:11px;padding:2px 6px}
 .srcpill{font-size:10.5px;padding:3px 5px}
 col.c-ticker{width:13%}col.c-company{width:30%}col.c-dir{width:15%}col.c-qty{width:19%}col.c-source{width:23%}
 col.f-issuer{width:32%}col.f-qty{width:18%}col.f-value{width:24%}col.f-source{width:26%}
@@ -152,7 +155,7 @@ col.f-issuer{width:32%}col.f-qty{width:18%}col.f-value{width:24%}col.f-source{wi
 .warn-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .warn-summary span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13.5px;color:var(--mut);box-shadow:var(--shadow)}
 .warn-summary b{color:var(--ink);font-variant-numeric:tabular-nums}
-.warn-list{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.warn-list{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow-y:auto;max-height:760px;scrollbar-width:thin;box-shadow:var(--shadow)}
 .warn-item{padding:19px 20px 17px;border-bottom:1px solid var(--line)}
 .warn-item:last-child{border-bottom:0}
 .warn-date{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut);font-size:14px;letter-spacing:.02em}
@@ -193,12 +196,29 @@ details.spy-help pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(
 #bookBar{box-shadow:none;margin:0 0 12px}
 .headrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .headrow h2{margin:40px 0 6px}.headrow .fold{margin:40px 0 6px}
+.chartlist{max-height:196px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}
+.chartlist::-webkit-scrollbar,.warn-list::-webkit-scrollbar{width:6px}
+.chartlist::-webkit-scrollbar-thumb,.warn-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+details.section-fold{margin:34px 0 0}
+details.section-fold>summary,details.pos-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
+details.section-fold>summary::-webkit-details-marker,details.pos-group>summary::-webkit-details-marker{display:none}
+details.section-fold>summary::after,details.pos-group>summary::after{content:"▾";color:var(--mut);font-size:14px;transition:transform .15s}
+details.section-fold:not([open])>summary::after,details.pos-group:not([open])>summary::after{transform:rotate(-90deg)}
+details.section-fold>summary h2{margin:0}
+details.section-fold>summary .sum-note{color:var(--mut);font-size:13px;font-weight:550}
+details.section-fold .grid{margin-top:12px}
+details.pos-group{margin:14px 0}
+details.pos-group>summary{padding:10px 2px;font-size:18px;font-weight:760;letter-spacing:-.01em}
+details.pos-group>summary .gcount{color:var(--mut);font-weight:550;font-size:13.5px}
+details.pos-group>summary:hover{color:var(--accent)}
+.vstamp{display:inline-block;background:var(--longbg);color:var(--long);font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;vertical-align:middle}
+.qtyline{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.toolbar{position:static}.themebtn{display:none}}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub">Snapshot <b class="snap-label">December 22, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
+<p class="sub"><span class="vstamp">Build vDec23</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
 <p class="src section-src"><span class="book-origin">embedded fallback</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
@@ -227,26 +247,27 @@ details.spy-help pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(
 <h4>Repo setup — no KV</h4>
 <p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
 <h4>Sources &amp; honesty</h4>
-<ul><li>Numbers only if the source published them — otherwise “Not disclosed in source”.</li><li>Every row/card names its source; single-source items are labelled.</li><li>Book + warnings load from <code>data/book.json</code>; embedded fallback is labelled.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
+<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row/card names its source; single-source items are labelled.</li><li>Book + warnings load from <code>data/book.json</code>; embedded fallback is labelled.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
 </div></details>
 
 <section class="kpis" id="kpis"></section>
 
-<div class="headrow"><h2>Shape of the book</h2><details class="fold"><summary>How to read</summary><div class="fold-body"><p id="shapeNote">Active longs + shorts only.</p><p>Counts of positions, not dollars. Source: position count.</p></div></details></div>
+<details class="section-fold" id="shapeFold"><summary><h2>Shape of the book</h2><span class="sum-note" id="shapeSummary">counts, not $</span></summary>
+<p class="small" id="shapeNote" style="margin:8px 0 0">Active longs + shorts only.</p>
 <section class="grid">
-<div class="card"><h3>By direction</h3><div class="donutwrap"><svg id="donut" width="150" height="150" viewBox="0 0 42 42" role="img" aria-label="Donut chart of longs versus shorts"></svg><div class="legend" id="donutLegend"></div></div></div>
-<div class="card"><h3>By country / listing</h3><div id="chartCountry"></div></div>
-<div class="card"><h3>By sector</h3><div id="chartSector"></div></div>
-<div class="card"><h3>By instrument type</h3><div id="chartType"></div></div>
-</section>
+<div class="card"><h3>Direction</h3><div class="donutwrap"><svg id="donut" width="130" height="130" viewBox="0 0 42 42" role="img" aria-label="Donut chart of longs versus shorts"></svg><div class="legend" id="donutLegend"></div></div></div>
+<div class="card"><h3>Country</h3><div class="chartlist" id="chartCountry"></div></div>
+<div class="card"><h3>Sector</h3><div class="chartlist" id="chartSector"></div></div>
+<div class="card"><h3>Type</h3><div class="chartlist" id="chartType"></div></div>
+</section></details>
 
-<div class="headrow"><h2>Positions</h2><details class="fold"><summary>Weight: his words, not %</summary><div class="fold-body"><p>Current book: no share counts, no % weights — he never publishes them. Where he stated relative size in words, the Weight field shows exactly that, dated. Everything else: “Not disclosed in source”.</p><p id="sizeNote"></p><p>True % weights exist only in the old 13F below, computed from filed values — and even those are distorted, because options are reported at the value of the underlying shares, not what he paid.</p></div></details></div>
+<div class="headrow"><h2>Positions</h2><details class="fold"><summary>Weight: Dec 7 bands</summary><div class="fold-body"><p>No share counts, no exact %. Weight = his Dec 7 bands + tier, where stated. Else: “Not disclosed”.</p><p id="sizeNote"></p><p>Exact % only in the old 13F, from filed values (options at underlying value, not premium).</p></div></details></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Search ticker, company or notes…" aria-label="Search ticker, company or notes">
 <select id="fCountry" aria-label="Filter by country"></select>
 <select id="fSector" aria-label="Filter by sector"></select>
 <select id="fType" aria-label="Filter by instrument type"></select>
-<select id="sortBy" aria-label="Sort positions"><option value="default">Sort: Default</option><option value="stated">Sort: By stated size</option></select>
+<select id="sortBy" aria-label="Sort positions"><option value="default">Sort: Largest first</option><option value="az">Sort: A–Z</option></select>
 <select id="groupBy" aria-label="Group by"><option value="direction">Group: Direction</option><option value="country">Group: Country</option><option value="sector">Group: Sector</option><option value="type">Group: Instrument type</option><option value="none">No grouping</option></select>
 </div>
 <div class="toolbar">
@@ -306,74 +327,76 @@ if (url.pathname === "/spy") {
 <div class="rows" id="f13rows"></div>
 
 
-<div class="headrow"><h2 id="changesHeading">Latest changes · <span class="snap-label">December 22, 2026</span></h2><details class="fold"><summary>Sources</summary><div class="fold-body"><p id="changesSrc"><b>Source:</b> dated on each entry; single-source items are labelled.</p></div></details></div>
+<div class="headrow"><h2 id="changesHeading">Latest changes · <span class="snap-label">December 23, 2026</span></h2><details class="fold"><summary>Sources</summary><div class="fold-body"><p id="changesSrc"><b>Source:</b> dated on each entry; single-source items are labelled.</p></div></details></div>
 <ol class="tl" id="timeline"></ol>
 
-<details class="fold" style="margin-top:42px"><summary>Caveats &amp; sources</summary><div class="fold-body"><ul><li>Self-disclosed, not filed — the book can go stale any day.</li><li>Current book: no quantities or % weights published — only his words where stated; none invented. % weights exist only in the 13F, from filed values.</li><li id="caveatSingle">Single-source items are labelled.</li><li id="caveatUnnamed">Unnamed means unnamed.</li><li>13F is history; option values are underlying shares, not premium.</li><li>Orders ≠ positions. Educational only, not advice.</li></ul>
+<details class="fold" style="margin-top:42px"><summary>Caveats &amp; sources</summary><div class="fold-body"><ul><li>Self-disclosed, not filed — the book can go stale any day.</li><li>Current book: no quantities or % weights published — only his words where stated; none invented. % weights exist only in the 13F, from filed values.</li><li id="caveatSingle">Single-source items are labelled.</li><li id="caveatUnnamed">Japanese longs named Dec 22; sizes not disclosed.</li><li>13F is history; option values are underlying shares, not premium.</li><li>Orders ≠ positions. Educational only, not advice.</li></ul>
 <p style="margin-top:10px"><b>Sources:</b> <a href="https://michaeljburry.substack.com/" target="_blank" rel="noopener">Cassandra Unchained</a> · SEC EDGAR · Stooq SPY.</p></div></details>
 </main>
 <script>
 // ticker, name, direction, country, sector, type, note, weight(optional)
 var P=[
-["MELI","MercadoLibre","Long","Latin America · US-listed","Consumer Discretionary","Common","Largest (his words, Nov 25). E-commerce / fintech. Added Dec 21."],
-["TPW.AX","Temple & Webster","Long","Australia","Consumer Discretionary","Common","Largest (his words, Nov 25). Online furniture / homewares retail."],
-["ADBE","Adobe","Long","United States","Technology","Common","Top-4 (his words, Dec 8–9). Added Dec 16."],
-["BKNG","Booking Holdings","Long","United States","Consumer Discretionary","Common","New full long Dec 9; added Dec 16. Online travel."],
-["BIRK","Birkenstock","Long","Germany · US-listed","Consumer Discretionary","Common","Top position (his words, Dec 22; top-5 Dec 8–9). Footwear. Added Dec 16, 21 & 22."],
-["LULU","Lululemon","Long","Canada · US-listed","Consumer Discretionary","Common","Athletic apparel. Added Dec 16, 21 & 22."],
-["DECK","Deckers Outdoor","Long","United States","Consumer Discretionary","Common","Footwear (UGG, Hoka). Added Dec 16."],
-["BBW","Build-A-Bear Workshop","Long","United States","Consumer Discretionary","Common","Added Dec 16 & 21."],
+["MELI","MercadoLibre","Long","Latin America · US-listed","Consumer","Common","E-commerce / fintech. Added Dec 21."],
+["TPW.AX","Temple & Webster","Long","Australia","Consumer","Common","Online furniture retail."],
+["ADBE","Adobe","Long","United States","Technology","Common","Added Dec 16."],
+["BKNG","Booking Holdings","Long","United States","Consumer","Common","New full long Dec 9; added Dec 16. Online travel."],
+["BIRK","Birkenstock","Long","Germany · US-listed","Consumer","Common","Footwear. Added Dec 16, 21, 22."],
+["LULU","Lululemon","Long","Canada · US-listed","Consumer","Common","Athletic apparel. Added Dec 16, 21 & 22."],
+["DECK","Deckers Outdoor","Long","United States","Consumer","Common","Footwear (UGG, Hoka). Added Dec 16."],
+["BBW","Build-A-Bear Workshop","Long","United States","Consumer","Common","Added Dec 16 & 21."],
 ["PYPL","PayPal","Long","United States","Financials","Common","Bought more Dec 22 — single-source, unverified."],
 ["FISV","Fiserv","Long","United States","Financials","Common","Payments / bank tech. Added Dec 21."],
 ["SLM","Sallie Mae","Long","United States","Financials","Common","New Dec 8. Student loans."],
 ["INTU","Intuit","Long","United States","Technology","Common","New Dec 8. Tax / accounting software."],
 ["MOH","Molina Healthcare","Long","United States","Healthcare","Common","Managed care / Medicaid insurer."],
 ["ZTS","Zoetis","Long","United States","Healthcare","Common + calls","Animal health. Shares plus call options."],
-["SFM","Sprouts Farmers Market","Long","United States","Consumer Staples","Common","Natural / organic grocer. Added Dec 16."],
+["SFM","Sprouts Farmers Market","Long","United States","Consumer","Common","Natural / organic grocer. Added Dec 16."],
 ["FNMA","Fannie Mae","Long","United States","Financials","Common","Dec 16 swap into common; added Dec 21."],
 ["FMCC","Freddie Mac","Long","United States","Financials","Common + preferred","Common added Dec 16 & 21, plus remaining junior preferred."],
 ["QXO","QXO","Long","United States","Industrials","Common","Building-products distribution."],
 ["ERO","Ero Copper","Long","Canada","Materials","Common","Copper miner."],
-["JD","JD.com","Long","China · HK-listed","Consumer Discretionary","Common + calls","Largest (his words, Nov 25); largest HK holding (Dec 14). Shares + calls to 2029; IV15 $26.12. Bought more Dec 14 & 22."],
+["JD","JD.com","Long","China · HK-listed","Consumer","Common + calls","Shares + calls to 2029. Added Dec 14, 22."],
 ["0700.HK","Tencent","Long","China · HK-listed","Communication","Common","Social, gaming & fintech giant."],
-["3690.HK","Meituan","Long","China · HK-listed","Consumer Discretionary","Common","Food delivery / local services. IV15 HK$75.66."],
+["3690.HK","Meituan","Long","China · HK-listed","Consumer","Common","Food delivery / local services. IV15 HK$75.66."],
 ["2618.HK","JD Logistics","Long","China · HK-listed","Industrials","Common","New Dec 14."],
-["1910.HK","Samsonite","Long","China · HK-listed","Consumer Discretionary","Common","New Dec 14. Luggage."],
-["6862.HK","Haidilao","Long","China · HK-listed","Consumer Discretionary","Common","Hot-pot restaurant chain. Added Dec 14."],
-["—","3 Japanese stocks (unnamed)","Long","Japan","Unknown","Common","Bought by Dec 22; names paywalled, also held by Pomerium Capital. Never guessed.",3],
+["1910.HK","Samsonite","Long","China · HK-listed","Consumer","Common","New Dec 14. Luggage."],
+["6862.HK","Haidilao","Long","China · HK-listed","Consumer","Common","Hot-pot restaurant chain. Added Dec 14."],
+["3496.T","Azoom","Long","Japan","Technology","Common","Japanese long, named Dec 22. Size not disclosed."],
+["5842.T","Integral Corp","Long","Japan","Financials","Common","Japanese long, named Dec 22. Size not disclosed."],
+["4480.T","Medley","Long","Japan","Healthcare","Common","Japanese long, named Dec 22. Size not disclosed."],
 ["PLTR","Palantir","Short","United States","Technology","Common","Re-entered short ~$208 on Dec 21 (puts too expensive)."],
 ["PANW","Palo Alto Networks","Short","United States","Technology","Common","Short since Dec 1; added Dec 21. Cybersecurity."],
 ["CRWD","CrowdStrike","Short","United States","Technology","Common","Short since Dec 8; added Dec 21. Cybersecurity."],
 ["CRBG","Corebridge Financial","Short","United States","Financials","Common","New short Dec 14; added Dec 21. Life insurer / annuities."],
-["COST","Costco","Short","United States","Consumer Staples","Common","'Generals' short, Nov 25/27."],
+["COST","Costco","Short","United States","Consumer","Common","'Generals' short, Nov 25/27."],
 ["AAPL","Apple","Short","United States","Technology","Common + puts","'Generals' short Nov 25/27, plus far-OTM puts to summer 2027."],
 ["APO","Apollo Global","Short","United States","Financials","Common + puts","'Generals' short; added Dec 21. Puts to early 2029."],
 ["CTAS","Cintas","Short","United States","Industrials","Common","'Generals' short, Nov 25/27."],
 ["JPM","JPMorgan Chase","Short","United States","Financials","Common","'Generals' short, Nov 25/27."],
 ["GE","GE Aerospace","Short","United States","Industrials","Common","'Generals' short, Nov 25/27."],
-["KO","Coca-Cola","Short","United States","Consumer Staples","Common","'Generals' short, Nov 25/27."],
+["KO","Coca-Cola","Short","United States","Consumer","Common","'Generals' short, Nov 25/27."],
 ["ARES","Ares Management","Short","United States","Financials","Common","'Generals' short, Nov 25/27."],
 ["MS","Morgan Stanley","Short","United States","Financials","Common + puts","'Generals' short; added Dec 21. Puts to early 2029."],
 ["WCN","Waste Connections","Short","United States","Industrials","Common","'Generals' short; added Dec 21."],
 ["MET","MetLife","Short","United States","Financials","Puts","Put options only."],
-["WMT","Walmart","Order not filled","United States","Consumer Staples","Common (short order)","Short order placed, not executed — not a position."],
+["WMT","Walmart","Order not filled","United States","Consumer","Common (short order)","Short order placed, not executed — not a position."],
 ["LLY","Eli Lilly","Order not filled","United States","Healthcare","Common (short order)","Short order placed, not executed — not a position."],
-["1913.HK","Prada","Watch","Italy · HK-listed","Consumer Discretionary","Common","Watch-only, no entry."],
-["LVMH","LVMH","Watch","France","Consumer Discretionary","Common","Tempted in the mid-€300s; no entry."],
+["1913.HK","Prada","Watch","Italy · HK-listed","Consumer","Common","Watch-only, no entry."],
+["LVMH","LVMH","Watch","France","Consumer","Common","Tempted in the mid-€300s; no entry."],
 ["NVDA","Nvidia","Watch","United States","Technology","No position","No position Dec 21. Re-short interest near $200."],
 ["—","Anthropic (private)","Watch","United States · private","Technology","Private short (not opened)","Short 'getting close', not opened — single-source."],
 ["NVDA","Nvidia","Closed","United States","Technology","Puts + LEAP calls","Puts closed Dec 15; LEAP calls sold Dec 21. Now flat."],
-["BYD","BYD","Closed","China","Consumer Discretionary","Common","Closed Dec 8 (tax-loss)."],
+["BYD","BYD","Closed","China","Consumer","Common","Closed Dec 8 (tax-loss)."],
 ["Xiaomi","Xiaomi","Closed","China · HK-listed","Technology","Common","Closed; not held."],
-["BABA","Alibaba","Closed","China","Consumer Discretionary","Common","Closed."],
+["BABA","Alibaba","Closed","China","Consumer","Common","Closed."],
 ["VEEV","Veeva Systems","Closed","United States","Healthcare","Common","Closed."],
 ["HCA","HCA Healthcare","Closed","United States","Healthcare","Common","Closed."],
 ["GOOG","Alphabet","Closed","United States","Communication","Common","Closed."],
-["NDX","Nasdaq-100 index","Closed","United States","Index","Puts","Index puts closed."],
-["SMH","VanEck Semiconductor ETF","Closed","United States","Index","Puts","ETF puts closed."]
+["NDX","Nasdaq-100 index","Closed","United States","Other","Puts","Index puts closed."],
+["SMH","VanEck Semiconductor ETF","Closed","United States","Other","Puts","ETF puts closed."]
 ];
 var TL=[
-["Dec 22","Bought more BIRK, LULU, JD.com and (single-source) PYPL. Now owns 3 Japanese stocks, names paywalled.","Burry Substack disclosure, Dec 22, 2026; PYPL via Stocktwits report — single-source"],
+["Dec 22","Bought more BIRK, LULU, JD.com and (single-source) PYPL. Japanese longs named: Azoom (3496.T), Integral Corp (5842.T), Medley (4480.T).","Burry Substack, Dec 22, 2026; Japanese names via TTM Financial + Cointime, Dec 22, 2026"],
 ["Dec 21","Re-entered PLTR short ~$208; sold NVDA LEAP calls (now no NVDA position). Added shorts PANW, CRWD, WCN, MS, APO, CRBG; added longs BBW, BIRK, MELI, LULU, FNMA, FMCC, FISV.","Burry Substack Trading Post, Dec 21, 2026"],
 ["Dec 16","Closed final NVDA puts Dec 15 and bought far-OTM NVDA LEAP calls (2028/29 hedge). Swapped part of Freddie junior preferred into Fannie/Freddie common. Modest adds: DECK, ADBE, BIRK, SFM, BKNG, LULU, BBW.","Burry Substack Trading Post, Dec 16, 2026"],
 ["Dec 14","New short CRBG. New longs JD Logistics & Samsonite; added JD.com and Haidilao. Prada / LVMH watch-only.","Burry Substack disclosure, Dec 14, 2026"],
@@ -385,22 +408,26 @@ var EMBEDDED_P=P, EMBEDDED_TL=TL, BOOK=null, BOOK_ORIGIN="embedded-fallback";
 var dirs=["All","Long","Short","Watch","Order not filled","Closed"], curDir="All";
 function count(f){return P.filter(f).reduce(function(a,p){return a+w(p)},0)}
 function fmtDateLabel(v){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
-if(!m)return String(v||"Not disclosed in source");
+if(!m)return String(v||"Not disclosed");
 return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}
 function fmtDateShort(v){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
 if(!m)return String(v||"");
 return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
-function renderKpis(){var snap=BOOK?BOOK.snapshotDate:"2026-12-22",yr=/^(\d{4})/.exec(String(snap||""));
+function renderKpis(){var snap=BOOK?BOOK.snapshotDate:"2026-12-23",yr=/^(\d{4})/.exec(String(snap||""));
 document.getElementById("kpis").innerHTML=[
 [count(function(p){return p[2]==="Long"}),"Long positions"],
 [count(function(p){return p[2]==="Short"}),"Short positions"],
 [count(function(p){return p[2]==="Watch"}),"On watch (no position)"],
-[BOOK&&BOOK.cash?BOOK.cash:"Not disclosed",BOOK&&BOOK.cash?(BOOK.cashNote||"Cash (last stated)"):"Cash — not disclosed in source"],
+[BOOK&&BOOK.cash?shortCash(BOOK.cash):"Not disclosed",BOOK&&BOOK.cash?"Cash (last stated)":"Cash — not disclosed"],
 [fmtDateShort(snap)||"—","Snapshot date"+(yr?" · "+yr[1]:"")]
 ].map(function(k){return '<div class="kpi"><div class="n"'+(String(k[0]).length>8?' style="font-size:21px;line-height:1.25"':"")+'>'+esc(k[0])+'</div><div class="l">'+esc(k[1])+'</div></div>'}).join("")}
-function tally(idx){var m={};P.filter(function(p){return p[2]==="Long"||p[2]==="Short"}).forEach(function(p){m[p[idx]]=(m[p[idx]]||0)+w(p)});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
-function bars(id,idx){var t=tally(idx),mx=t.length?t[0][1]:1;if(!t.length){document.getElementById(id).innerHTML='<p class="small">No active positions in source.</p>';return}document.getElementById(id).innerHTML=t.map(function(r){return '<div class="brow"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b><div class="track"><div class="fill" style="width:'+Math.round(r[1]/mx*100)+'%"></div></div></div>'}).join("")}
+function tally(idx){var m={};P.filter(function(p){return p[2]==="Long"||p[2]==="Short"}).forEach(function(p){var keys=idx===5?typeLegs(shortType(p[5],p[2])):idx===4?[broadSector(p[4])]:idx===3?[shortCountry(p[3])]:[p[idx]];keys.forEach(function(k){m[k]=(m[k]||0)+w(p)})});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(id,idx){var t=tally(idx),mx=t.length?t[0][1]:1;if(!t.length){document.getElementById(id).innerHTML='<p class="small">No active positions in source.</p>';return}document.getElementById(id).innerHTML=t.map(function(r){return '<div class="brow"><span class="blabel" title="'+esc(r[0])+'">'+esc(r[0])+'</span><div class="track"><div class="fill" style="width:'+Math.round(r[1]/mx*100)+'%"></div></div><b>'+r[1]+'</b></div>'}).join("")}
+var shapeInit=false;
 function renderCharts(){bars("chartCountry",3);bars("chartSector",4);bars("chartType",5);
+if(!shapeInit){shapeInit=true;document.getElementById("shapeFold").removeAttribute("open")}
+var ss=document.getElementById("shapeSummary");
+if(ss)ss.textContent=count(function(p){return p[2]==="Long"})+" long · "+count(function(p){return p[2]==="Short"})+" short · "+tally(4).length+" sectors · counts, not $";
 (function(){var L=count(function(p){return p[2]==="Long"}),S=count(function(p){return p[2]==="Short"}),tot=L+S,lp=L/tot*100;
 document.getElementById("donut").innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--short)" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--long)" stroke-width="6" stroke-dasharray="'+lp+' '+(100-lp)+'" transform="rotate(-90 21 21)"/>';
 document.getElementById("donutLegend").innerHTML='<span><span class="dot" style="background:var(--long)"></span>Long — <b>'+L+'</b> ('+Math.round(lp)+'%)</span><span><span class="dot" style="background:var(--short)"></span>Short — <b>'+S+'</b> ('+Math.round(100-lp)+'%)</span>';})()}
@@ -408,24 +435,36 @@ var chips=document.getElementById("dirChips");
 chips.innerHTML=dirs.map(function(d){return '<button type="button" class="chip" data-d="'+d+'" aria-pressed="'+(d==="All")+'">'+(d==="Order not filled"?"Orders":d)+'</button>'}).join("");
 chips.addEventListener("click",function(e){if(!e.target.dataset.d)return;curDir=e.target.dataset.d;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.dataset.d===curDir)});render()});
 function fill(id,idx,label){var el=document.getElementById(id),keep=el.value;
-var vals=[...new Set(P.map(function(p){return p[idx]}).filter(Boolean))].sort();
+var vals=[...new Set(P.map(function(p){return idx===4?broadSector(p[4]):idx===3?shortCountry(p[3]):p[idx]}).filter(Boolean))].sort();
 el.innerHTML='<option value="">'+label+': all</option>'+vals.map(function(v){return '<option>'+esc(v)+'</option>'}).join("");
 if(vals.indexOf(keep)>-1)el.value=keep}
-function fillFilters(){fill("fCountry",3,"Country");fill("fSector",4,"Sector");fill("fType",5,"Type")}
+function typeLegs(t){t=String(t||"Common");var legs=[];
+if(/common/i.test(t))legs.push("Common");
+if(/calls/i.test(t))legs.push("Calls");
+if(/puts/i.test(t))legs.push("Puts");
+if(/pref/i.test(t))legs.push("Preferred");
+if(t==="Order")legs.push("Order");
+if(t==="Watch")legs.push("Watch");
+return legs.length?legs:[t]}
+function fillFilters(){fill("fCountry",3,"Country");fill("fSector",4,"Sector");
+var el=document.getElementById("fType"),keep=el.value;
+var vals=["Common","Calls","Puts","Preferred","Order","Watch"].filter(function(v){return P.some(function(p){return typeLegs(p[5]).indexOf(v)>-1})});
+el.innerHTML='<option value="">Type: all</option>'+vals.map(function(v){return '<option>'+v+'</option>'}).join("");
+if(vals.indexOf(keep)>-1)el.value=keep}
 ["q","fCountry","fSector","fType","groupBy","sortBy"].forEach(function(id){document.getElementById(id).addEventListener("input",render)});
 var gIdx={direction:2,country:3,sector:4,type:5};
 // Source for every position. Dated where the disclosure date is known;
 // otherwise honestly tagged as the curated Dec 22 snapshot — never a guessed date.
-var SNAP="Burry Substack disclosures — curated snapshot, Dec 22, 2026";
-var GEN="Burry Substack 'Generals' disclosure, Nov 25/27, 2026";
+var SNAP="Burry Substack, Dec 22, 2026";
+var GEN="Burry Substack, Nov 25/27, 2026";
 var SRC={
-"MELI|Long":"Burry Substack disclosures, Nov 25 (largest) & Dec 21, 2026",
-"TPW.AX|Long":"Burry Substack disclosure, Nov 25, 2026 (largest) — curated snapshot, Dec 22, 2026",
-"ADBE|Long":"Burry Substack disclosures, Dec 8–9 (top-4) & Dec 16, 2026",
+"MELI|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
+"TPW.AX|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
+"ADBE|Long":"Burry Substack, Dec 7 (band) & Dec 8–9, 2026",
 "BKNG|Long":"Burry Substack disclosures, Dec 9 & 16, 2026",
-"BIRK|Long":"Burry Substack disclosures, Dec 8–9 (top-5), Dec 16, 21 & 22 (top position), 2026",
-"LULU|Long":"Burry Substack disclosures, Dec 16, 21 & 22, 2026",
-"DECK|Long":"Burry Substack disclosure, Dec 16, 2026",
+"BIRK|Long":"Burry Substack, Dec 7 (band) & Dec 22, 2026",
+"LULU|Long":"Burry Substack, Dec 7 (band) & Dec 16–22, 2026",
+"DECK|Long":"Burry Substack, Dec 7 (band) & Dec 16, 2026",
 "BBW|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
 "PYPL|Long":"Stocktwits report of Substack post, Dec 22, 2026 — single-source, unverified",
 "FISV|Long":"Burry Substack disclosure, Dec 21, 2026",
@@ -434,20 +473,20 @@ var SRC={
 "SFM|Long":"Burry Substack disclosure, Dec 16, 2026",
 "FNMA|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
 "FMCC|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
-"JD|Long":"Burry Substack disclosures, Nov 25 (largest), Dec 14 (largest HK holding) & Dec 22, 2026",
+"JD|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
 "3690.HK|Long":"Burry Substack disclosure, Dec 13–14, 2026",
 "2618.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
 "1910.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
 "6862.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
-"—|Long":"Burry Substack disclosure, Dec 22, 2026 — names paywalled, not disclosed in source",
+"3496.T|Long":"TTM Financial + Cointime, Dec 22, 2026","5842.T|Long":"TTM Financial + Cointime, Dec 22, 2026","4480.T|Long":"TTM Financial + Cointime, Dec 22, 2026","MOH|Long":"Burry Substack, Dec 7 (band), 2026",
 "PLTR|Short":"Burry Substack Trading Post, Dec 21, 2026",
 "PANW|Short":"Burry Substack disclosures, Dec 1 & 21, 2026",
 "CRWD|Short":"Burry Substack disclosures, Dec 8 & 21, 2026",
 "CRBG|Short":"Burry Substack disclosures, Dec 14 & 21, 2026",
 "COST|Short":GEN,"AAPL|Short":GEN,"CTAS|Short":GEN,"JPM|Short":GEN,"GE|Short":GEN,"KO|Short":GEN,"ARES|Short":GEN,
-"APO|Short":"Burry Substack 'Generals' disclosure, Nov 25/27, 2026; added Dec 21, 2026",
-"MS|Short":"Burry Substack 'Generals' disclosure, Nov 25/27, 2026; added Dec 21, 2026",
-"WCN|Short":"Burry Substack 'Generals' disclosure, Nov 25/27, 2026; added Dec 21, 2026",
+"APO|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
+"MS|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
+"WCN|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
 "1913.HK|Watch":"Burry Substack disclosure, Dec 14, 2026",
 "LVMH|Watch":"Stocktwits report of Substack subscriber chat, Dec 16, 2026 — single-source",
 "NVDA|Watch":"Burry Substack Trading Post, Dec 21, 2026",
@@ -456,35 +495,90 @@ var SRC={
 "BYD|Closed":"Burry Substack disclosure, Dec 8, 2026",
 "Xiaomi|Closed":"Burry Substack disclosure, Dec 13–14, 2026"
 };
+function broadSector(v){v=String(v||"Other").toLowerCase();
+if(/e-?commerce/.test(v))return "Consumer";
+if(/health|pharma|biotech/.test(v))return "Healthcare";
+if(/internet.*(delivery|food)|food delivery/.test(v))return "Consumer";
+if(/gaming|communication|media|telecom/.test(v))return "Communication";
+if(/software|cyber|technolog|internet|semiconductor/.test(v))return "Technology";
+if(/financ|mortgage|payment|bank|lending|insurance|private equity|private credit|fintech/.test(v))return "Financials";
+if(/consumer|retail|travel|footwear|apparel|grocery|restaurant|luggage|beverage|delivery/.test(v))return "Consumer";
+if(/industrial|logistics|aerospace|building|waste|services/.test(v))return "Industrials";
+if(/material|copper|mining|metal/.test(v))return "Materials";
+if(/energy|oil|gas/.test(v))return "Energy";
+if(/real estate|reit/.test(v))return "Real Estate";
+if(/utilit/.test(v))return "Utilities";
+return "Other"}
+function shortType(t,dir){t=String(t||"Common");
+if(dir==="Order not filled"||/order/i.test(t))return "Order";
+if(/no position|private|watch/i.test(t))return "Watch";
+var hasCommon=/common|stock/i.test(t);
+if(/pref/i.test(t))return hasCommon?"Common + Preferred":"Preferred";
+if(/calls/i.test(t))return hasCommon?"Common + calls":"Calls";
+if(/puts/i.test(t))return hasCommon?"Common + puts":"Puts";
+if(hasCommon)return "Common";
+return t}
+function shortCountry(v){v=String(v||"Not disclosed").split("·")[0].replace(/\s*\([^)]*\)\s*/g,"").trim();
+if(/hong kong/i.test(v))return "China";
+if(/^china/i.test(v))return "China";
+if(/^(us|usa|united states)$/i.test(v))return "United States";
+if(/^(uk|united kingdom)$/i.test(v))return "United Kingdom";
+return v||"Not disclosed"}
+function shortSource(v){return String(v||"Not disclosed")
+.replace(/^Source:\s*/i,"")
+.replace(/Stocktwits report of (?:Burry |Substack )?(?:disclosure|post|subscriber chat),?\s*/gi,"Stocktwits · ")
+.replace(/Burry Substack (?:disclosures?|Trading Post),?\s*/gi,"Substack · ")
+.replace(/Burry Substack,?\s*/gi,"Substack · ")
+.replace(/TTM Financial \+ Cointime/gi,"TTM + Cointime")
+.replace(/\bdisclosures?\b,?\s*/gi,"").replace(/\badded\s+/gi,"").replace(/\bnew\s+(?=[A-Z][a-z]{2}\s)/g,"")
+.replace(/\s*\(band\)/gi,"").replace(/\s*\(single-source\)/gi," · single-source")
+.replace(/ — single-source(?:, (?:unverified|not opened))?/gi," · single-source")
+.replace(/,?\s*2026\b/g,"").replace(/\s+,/g,",").replace(/,\s*·/g," ·")
+.replace(/\s·\s·\s/g," · ").replace(/\s{2,}/g," ").trim()}
+function cleanUndisclosed(v){return String(v).replace(/not disclosed in source/gi,"Not disclosed").trim()}
+function normalizeWeight(v){if(v===null||v===undefined||v==="")return null;
+v=cleanUndisclosed(v);
+if(/^not disclosed$/i.test(v)||/^none$/i.test(v))return v;
+var band=(v.match(/\d+\s*[–-]\s*\d+%\+?/)||[])[0];
+var tier=/largest/i.test(v)?"Largest":/top position/i.test(v)?"Top":/top-?4/i.test(v)?"Top-4":/top-?5/i.test(v)?"Top-5":/top/i.test(v)?"Top":"";
+var date=(v.match(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}/)||[])[0];
+var parts=[band,tier,date].filter(Boolean);
+if(parts.length)return parts.join(" · ");
+return v.length>28?v.slice(0,27).trim()+"…":v}
+function shortCash(v){if(!v)return null;
+var m=String(v).match(/~?\s*\d+\s*[–-]\s*\d+%|~?\s*\d+%/);
+return m?m[0].replace(/\s+/g,""):String(v).length<=12?String(v):"Not disclosed"}
 function sourceOf(p){return p[11]||SRC[p[0]+"|"+p[2]]||SNAP}
 // Stated relative size only — Burry discloses no share quantities or % weights.
-var STATED={"MELI|Long":"Largest (his words, Nov 25)","TPW.AX|Long":"Largest (his words, Nov 25)","JD|Long":"Largest (his words, Nov 25) · Largest HK holding (Dec 14)","BIRK|Long":"Top position (his words, Dec 22; top-5 Dec 8–9)","ADBE|Long":"Top-4 (his words, Dec 8–9)"};
-function isStatedWt(v){return !!v&&/his words|largest|top-\d|top position/i.test(String(v))}
+var STATED={"MELI|Long":"8–20%+ · Largest · Nov 25","TPW.AX|Long":"8–20%+ · Largest · Nov 25","JD|Long":"8–20%+ · Largest · Nov 25","BIRK|Long":"3–6% · Top · Dec 22","ADBE|Long":"3–6% · Top-4 · Dec 9","DECK|Long":"3–6% · Dec 7","MOH|Long":"3–6% · Dec 7","LULU|Long":"3–6% · Dec 7"};
+function isStatedWt(v){return !!v&&/\d+–\d+%|largest|top-\d|top ·/i.test(String(v))}
 function statedRank(p){var t=String(qtyWt(p)[1]).toLowerCase();
-if(/^largest \(/.test(t))return 1; if(t.indexOf("top position")>-1)return 2;
-if(t.indexOf("largest hk")>-1)return 2; if(t.indexOf("top-4")>-1)return 3;
-if(t.indexOf("top-5")>-1)return 4; if(isStatedWt(t))return 5;
+if(t.indexOf("8–20%")===0)return 1;
+if(t.indexOf("3–6%")===0&&t.indexOf("top ·")>-1)return 2;
+if(t.indexOf("3–6%")===0&&t.indexOf("top-4")>-1)return 3;
+if(t.indexOf("3–6%")===0)return 4;
+if(isStatedWt(t))return 5;
 return t.indexOf("none")===0?10:9}
 function qtyWt(p){var stated=STATED[p[0]+"|"+p[2]];
-var qty=(p[8]!==null&&p[8]!==undefined&&p[8]!=="")?String(p[8]):null;
-var wt=(p[9]!==null&&p[9]!==undefined&&p[9]!=="")?String(p[9]):null;
-if(stated&&(!wt||(isStatedWt(wt)&&wt.indexOf("his words")===-1)))wt=stated;
-if(!qty){if(p[2]==="Watch")qty="None — no position";
-else if(p[2]==="Order not filled")qty="None — order not filled";
-else if(p[2]==="Closed")qty="None held — closed";
-else qty="Not disclosed in source"}
-if(!wt){if(p[2]==="Watch")wt="None — watch only";
-else if(p[2]==="Order not filled")wt="None — not a position";
-else if(p[2]==="Closed")wt="None — closed";
-else wt=stated||"Not disclosed in source"}
+var qty=(p[8]!==null&&p[8]!==undefined&&p[8]!=="")?cleanUndisclosed(p[8]):null;
+var wt=normalizeWeight(p[9]);
+if(stated)wt=stated;
+if(!qty){if(p[2]==="Watch")qty="None";
+else if(p[2]==="Order not filled")qty="None";
+else if(p[2]==="Closed")qty="None";
+else qty="Not disclosed"}
+if(!wt){if(p[2]==="Watch")wt="None";
+else if(p[2]==="Order not filled")wt="None";
+else if(p[2]==="Closed")wt="None";
+else wt=stated||"Not disclosed"}
 return[qty,wt]}
 function sizeFields(p){
 var src=sourceOf(p),qw=qtyWt(p);
-function sub(v,kind){if(v.indexOf("Not disclosed")===0)return src;
+function sub(v,kind){if(v.indexOf("Not disclosed")===0)return shortSource(src);
 if(v.indexOf("None")===0)return kind+" — "+src;
 return src}
 var qty=[qw[0],sub(qw[0],"No quantity"),qw[0].indexOf("Not disclosed")===0?1:0];
-var wt=[qw[1],isStatedWt(qw[1])?"% not disclosed in source · "+src:sub(qw[1],"No weight"),qw[1].indexOf("Not disclosed")===0?1:0];
+var wt=[qw[1],isStatedWt(qw[1])?shortSource(src):sub(qw[1],"No weight"),qw[1].indexOf("Not disclosed")===0?1:0];
 function f(l,a,wide){var v=isStatedWt(a[0])?'<span class="wtwords">'+esc(a[0])+'</span>':esc(a[0]);return '<div class="field'+(wide?" wide":"")+'"><div class="fl">'+l+'</div><div class="fv'+(a[2]?" undisclosed":"")+'">'+v+'</div><div class="fs">'+esc(a[1])+'</div></div>'}
 var extra="";
 if(p[10]&&qw[1].indexOf(String(p[10]))===-1)extra=f("Disclosed figure",[String(p[10]),src,0],true);
@@ -500,32 +594,38 @@ syncViewButtons();render();
 if(typeof f13State!=="undefined"&&f13State)render13F()}
 function tableRow(p){var bc=p[2]==="Order not filled"?"Order":p[2],src=sourceOf(p),single=/single-source/.test(src),qw=qtyWt(p);
 var dirLabel=p[2]==="Order not filled"?"Order":p[2];
+var qwHtml;
+if(isStatedWt(qw[1])){var chip=qw[1].replace(/ · (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}$/,"");qwHtml='<span class="wtwords" title="'+esc(qw[1])+'">'+esc(chip).replace(/· /g,"·<wbr> ")+'</span><span class="qtyline">Qty: '+esc(qw[0])+'</span>'}
+else if(qw[0]===qw[1])qwHtml=esc(qw[0]);
+else qwHtml=esc(qw[0])+'<span class="qtyline">Weight: '+esc(qw[1])+'</span>';
 return '<tr><td class="tkcell">'+esc(p[0])+'</td>'
-+'<td><span class="coname">'+esc(p[1])+'</span><span class="cellmeta">'+esc(p[3])+' · '+esc(p[4])+'<span class="meta-type"> · '+esc(p[5])+'</span></span><span class="cellnote">'+esc(p[6])+(p[10]&&qw[1].indexOf(String(p[10]))===-1?' <b>Disclosed:</b> '+esc(p[10]):"")+'</span></td>'
++'<td><span class="coname">'+esc(p[1])+'</span><span class="cellmeta">'+esc(shortCountry(p[3]))+' · '+esc(broadSector(p[4]))+'<span class="meta-type"> · '+esc(shortType(p[5],p[2]))+'</span></span><span class="cellnote" title="'+esc(p[6])+'">'+esc(p[6])+'</span></td>'
 +'<td><span class="badge b-'+bc+'" title="'+esc(p[2])+'">'+esc(dirLabel)+'</span></td>'
-+'<td class="c-country">'+esc(p[3])+'</td><td class="c-sector">'+esc(p[4])+'</td><td class="c-type">'+esc(p[5])+'</td>'
-+'<td class="num'+(qw[0].indexOf("Not disclosed")===0?" undisclosed":"")+'">'+esc(qw[0])+(qw[1]===qw[0]?"":'<span class="wt-mobile">Weight: '+(isStatedWt(qw[1])?'<span class="wtwords">'+esc(qw[1])+'</span>':esc(qw[1]))+'</span>')+'</td>'
-+'<td class="num c-weight'+(qw[1].indexOf("Not disclosed")===0?" undisclosed":"")+'">'+(isStatedWt(qw[1])?'<span class="wtwords">'+esc(qw[1])+'</span><span class="wtsub">% not disclosed</span>':esc(qw[1]))+'</td>'
-+'<td><span class="srcpill'+(single?" single":"")+'"><b>Source:</b> '+esc(src)+'</span></td></tr>'}
++'<td class="c-country">'+esc(shortCountry(p[3]))+'</td><td class="c-sector">'+esc(broadSector(p[4]))+'</td><td class="c-type">'+esc(shortType(p[5],p[2]))+'</td>'
++'<td class="num'+(!isStatedWt(qw[1])&&qw[0].indexOf("Not disclosed")===0?" undisclosed":"")+'">'+qwHtml+'</td>'
++'<td><span class="srcpill'+(single?" single":"")+'" title="'+esc(src)+'">'+esc(shortSource(src))+'</span></td></tr>'}
 function positionsTable(rows){
-return '<div class="tblwrap"><table class="pos-table"><colgroup><col class="c-ticker"><col class="c-company"><col class="c-dir"><col class="c-country"><col class="c-sector"><col class="c-type"><col class="c-qty"><col class="c-weight"><col class="c-source"></colgroup>'
-+'<thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col"><span class="h-full">Direction</span><span class="h-short">Dir.</span></th><th scope="col" class="c-country">Country</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="c-type">Type</th><th scope="col"><span class="h-full">Quantity</span><span class="h-short">Qty / Wt</span></th><th scope="col" class="c-weight">Weight</th><th scope="col">Source</th></tr></thead>'
+return '<div class="tblwrap"><table class="pos-table"><colgroup><col class="c-ticker"><col class="c-company"><col class="c-dir"><col class="c-country"><col class="c-sector"><col class="c-type"><col class="c-qty"><col class="c-source"></colgroup>'
++'<thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col"><span class="h-full">Direction</span><span class="h-short">Dir.</span></th><th scope="col" class="c-country">Country</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="c-type">Type</th><th scope="col">Qty / weight</th><th scope="col">Source</th></tr></thead>'
 +'<tbody>'+rows.map(tableRow).join("")+'</tbody></table></div>'}
 function card(p){var bc=p[2]==="Order not filled"?"Order":p[2],src=sourceOf(p),single=/single-source/.test(src);
-return '<article class="pos"><div class="top"><div><span class="tk">'+esc(p[0])+'</span> <span class="nm">'+esc(p[1])+'</span></div><span class="badge b-'+bc+'">'+esc(p[2])+'</span></div><div class="meta"><span>'+esc(p[3])+'</span><span>'+esc(p[4])+'</span><span>'+esc(p[5])+'</span></div>'+sizeFields(p)+'<p class="note">'+esc(p[6])+'</p><p class="src'+(single?" src-single":"")+'"><b>Source:</b> '+esc(src)+'</p></article>'}
+return '<article class="pos"><div class="top"><div><span class="tk">'+esc(p[0])+'</span> <span class="nm">'+esc(p[1])+'</span></div><span class="badge b-'+bc+'">'+esc(p[2])+'</span></div><div class="meta"><span>'+esc(shortCountry(p[3]))+'</span><span>'+esc(broadSector(p[4]))+'</span><span>'+esc(shortType(p[5],p[2]))+'</span></div>'+sizeFields(p)+'<p class="note">'+esc(p[6])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(src)+'">'+esc(shortSource(src))+'</p></article>'}
 function render(){var q=document.getElementById("q").value.toLowerCase(),fc=document.getElementById("fCountry").value,fs=document.getElementById("fSector").value,ft=document.getElementById("fType").value,gb=document.getElementById("groupBy").value;
 var sortBy=document.getElementById("sortBy").value;
-var rows=P.filter(function(p){return (curDir==="All"||p[2]===curDir)&&(!fc||p[3]===fc)&&(!fs||p[4]===fs)&&(!ft||p[5]===ft)&&(!q||(p.join(" ")+" "+sourceOf(p)).toLowerCase().indexOf(q)>-1)});
-if(sortBy==="stated")rows=rows.map(function(p,i){return[p,i]}).sort(function(a,b){return statedRank(a[0])-statedRank(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
-document.getElementById("count").textContent=rows.reduce(function(a,p){return a+w(p)},0)+" positions"+(sortBy==="stated"?" · by stated size (his words first)":"");
+var rows=P.filter(function(p){return (curDir==="All"||p[2]===curDir)&&(!fc||shortCountry(p[3])===fc)&&(!fs||broadSector(p[4])===fs)&&(!ft||typeLegs(p[5]).indexOf(ft)>-1)&&(!q||(p.join(" ")+" "+sourceOf(p)).toLowerCase().indexOf(q)>-1)});
+rows=rows.map(function(p,i){return[p,i]}).sort(function(a,b){return sortBy==="az"?a[0][0].localeCompare(b[0][0]):statedRank(a[0])-statedRank(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
+document.getElementById("count").textContent=rows.reduce(function(a,p){return a+w(p)},0)+" positions · largest first";
 var el=document.getElementById("list");
 if(!rows.length){el.innerHTML='<div class="empty">No positions match those filters.</div>';return}
 function block(list){return viewMode==="table"?positionsTable(list):'<div class="rows">'+list.map(card).join("")+'</div>'}
 if(gb==="none"){el.innerHTML=block(rows);return}
-var groups={},order=[];rows.forEach(function(p){var k=p[gIdx[gb]];if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(p)});
+var groups={},order=[];rows.forEach(function(p){var k=gb==="sector"?broadSector(p[4]):gb==="country"?shortCountry(p[3]):gb==="type"?shortType(p[5],p[2]):p[gIdx[gb]];if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(p)});
 if(gb==="direction")order.sort(function(a,b){return dirs.indexOf(a)-dirs.indexOf(b)});
 else order.sort(function(a,b){return groups[b].reduce(function(x,p){return x+w(p)},0)-groups[a].reduce(function(x,p){return x+w(p)},0)});
-el.innerHTML=order.map(function(k){return '<h3 class="group">'+esc(k)+' <span>· '+groups[k].reduce(function(a,p){return a+w(p)},0)+' positions</span></h3>'+block(groups[k])}).join("")}
+var searching=!!q||!!fc||!!fs||!!ft;
+el.innerHTML=order.map(function(k,i){
+var open=searching||curDir!=="All"||(gb==="direction"?k==="Long":i===0);
+return '<details class="pos-group"'+(open?" open":"")+'><summary>'+esc(k)+' <span class="gcount">'+groups[k].reduce(function(a,p){return a+w(p)},0)+'</span></summary>'+block(groups[k])+'</details>'}).join("")}
 render();
 syncViewButtons();
 [].forEach.call(document.querySelectorAll("[data-view-btn]"),function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view-btn"))})});
@@ -541,7 +641,7 @@ function normalizeWarnings(list){
  if(!Array.isArray(list))return null;
  var out=list.filter(function(w){return w&&w.date&&w.quote&&(w.kind==="his-words"||w.kind==="13f-press")}).map(function(w){
   return{date:String(w.date),quote:String(w.quote),kind:w.kind,
-   origin:w.origin?String(w.origin):"",source:w.source?String(w.source):"Source not stated in data/book.json",
+   origin:w.origin?String(w.origin):"",source:w.source?String(w.source):"Not disclosed",
    sourceUrl:w.sourceUrl?String(w.sourceUrl):"",note:w.note?String(w.note):"",
    quoteExact:w.quoteExact!==false}});
  return out.length?out.sort(function(a,b){return b.date.localeCompare(a.date)}):null}
@@ -654,11 +754,11 @@ function loadSpy(){
 // changes:[{date,text,source}]}  (optional extras: cash, cashNote, position count)
 var FIGURES={"JD|Long":"IV15 $26.12","3690.HK|Long":"IV15 HK$75.66","PLTR|Short":"~$208 short entry (Dec 21, 2026)"};
 function embeddedBook(){
-return{snapshotDate:"2026-12-22",updatedAt:"2026-12-22",
-sourceNote:"Curated from Michael Burry's Substack disclosures (Cassandra Unchained) as of Dec 22, 2026. Quantities and % weights are null where the source did not disclose them — the page reads those as “Not disclosed in source”, never estimated. Single-source items are labelled in their source field.",
+return{snapshotDate:"2026-12-23",updatedAt:"2026-12-23",
+sourceNote:"Burry Substack disclosures to Dec 22, 2026; Japanese names via TTM Financial + Cointime, Dec 22. Weight bands: Burry, Dec 7. Null = not disclosed.",
 cash:"10–15%",cashNote:"Cash (early Dec, last stated)",
 positions:EMBEDDED_P.map(function(p){var key=p[0]+"|"+p[2],stated=STATED[key];
-var o={ticker:p[0],company:p[1],direction:p[2],country:p[3],sector:p[4],type:p[5],
+var o={ticker:p[0],company:p[1],direction:p[2],country:shortCountry(p[3]),sector:broadSector(p[4]),type:shortType(p[5],p[2]),
 quantity:null,weight:stated||null,
 disclosedFigure:FIGURES[key]||stated||null,
 source:SRC[key]||SNAP,note:p[6]};
@@ -671,21 +771,22 @@ return{date:m?"2026-"+months[m[1]]+"-"+("0"+m[2]).slice(-2):t[0],text:t[1],sourc
 function renderTimeline(){
 document.getElementById("timeline").innerHTML=TL.length?TL.map(function(t){
 var single=/single-source/.test(t[2]||"");
-return '<li><time>'+esc(fmtDateShort(t[0])||t[0])+'</time><div><p>'+esc(t[1])+'</p><p class="src'+(single?" src-single":"")+'"><b>Source:</b> '+esc(t[2]||"Source not stated in data/book.json")+'</p></div></li>'}).join("")
+return '<li><time>'+esc(fmtDateShort(t[0])||t[0])+'</time><div><p>'+esc(t[1])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(t[2]||"")+'">'+esc(shortSource(t[2]||"Not disclosed"))+'</p></div></li>'}).join("")
 :'<li><div><p>No changes listed in source.</p><p class="src"><b>Source:</b> '+(BOOK_ORIGIN==="data/book.json"?"data/book.json":"embedded fallback snapshot — data/book.json not reachable")+'</p></div></li>'}
 function applyBook(book,origin,error){
 if(!book||!Array.isArray(book.positions)||!book.positions.length)throw new Error("book data has no positions array");
 BOOK=book;BOOK_ORIGIN=origin;
 P=book.positions.map(function(o){o=o||{};
-return[String(o.ticker||"—"),String(o.company||"Not disclosed in source"),
-String(o.direction||"Watch"),String(o.country||"Not disclosed in source"),
-String(o.sector||"Not disclosed in source"),String(o.type||"Not disclosed in source"),
+var dir=String(o.direction||"Watch");
+return[String(o.ticker||"—"),String(o.company||"Not disclosed"),
+dir,shortCountry(o.country||"Not disclosed"),
+broadSector(o.sector),shortType(o.type,dir),
 String(o.note||""),Number(o.count)>0?Number(o.count):1,
 (o.quantity===undefined?null:o.quantity),(o.weight===undefined?null:o.weight),
 (o.disclosedFigure===undefined?null:o.disclosedFigure),
-o.source?String(o.source):"Source not stated in data/book.json"]});
+o.source?String(o.source):"Not disclosed"]});
 TL=(Array.isArray(book.changes)?book.changes:[]).map(function(c){c=c||{};
-return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Source not stated in data/book.json"]});
+return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Not disclosed"]});
 var snap=fmtDateLabel(book.snapshotDate);
 [].forEach.call(document.querySelectorAll(".snap-label"),function(el){el.textContent=snap});
 var originText=origin==="data/book.json"
@@ -698,25 +799,24 @@ st.innerHTML='<span class="ok">Loaded from data/book.json</span> · snapshot <b>
 +(book.sourceNote?' · '+esc(book.sourceNote):"")}
 else{bar.className="bookbar fallback";
 st.innerHTML='<span class="warn">Embedded fallback</span> — <code>data/book.json</code> not reachable · snapshot <b>'+esc(snap)+'</b>'}
-var cashTxt=book.cash?("Cash: <b>"+esc(book.cash)+"</b>"+(book.cashNote?" ("+esc(book.cashNote.replace(/^Cash\s*/i,"").replace(/^\(|\)$/g,""))+")":"")+".")
-:"Cash % was not disclosed in source.";
+var cashTxt=book.cash?("Cash ~<b>"+esc(shortCash(book.cash))+"</b> (early Dec).")
+:"Cash % was not disclosed.";
 var elIntro=document.getElementById("introCash");if(elIntro)elIntro.innerHTML=cashTxt;
 var elKpiCash=document.getElementById("kpiCashNote");
-if(elKpiCash)elKpiCash.textContent=book.cash?("cash "+book.cash+(book.cashNote?" — "+book.cashNote:"")+" — an exact % beyond that was not disclosed in source"):"cash % not disclosed in source";
+if(elKpiCash)elKpiCash.textContent=book.cash?("cash "+book.cash+(book.cashNote?" — "+book.cashNote:"")+" — an exact % beyond that was not disclosed"):"cash ";
 var multi=P.filter(function(x){return w(x)>1});
 var elShape=document.getElementById("shapeNote");
-if(elShape)elShape.textContent="Active longs + shorts only."
+if(elShape)elShape.textContent="Active only · counts, not $."
 +(multi.length?" "+multi.map(function(x){return x[1]+" counts as "+w(x)+"."}).join(" "):"");
-var statedRows=P.filter(function(x){return isStatedWt(qtyWt(x)[1])}).sort(function(a,b){return statedRank(a)-statedRank(b)});
 var elSize=document.getElementById("sizeNote");
-if(elSize)elSize.innerHTML=statedRows.length?"Stated in his words: "+statedRows.map(function(x){return "<b>"+esc(x[0])+"</b> "+esc(qtyWt(x)[1])}).join(" · ")+". "+cashTxt:cashTxt;
+if(elSize)elSize.innerHTML="<b>8–20%+:</b> MELI, TPW, JD · <b>3–6%:</b> DECK, MOH, LULU, BIRK, ADBE (Dec 7). "+cashTxt;
 var elChanges=document.getElementById("changesSrc");
 if(elChanges)elChanges.innerHTML="<b>Source:</b> "+(origin==="data/book.json"?"data/book.json":"embedded fallback")+" · snapshot "+esc(snap);
 var singles=P.filter(function(x){return /single-source/.test(sourceOf(x))});
 var elSingle=document.getElementById("caveatSingle");
 if(elSingle)elSingle.innerHTML="<b>Single-source:</b> "+(singles.length?singles.map(function(x){return esc(x[0]==="—"?x[1]:x[0])}).join(", ")+"." : "none in this snapshot.");
 var elUnnamed=document.getElementById("caveatUnnamed");
-if(elUnnamed)elUnnamed.innerHTML="<b>Unnamed:</b> "+(multi.length?multi.map(function(x){return esc(x[1])}).join("; ")+" — names not in source, not guessed." : "shown as unnamed, never guessed.");
+if(elUnnamed)elUnnamed.innerHTML="<b>Japanese:</b> Azoom, Integral Corp, Medley — named Dec 22; sizes not disclosed.";
 var nw=normalizeWarnings(book.warnings);
 if(nw){warnRows=nw;warnOrigin=origin}else{warnRows=EMBEDDED_WARNINGS.slice();warnOrigin="embedded-fallback"}
 renderKpis();renderCharts();fillFilters();render();renderTimeline();renderWarnings()}
@@ -759,42 +859,42 @@ function fetchJSON(url){return fetch(url,{cache:"no-store"}).then(function(r){re
 
 var f13State=null;
 function render13F(){if(!f13State)return;var st=f13State;
-function vals(r){var badge=r.putCall?(r.putCall+" options"):(r.titleOfClass||"Not disclosed in source");
+function vals(r){var badge=r.putCall?(r.putCall+" options"):(r.titleOfClass||"Not disclosed");
 var hasQty=r.quantity!==null&&r.quantity!==undefined&&r.quantity!=="";
 var hasVal=r.valueUSD!==null&&r.valueUSD!==undefined&&r.valueUSD!=="";
 return{badge:badge,
-qty:hasQty?fmtNum(r.quantity)+(r.quantityType==="PRN"?" (principal)":r.quantityType==="SH"?" shares":r.quantityType?" "+r.quantityType:""):"Not disclosed in source",
-val:hasVal?fmtUSD(r.valueUSD):"Not disclosed in source",
-wt:(hasVal&&st.total)?(Number(r.valueUSD)/st.total*100).toFixed(2)+"%":"Not disclosed in source"}}
+qty:hasQty?fmtNum(r.quantity)+(r.quantityType==="PRN"?" (principal)":r.quantityType==="SH"?" shares":r.quantityType?" "+r.quantityType:""):"Not disclosed",
+val:hasVal?fmtUSD(r.valueUSD):"Not disclosed",
+wt:(hasVal&&st.total)?(Number(r.valueUSD)/st.total*100).toFixed(2)+"%":"Not disclosed"}}
 if(viewMode==="table"){f13Rows.className="";
 f13Rows.innerHTML='<div class="tblwrap"><table class="pos-table"><colgroup><col class="f-issuer"><col class="f-type"><col class="f-qty"><col class="f-value"><col class="f-weight"><col class="f-source"></colgroup>'
 +'<thead><tr><th scope="col">Issuer</th><th scope="col" class="f-type">Type</th><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col" class="f-weight">Weight % (filed)</th><th scope="col">Source</th></tr></thead><tbody>'
 +st.rows.map(function(r){var v=vals(r);
-return '<tr><td><span class="coname">'+esc(r.issuer||"Not disclosed in source")+'</span><span class="cellmeta">'+esc(r.titleOfClass||"Class not disclosed in source")+' · CUSIP '+esc(r.cusip||"not disclosed in source")+'<span class="meta-type"> · '+esc(v.badge)+'</span></span></td>'
-+'<td class="f-type"><span class="badge b-Closed">'+esc(v.badge)+'</span><span class="cellnote">'+esc(r.titleOfClass||"Class not disclosed in source")+' · CUSIP '+esc(r.cusip||"not disclosed in source")+'</span></td>'
-+'<td class="num'+(v.qty==="Not disclosed in source"?" undisclosed":"")+'">'+esc(v.qty)+'</td>'
-+'<td class="num'+(v.val==="Not disclosed in source"?" undisclosed":"")+'">'+esc(v.val)+'<span class="wt-mobile">Weight: '+esc(v.wt)+'</span></td>'
-+'<td class="num f-weight'+(v.wt==="Not disclosed in source"?" undisclosed":"")+'">'+esc(v.wt)+'</td>'
+return '<tr><td><span class="coname">'+esc(r.issuer||"Not disclosed")+'</span><span class="cellmeta">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'<span class="meta-type"> · '+esc(v.badge)+'</span></span></td>'
++'<td class="f-type"><span class="badge b-Closed">'+esc(v.badge)+'</span><span class="cellnote">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'</span></td>'
++'<td class="num'+(v.qty==="Not disclosed"?" undisclosed":"")+'">'+esc(v.qty)+'</td>'
++'<td class="num'+(v.val==="Not disclosed"?" undisclosed":"")+'">'+esc(v.val)+'<span class="wt-mobile">Weight: '+esc(v.wt)+'</span></td>'
++'<td class="num f-weight'+(v.wt==="Not disclosed"?" undisclosed":"")+'">'+esc(v.wt)+'</td>'
 +'<td><span class="srcpill"><b>Source:</b> SEC EDGAR '+esc(st.form)+' via Worker, fetched '+fmtWhen(st.fetchedAt)+'</span></td></tr>'}).join("")
 +'</tbody></table></div>';return}
 f13Rows.className="rows";
 f13Rows.innerHTML=st.rows.map(function(r){var v=vals(r);
-function fld(l,val){return '<div class="field"><div class="fl">'+l+'</div><div class="fv'+(val==="Not disclosed in source"?" undisclosed":"")+'">'+esc(val)+'</div></div>'}
-return '<article class="pos f13card"><div class="top"><div><span class="tk">'+esc(r.issuer||"Not disclosed in source")+'</span></div><span class="badge b-Closed">'+esc(v.badge)+'</span></div>'
-+'<div class="meta"><span>'+esc(r.titleOfClass||"Class not disclosed in source")+'</span><span>CUSIP '+esc(r.cusip||"not disclosed in source")+'</span></div>'
+function fld(l,val){return '<div class="field"><div class="fl">'+l+'</div><div class="fv'+(val==="Not disclosed"?" undisclosed":"")+'">'+esc(val)+'</div></div>'}
+return '<article class="pos f13card"><div class="top"><div><span class="tk">'+esc(r.issuer||"Not disclosed")+'</span></div><span class="badge b-Closed">'+esc(v.badge)+'</span></div>'
++'<div class="meta"><span>'+esc(r.titleOfClass||"Class not disclosed")+'</span><span>CUSIP '+esc(r.cusip||"not disclosed")+'</span></div>'
 +'<div class="f13fields">'+fld("Quantity (exact, as filed)",v.qty)+fld("Value (exact, as filed)",v.val)+fld("Portfolio weight (computed)",v.wt)+'</div>'
-+'<p class="src"><b>Source:</b> SEC EDGAR '+esc(st.form)+' via Worker, fetched '+fmtWhen(st.fetchedAt)+' · period ending '+esc(st.reportDate||"not disclosed in source")+' · filed '+esc(st.filingDate||"not disclosed in source")+' · accession '+esc(st.accession)+'</p></article>'}).join("")}
++'<p class="src"><b>Source:</b> SEC EDGAR '+esc(st.form)+' via Worker, fetched '+fmtWhen(st.fetchedAt)+' · period ending '+esc(st.reportDate||"not disclosed")+' · filed '+esc(st.filingDate||"not disclosed")+' · accession '+esc(st.accession)+'</p></article>'}).join("")}
 function loadHoldings(accession){var base=workerBase();if(!base||!accession)return Promise.resolve(false);
 f13Meta.innerHTML="Fetching holdings…";
 return fetchJSON(base+"/13f?accession="+encodeURIComponent(accession)).then(function(d){
 var rows=(d.rows||[]).slice().sort(function(a,b){return (b.valueUSD||0)-(a.valueUSD||0)});
 var total=Number(d.totalValueUSD)||rows.reduce(function(a,r){return a+(Number(r.valueUSD)||0)},0);
 var f=filingsCache.filter(function(x){return x.accession===accession})[0]||{};
-f13Meta.innerHTML=esc(f.form||"13F")+" · period ending <b>"+esc(f.reportDate||"not disclosed in source")+"</b> · <b>"+rows.length+"</b> positions · total <b>"+fmtUSD(total)+"</b> · SEC EDGAR via Worker, fetched "+fmtWhen(d.fetchedAt);
+f13Meta.innerHTML=esc(f.form||"13F")+" · period ending <b>"+esc(f.reportDate||"not disclosed")+"</b> · <b>"+rows.length+"</b> positions · total <b>"+fmtUSD(total)+"</b> · SEC EDGAR via Worker, fetched "+fmtWhen(d.fetchedAt);
 if(!rows.length){f13Error("No holdings rows.","This filing returned an empty table.");return true}
 f13State={rows:rows,total:total,form:f.form||"13F",reportDate:f.reportDate,filingDate:f.filingDate,accession:accession,fetchedAt:d.fetchedAt};
 render13F();
-return trueconsole.error(e);f13Error("Holdings fetch failed.","Check the Worker URL, then Re-fetch.");return false})}
+return true}).catch(function(e){console.error(e);f13Error("Holdings fetch failed.","Check the Worker URL, then Re-fetch.");return false})}
 function load13F(){var base=workerBase();
 if(!base){filingsCache=[];f13Select.disabled=true;f13Select.innerHTML="<option>Worker URL needed — see Setup & about ↑</option>";
 f13Meta.innerHTML="SEC EDGAR via Worker — not connected.";
@@ -808,8 +908,7 @@ f13Select.innerHTML="";filingsCache.forEach(function(f){var o=document.createEle
 o.textContent=f.form+" · period ending "+f.reportDate+" · filed "+f.filingDate;f13Select.appendChild(o)});
 f13Select.disabled=false;
 f13Select.value=filingsCache.some(function(f){return f.accession===keep})?keep:filingsCache[0].accession;
-return loadHoldings(f13Select.value);
-console.error(e);filingsCache=[];f13Select.disabled=true;f13Select.innerHTML="<option>Filing list unavailable</option>";
+return loadHoldings(f13Select.value)}).catch(function(e){console.error(e);filingsCache=[];f13Select.disabled=true;f13Select.innerHTML="<option>Filing list unavailable</option>";
 f13Meta.innerHTML="SEC EDGAR via Worker — fetch failed.";
 f13Error("Could not reach Worker / EDGAR.","Check the URL ends in .workers.dev, then Re-fetch.");return false})}
 f13Select.addEventListener("change",function(){loadHoldings(f13Select.value)});
