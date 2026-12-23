@@ -1,0 +1,88 @@
+{
+  "accession": "0001649339-25-000007",
+  "fetchedAt": "2026-12-23T19:32:35.549Z",
+  "totalValueUSD": 1381198076,
+  "count": 8,
+  "rows": [
+    {
+      "issuer": "PALANTIR TECHNOLOGIES INC",
+      "titleOfClass": "CL A",
+      "cusip": "69608A108",
+      "valueUSD": 912100000,
+      "quantity": 5000000,
+      "quantityType": "SH",
+      "putCall": "Put",
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "NVIDIA CORPORATION",
+      "titleOfClass": "COM",
+      "cusip": "67066G104",
+      "valueUSD": 186580000,
+      "quantity": 1000000,
+      "quantityType": "SH",
+      "putCall": "Put",
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "PFIZER INC",
+      "titleOfClass": "COM",
+      "cusip": "717081103",
+      "valueUSD": 152880000,
+      "quantity": 6000000,
+      "quantityType": "SH",
+      "putCall": "Call",
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "HALLIBURTON CO",
+      "titleOfClass": "COM",
+      "cusip": "406216101",
+      "valueUSD": 61500000,
+      "quantity": 2500000,
+      "quantityType": "SH",
+      "putCall": "Call",
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "MOLINA HEALTHCARE INC",
+      "titleOfClass": "COM",
+      "cusip": "60855R100",
+      "valueUSD": 23920000,
+      "quantity": 125000,
+      "quantityType": "SH",
+      "putCall": null,
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "LULULEMON ATHLETICA INC",
+      "titleOfClass": "COM",
+      "cusip": "550021109",
+      "valueUSD": 17793000,
+      "quantity": 100000,
+      "quantityType": "SH",
+      "putCall": null,
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "SLM CORP",
+      "titleOfClass": "COM",
+      "cusip": "78442P106",
+      "valueUSD": 13287895,
+      "quantity": 480054,
+      "quantityType": "SH",
+      "putCall": null,
+      "discretion": "DFND"
+    },
+    {
+      "issuer": "BRUKER CORP",
+      "titleOfClass": "6.375 PREF SER A",
+      "cusip": "116794207",
+      "valueUSD": 13137181,
+      "quantity": 48334,
+      "quantityType": "SH",
+      "putCall": null,
+      "discretion": "DFND"
+    }
+  ]
+}
