@@ -250,7 +250,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub"><span class="vstamp">Build vDec23d</span> Snapshot <b class="snap-label">—</b> · <span id="introCash">Cash: loading from <code>data/book.json</code>…</span></p>
+<p class="sub"><span class="vstamp">Build vDec23e</span> Snapshot <b class="snap-label">—</b> · <span id="introCash">Cash: loading from <code>data/book.json</code>…</span></p>
 <p class="src section-src"><span class="book-origin">loading data/book.json…</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
@@ -320,7 +320,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <h4>How scoring works</h4>
 <p>Baseline: SPY close the day it went public. “12 mo later”: last close by the 12-month mark, else “Not yet”. “Worst in 12 mo”: lowest close in that window. “SPY since”: latest fetched close vs baseline. Price only, no dividends. This scores the market move, not his profit.</p>
 <h4>SPY scores not loading?</h4>
-<p>Your deployed Worker may predate the <code>/spy</code> route. Replace its code with the current <code>worker.js</code> (it includes <code>/spy</code> beside <code>/13f</code> and <code>/feed</code>) and redeploy — or add just this route. Free plan, no KV. Until then the page falls back to Stooq direct, which browsers usually block.</p>
+<p>SPY is tried in order: <code>data/spy.csv</code> in this repo (committed by the update workflow), then your Worker’s <code>/spy</code> route, then Stooq direct last. If scores stay unavailable, your deployed Worker may predate the <code>/spy</code> route — replace its code with the current <code>worker.js</code> (it includes <code>/spy</code> beside <code>/13f</code> and <code>/feed</code>) and redeploy, or add just this route. Free plan, no KV.</p>
 <pre>// inside your Worker's fetch handler, before the 404:
 if (url.pathname === "/spy") {
   const r = await fetch("https://stooq.com/q/d/l/?s=spy.us&amp;i=d");
@@ -711,7 +711,8 @@ syncPageSize();
 // ---- The warnings, scored: market-comments feed ----
 // Data lives in data/book.json as "warnings": [{date,quote,kind,source,sourceUrl}]
 // kind is "his-words" or "13f-press". Optional: origin, note, quoteExact:false.
-// SPY closes are fetched at runtime (Worker /spy, else Stooq direct) — never hardcoded.
+// SPY closes are fetched at runtime, in order: ./data/spy.csv (workflow-committed,
+// same origin), Worker /spy, Stooq direct last — never hardcoded.
 var warnRows=[], warnOrigin="none", warnFilter="all";
 var spyState={status:"idle",rows:[],fetchedAt:null,via:null,error:null};
 function normalizeWarnings(list){
@@ -794,30 +795,37 @@ document.getElementById("warnQ").addEventListener("input",renderWarnings);
 function parseSpy(text){
  var rows=[];
  text=String(text||"").trim();
- if(text.charAt(0)==="{"){var d=JSON.parse(text);
-  var arr=d.rows||d.data||[];
-  arr.forEach(function(r){var dt=r.date||r.Date,cl=Number(r.close!=null?r.close:r.Close);
-   if(dt&&isFinite(cl)&&cl>0)rows.push({date:String(dt).slice(0,10),close:cl})});
- }else{
-  text.split(/\r?\n/).forEach(function(line){
-   var parts=line.split(",");
-   if(parts.length>=5&&/^\d{4}-\d{2}-\d{2}/.test(parts[0])){
-    var cl=Number(parts[4]);
-    if(isFinite(cl)&&cl>0)rows.push({date:parts[0].slice(0,10),close:cl})}})}
+ // Validate the CSV header before accepting: rejects HTML error pages and
+ // JSON error bodies (e.g. a stale Worker without /spy) instead of scoring them.
+ if(text.slice(0,5)!=="Date,")throw new Error("SPY response is not CSV (missing Date, header)");
+ text.split(/\r?\n/).forEach(function(line){
+  var parts=line.split(",");
+  if(parts.length>=5&&/^\d{4}-\d{2}-\d{2}/.test(parts[0])){
+   var cl=Number(parts[4]);
+   if(isFinite(cl)&&cl>0)rows.push({date:parts[0].slice(0,10),close:cl})}});
  rows.sort(function(a,b){return a.date.localeCompare(b.date)});
  if(rows.length<100)throw new Error("SPY series too short ("+rows.length+" rows)");
  return rows}
-function fetchSpyText(url){return fetch(url,{cache:"no-store"}).then(function(r){
- if(!r.ok)throw new Error("HTTP "+r.status);return r.text()})}
+function fetchSpyText(url){
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):null;
+ function done(){if(timer)clearTimeout(timer)}
+ return fetch(url,{cache:"no-store",signal:ctrl?ctrl.signal:undefined}).then(function(r){
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.text();
+ }).then(function(txt){done();return txt},function(e){done();throw e})}
 function loadSpy(){
  spyState.status="loading"; renderWarnings();
  var base=""; try{base=workerBase()}catch(e){}
- var attempts=[];
+ // Order matters: same-origin file first (fast, no CORS), Worker second,
+ // Stooq direct last (it times out / is blocked in many browsers).
+ var attempts=[{via:"data/spy.csv",url:"./data/spy.csv"}];
  if(base)attempts.push({via:"your Worker /spy",url:base+"/spy"});
  attempts.push({via:"Stooq direct",url:"https://stooq.com/q/d/l/?s=spy.us&i=d"});
  function attempt(i,lastErr){
   if(i>=attempts.length){
    spyState={status:"error",rows:[],fetchedAt:null,via:null,error:String(lastErr&&lastErr.message||lastErr||"fetch failed")};
+   console.warn("SPY unavailable — tried "+attempts.map(function(a){return a.via}).join(", ")+": "+spyState.error);
    renderWarnings(); return Promise.resolve(false)}
   return fetchSpyText(attempts[i].url).then(function(txt){
    var rows=parseSpy(txt);

@@ -102,9 +102,17 @@ export default {
         return json(acc ? await holdings(acc) : await filings());
       }
       if (url.pathname === "/spy") {
-        const r = await cachedFetch("https://stooq.com/q/d/l/?s=spy.us&i=d", 3600);
-        if (!r.ok) throw new Error(`Stooq SPY HTTP ${r.status}`);
-        return new Response(await r.text(), {
+        const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=max&interval=1d", { headers: { "User-Agent": "Mozilla/5.0" } });
+        if (!r.ok) throw new Error(`Yahoo SPY HTTP ${r.status}`);
+        const j = await r.json();
+        const res = j.chart.result[0];
+        const ts = res.timestamp, closes = res.indicators.quote[0].close;
+        let csv = "Date,Open,High,Low,Close,Volume\n";
+        for (let i = 0; i < ts.length; i++) {
+          if (closes[i] == null) continue;
+          csv += `${new Date(ts[i] * 1000).toISOString().slice(0, 10)},,,,${closes[i]},\n`;
+        }
+        return new Response(csv, {
           headers: { ...CORS, "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "public, max-age=3600" },
         });
       }
