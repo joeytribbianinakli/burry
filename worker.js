@@ -6,7 +6,9 @@
 // Deploy: Cloudflare dashboard > Workers & Pages > Create Worker > paste this file > Deploy.
 // Then paste your worker URL (https://<name>.<account>.workers.dev) into the HTML app's Worker URL field.
 const CIK = "0001649339"; // Scion Asset Management, LLC
-const UA = { "User-Agent": "BurryTracker personal use contact@example.com", "Accept-Encoding": "gzip, deflate" };
+// SEC requires a declared User-Agent with a real contact email, or EDGAR returns 403.
+// Set it in Cloudflare: Worker > Settings > Variables > CONTACT_EMAIL = you@example.com
+let UA = { "User-Agent": "BurryTracker personal use contact@example.com", "Accept-Encoding": "gzip, deflate" };
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -89,7 +91,8 @@ async function holdings(accession) {
 }
 
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
+    if (env && env.CONTACT_EMAIL) UA = { "User-Agent": `BurryTracker personal use ${env.CONTACT_EMAIL}`, "Accept-Encoding": "gzip, deflate" };
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     try {
