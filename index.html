@@ -250,7 +250,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub"><span class="vstamp">Build vDec23e</span> Snapshot <b class="snap-label">—</b> · <span id="introCash">Cash: loading from <code>data/book.json</code>…</span></p>
+<p class="sub"><span class="vstamp">Build vDec23f</span> Snapshot <b class="snap-label">—</b> · <span id="introCash">Cash: loading from <code>data/book.json</code>…</span></p>
 <p class="src section-src"><span class="book-origin">loading data/book.json…</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
@@ -279,7 +279,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <h4>Repo setup — no KV</h4>
 <p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Per position, optional <code>sourceUrl</code> (link target) and <code>tradingView</code> (e.g. <code>ASX:XYZ</code>). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
 <h4>Sources &amp; honesty</h4>
-<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row names its source; source + ticker are links; single-source items are labelled.</li><li>Book + warnings load <b>only</b> from <code>data/book.json</code> — nothing is embedded in this page. If that file is empty or unreachable, those sections show an empty state with zero rows.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
+<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row names its source; source + ticker are links; single-source items are labelled.</li><li>Book + warnings load <b>only</b> from <code>data/book.json</code> — nothing is embedded in this page. The page tries <code>./data/book.json</code> first, then the same file on raw GitHub (<code>raw.githubusercontent.com/joeytribbianinakli/burry/main/data/book.json</code>), because workflow bot commits do not trigger a GitHub Pages redeploy. If both are empty or unreachable, those sections show an empty state with zero rows.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
 </div></details>
 
 <section class="kpis" id="kpis"></section>
@@ -320,7 +320,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <h4>How scoring works</h4>
 <p>Baseline: SPY close the day it went public. “12 mo later”: last close by the 12-month mark, else “Not yet”. “Worst in 12 mo”: lowest close in that window. “SPY since”: latest fetched close vs baseline. Price only, no dividends. This scores the market move, not his profit.</p>
 <h4>SPY scores not loading?</h4>
-<p>SPY is tried in order: <code>data/spy.csv</code> in this repo (committed by the update workflow), then your Worker’s <code>/spy</code> route, then Stooq direct last. If scores stay unavailable, your deployed Worker may predate the <code>/spy</code> route — replace its code with the current <code>worker.js</code> (it includes <code>/spy</code> beside <code>/13f</code> and <code>/feed</code>) and redeploy, or add just this route. Free plan, no KV.</p>
+<p>SPY is tried in order: <code>./data/spy.csv</code>, then the same file on raw GitHub (workflow bot commits do not trigger a Pages redeploy, so the Pages copy can 404), then your Worker’s <code>/spy</code> route, then Stooq direct last. If scores stay unavailable, your deployed Worker may predate the <code>/spy</code> route — replace its code with the current <code>worker.js</code> (it includes <code>/spy</code> beside <code>/13f</code> and <code>/feed</code>) and redeploy, or add just this route. Free plan, no KV.</p>
 <pre>// inside your Worker's fetch handler, before the 404:
 if (url.pathname === "/spy") {
   const r = await fetch("https://stooq.com/q/d/l/?s=spy.us&amp;i=d");
@@ -711,8 +711,10 @@ syncPageSize();
 // ---- The warnings, scored: market-comments feed ----
 // Data lives in data/book.json as "warnings": [{date,quote,kind,source,sourceUrl}]
 // kind is "his-words" or "13f-press". Optional: origin, note, quoteExact:false.
-// SPY closes are fetched at runtime, in order: ./data/spy.csv (workflow-committed,
-// same origin), Worker /spy, Stooq direct last — never hardcoded.
+// SPY closes are fetched at runtime, in order: ./data/spy.csv, the same file
+// on raw GitHub (bot commits don't redeploy Pages, so Pages can 404 it),
+// Worker /spy, Stooq direct last — never hardcoded.
+var RAW_DATA_BASE="https://raw.githubusercontent.com/joeytribbianinakli/burry/main/data/";
 var warnRows=[], warnOrigin="none", warnFilter="all";
 var spyState={status:"idle",rows:[],fetchedAt:null,via:null,error:null};
 function normalizeWarnings(list){
@@ -770,8 +772,8 @@ function renderWarnings(){
   :spyState.status==="error"?"SPY unavailable":"Fetching SPY…";
  document.getElementById("warnSummary").innerHTML=
   "<span><b>"+warnRows.length+"</b> warnings</span><span><b>"+his+"</b> his words</span><span><b>"+f13+"</b> 13F press-read</span><span>"+spyBit+"</span>";
- document.getElementById("warnOrigin").textContent=warnOrigin==="data/book.json"
-  ?"warnings from data/book.json in this repo"
+ document.getElementById("warnOrigin").textContent=warnOrigin!=="none"
+  ?"warnings from "+warnOrigin
   :"data/book.json — no warnings loaded";
  document.getElementById("warnCount").textContent=rows.length+" shown";
  if(!warnRows.length){listEl.innerHTML='<div class="empty">'+(BOOK_STATE==="loading"?"Loading warnings from <code>data/book.json</code>…":"<b>No book data — data/book.json empty or unreachable.</b>")+'</div>';return}
@@ -817,9 +819,13 @@ function fetchSpyText(url){
 function loadSpy(){
  spyState.status="loading"; renderWarnings();
  var base=""; try{base=workerBase()}catch(e){}
- // Order matters: same-origin file first (fast, no CORS), Worker second,
- // Stooq direct last (it times out / is blocked in many browsers).
- var attempts=[{via:"data/spy.csv",url:"./data/spy.csv"}];
+ // Order matters: same-origin file first (fast, no CORS), raw GitHub second
+ // (bot commits don't trigger a Pages redeploy, so ./data/spy.csv can 404
+ // while the repo file exists), Worker third, Stooq direct last (it times
+ // out / is blocked in many browsers). Data files are cache-busted.
+ var bust="?t="+Date.now();
+ var attempts=[{via:"data/spy.csv",url:"./data/spy.csv"+bust},
+  {via:"data/spy.csv via raw GitHub fallback",url:RAW_DATA_BASE+"spy.csv"+bust}];
  if(base)attempts.push({via:"your Worker /spy",url:base+"/spy"});
  attempts.push({via:"Stooq direct",url:"https://stooq.com/q/d/l/?s=spy.us&i=d"});
  function attempt(i,lastErr){
@@ -865,11 +871,11 @@ TL=(Array.isArray(book.changes)?book.changes:[]).map(function(c){c=c||{};
 return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Not disclosed",c.sourceUrl?String(c.sourceUrl):null]});
 var snap=fmtDateLabel(book.snapshotDate);
 [].forEach.call(document.querySelectorAll(".snap-label"),function(el){el.textContent=snap});
-var originText=book.positions.length?"data/book.json · snapshot "+snap:"No book data — data/book.json empty or unreachable";
+var originText=book.positions.length?origin+" · snapshot "+snap:"No book data — data/book.json empty or unreachable";
 [].forEach.call(document.querySelectorAll(".book-origin"),function(el){el.textContent=originText});
 var bar=document.getElementById("bookBar"),st=document.getElementById("bookStatus");
 if(book.positions.length){bar.className="bookbar";
-st.innerHTML='<span class="ok">Loaded from data/book.json</span> · snapshot <b>'+esc(snap)+'</b>'
+st.innerHTML='<span class="ok">Loaded from '+esc(origin)+'</span> · snapshot <b>'+esc(snap)+'</b>'
 +(book.sourceNote?' · '+esc(book.sourceNote):"")}
 else{bar.className="bookbar empty-state";
 st.innerHTML='<span class="warn">No book data — data/book.json empty or unreachable.</span>'}
@@ -886,22 +892,50 @@ var elSize=document.getElementById("sizeNote");
 if(elSize){var stated=P.filter(function(x){return isStatedWt(qtyWt(x)[1])});
 elSize.innerHTML=(stated.length?stated.map(function(x){return "<b>"+esc(x[0])+"</b> "+esc(qtyWt(x)[1])}).join(" · "):"No stated weights in data/book.json.")+" "+cashTxt}
 var elChanges=document.getElementById("changesSrc");
-if(elChanges)elChanges.innerHTML="<b>Source:</b> data/book.json · snapshot "+esc(snap);
+if(elChanges)elChanges.innerHTML="<b>Source:</b> "+esc(origin)+" · snapshot "+esc(snap);
 var singles=P.filter(function(x){return /single-source/.test(sourceOf(x))});
 var elSingle=document.getElementById("caveatSingle");
 if(elSingle)elSingle.innerHTML="<b>Single-source:</b> "+(singles.length?singles.map(function(x){return esc(x[0]==="—"?x[1]:x[0])}).join(", ")+"." : "none in this snapshot.");
 warnRows=normalizeWarnings(book.warnings)||[];warnOrigin=warnRows.length?origin:"none";
 renderKpis();renderCharts();fillFilters();render();renderTimeline();renderWarnings()}
 function fetchBook(){
+// Try ./data/book.json first; on 404/failure/invalid/empty fall back to the
+// same file on raw GitHub — workflow bot commits don't trigger a GitHub
+// Pages redeploy, so the Pages copy can 404 while the repo file exists.
 // Cache-busting query on every pull so a fresh push is picked up immediately.
-return fetch("./data/book.json?t="+Date.now(),{cache:"no-store",headers:{"Accept":"application/json"}})
-.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);
-return r.json().catch(function(){throw new Error("data/book.json is not valid JSON")})})
-.then(function(book){applyBook(book,"data/book.json");
-return{ok:book.positions.length>0,snapshotDate:book.snapshotDate,updatedAt:book.updatedAt}})
-.catch(function(e){var msg=String(e&&e.message||e);
-applyEmptyBook(msg);
-return{ok:false,error:msg}})}
+var bust="?t="+Date.now();
+var attempts=[
+ {origin:"data/book.json",url:"./data/book.json"+bust},
+ {origin:"data/book.json via raw GitHub fallback",url:RAW_DATA_BASE+"book.json"+bust}];
+var errors=[],emptyBook=null,emptyOrigin=null;
+function attempt(i){
+ if(i>=attempts.length){
+  if(emptyBook){applyBook(emptyBook,emptyOrigin);
+   return Promise.resolve({ok:false,error:"positions array is empty"})}
+  var msg=errors.join(" · ");
+  applyEmptyBook(msg);
+  return Promise.resolve({ok:false,error:msg})}
+ var a=attempts[i];
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):null;
+ return fetch(a.url,{cache:"no-store",headers:{"Accept":"application/json"},
+   signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){if(timer)clearTimeout(timer);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.text()})
+ .then(function(txt){
+  var book;
+  try{book=JSON.parse(txt)}catch(x){throw new Error("not valid JSON")}
+  if(!book||!Array.isArray(book.positions))throw new Error("no positions array");
+  if(!book.positions.length){
+   if(!emptyBook){emptyBook=book;emptyOrigin=a.origin}
+   throw new Error("positions array is empty")}
+  applyBook(book,a.origin);
+  return{ok:true,snapshotDate:book.snapshotDate,updatedAt:book.updatedAt}})
+ .catch(function(e){if(timer)clearTimeout(timer);
+  errors.push(a.origin+": "+String(e&&e.message||e));
+  return attempt(i+1)})}
+return attempt(0)}
 function applyEmptyBook(error){
 BOOK=null;BOOK_ORIGIN="none";BOOK_STATE=error?"empty":"loading";BOOK_ERROR=error||null;
 P=[];TL=[];warnRows=[];warnOrigin="none";
