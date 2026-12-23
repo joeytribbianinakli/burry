@@ -42,7 +42,7 @@ button:hover{filter:brightness(1.06)}
 .brow .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--long));border-radius:99px}
 .donutwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.legend{font-size:14px;display:grid;gap:7px;min-width:0}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:10px;margin:14px 0 10px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;margin:14px 0 10px}
 .filters>*{min-width:0;width:100%}
 @media(max-width:820px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
 .toolbar{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:10px 0 12px;box-shadow:var(--shadow)}
@@ -50,9 +50,6 @@ button:hover{filter:brightness(1.06)}
 .chip{min-height:34px;border-radius:99px;background:var(--chip);color:var(--mut);border:1px solid transparent;font-weight:680;font-size:13.5px;padding:5px 12px}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.seg{display:inline-flex;flex:none;background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
-.seg button{min-height:32px;border:0;background:transparent;color:var(--mut);border-radius:99px;padding:5px 15px;font-weight:720;font-size:13.5px}
-.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .group{margin:22px 0 10px;font-size:19px;font-weight:760;letter-spacing:-.01em}.group span{color:var(--mut);font-weight:550;font-size:13.5px}
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
 .pos{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 16px;min-width:0;overflow-wrap:anywhere;box-shadow:var(--shadow)}
@@ -78,7 +75,7 @@ button:hover{filter:brightness(1.06)}
 .empty{padding:28px;text-align:center;color:var(--mut);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
 .f13fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0}
 .workerbar input{flex:1 1 280px;min-width:0}.workerbar .setup{flex:1 1 100%;font-size:13.5px;color:var(--mut);margin:0}
-.f13controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.f13controls label{font-weight:680;font-size:14px}
+.f13controls{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.f13controls label{font-weight:680;font-size:14px}
 .f13controls select{flex:1 1 280px;min-width:0}#f13meta{font-size:14px;color:var(--mut);margin:10px 0}#f13meta b{color:var(--ink)}
 .f13card .tk{font-size:16.5px}.err{border-color:var(--short);color:var(--ink);text-align:left}.err b{color:var(--short)}
 code{background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
@@ -140,7 +137,6 @@ col.c-ticker{width:13%}col.c-company{width:30%}col.c-dir{width:15%}col.c-qty{wid
 col.f-issuer{width:32%}col.f-qty{width:18%}col.f-value{width:24%}col.f-source{width:26%}
 .toolbar{top:6px;padding:7px 8px}
 .chip{font-size:12.5px;padding:4px 10px;min-height:32px}
-.seg button{padding:5px 12px;font-size:12.5px;min-height:30px}
 .kpi{padding:13px 14px}.kpi .n{font-size:28px}
 }
 
@@ -213,12 +209,40 @@ details.pos-group>summary .gcount{color:var(--mut);font-weight:550;font-size:13.
 details.pos-group>summary:hover{color:var(--accent)}
 .vstamp{display:inline-block;background:var(--longbg);color:var(--long);font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;vertical-align:middle}
 .qtyline{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+
+/* Sortable / reorderable / paginated tables */
+.table-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pagesize-label{font-size:13.5px;font-weight:650;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+.pagesize-label select{min-height:34px;padding:4px 8px;font-size:13.5px}
+.col-fold{margin:0;position:static}
+.col-panel{position:absolute;right:8px;top:calc(100% + 6px);width:min(290px,88vw);z-index:60;margin-top:0}
+.col-panel .small{margin:0 0 6px}
+.colrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.colrow-btns{display:inline-flex;gap:5px;flex:none}
+.mini-btn{min-height:30px;padding:3px 10px;font-size:13px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.mini-btn:disabled{opacity:.35;cursor:default}
+.col-panel-btns{display:flex;gap:8px;margin-top:10px}.col-panel-btns .mini-btn{flex:1}
+th.sortable{cursor:pointer;user-select:none;-webkit-user-select:none}
+th.sortable:hover{color:var(--accent)}
+th.sorted{color:var(--accent)}
+.sort-arrow{font-size:10px;white-space:nowrap}
+th.dragging{opacity:.45}
+th.drag-over{box-shadow:inset 3px 0 0 var(--accent)}
+.tvlink{color:var(--ink);text-decoration:none;font-weight:800}
+.tvlink:hover{color:var(--accent);text-decoration:underline}
+.tvlink .ext{font-size:10px;color:var(--accent);font-weight:700}
+a.srcpill{text-decoration:none}
+a.srcpill:hover{text-decoration:underline;color:var(--accent)}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pager-btns{display:inline-flex;gap:8px;align-items:center}
+.pager-btn{min-height:32px;padding:4px 12px;font-size:13px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.pager-btn:disabled{opacity:.35;cursor:default}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.toolbar{position:static}.themebtn{display:none}}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub"><span class="vstamp">Build vDec23</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
+<p class="sub"><span class="vstamp">Build vDec23b</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
 <p class="src section-src"><span class="book-origin">embedded fallback</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
@@ -245,9 +269,9 @@ details.pos-group>summary:hover{color:var(--accent)}
 <h4>Free Worker setup (one time)</h4>
 <p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → Create Worker → paste <code>worker.js</code> → Deploy → paste the <code>*.workers.dev</code> URL above. Free plan only; saved in this browser. Without it, 13F numbers stay hidden.</p>
 <h4>Repo setup — no KV</h4>
-<p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
+<p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Per position, optional <code>sourceUrl</code> (link target) and <code>tradingView</code> (e.g. <code>ASX:TPW</code>). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
 <h4>Sources &amp; honesty</h4>
-<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row/card names its source; single-source items are labelled.</li><li>Book + warnings load from <code>data/book.json</code>; embedded fallback is labelled.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
+<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row names its source; source + ticker are links; single-source items are labelled.</li><li>Book + warnings load from <code>data/book.json</code>; embedded fallback is labelled.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
 </div></details>
 
 <section class="kpis" id="kpis"></section>
@@ -267,14 +291,13 @@ details.pos-group>summary:hover{color:var(--accent)}
 <select id="fCountry" aria-label="Filter by country"></select>
 <select id="fSector" aria-label="Filter by sector"></select>
 <select id="fType" aria-label="Filter by instrument type"></select>
-<select id="sortBy" aria-label="Sort positions"><option value="default">Sort: Largest first</option><option value="az">Sort: A–Z</option></select>
 <select id="groupBy" aria-label="Group by"><option value="direction">Group: Direction</option><option value="country">Group: Country</option><option value="sector">Group: Sector</option><option value="type">Group: Instrument type</option><option value="none">No grouping</option></select>
 </div>
 <div class="toolbar">
 <div class="chips" id="dirChips" aria-label="Filter by direction"></div>
-<div class="seg" role="group" aria-label="Positions view: cards or table">
-<button type="button" data-view-btn="cards" aria-pressed="false">Cards</button>
-<button type="button" data-view-btn="table" aria-pressed="true">Table</button>
+<div class="table-tools">
+<label class="pagesize-label">Rows <select class="page-size" aria-label="Rows per page"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="all">All</option></select></label>
+<details class="fold col-fold"><summary>Columns</summary><div class="fold-body col-panel"><p class="small">Click a header to sort. Drag a header, or use ← →, to move it. Order is saved in this browser.</p><div id="posColList"></div><div class="col-panel-btns"><button type="button" class="mini-btn" data-reset-cols="pos">Reset columns</button><button type="button" class="mini-btn" data-reset-sort="pos">Reset sort</button></div></div></details>
 </div>
 </div>
 <p class="small" id="count"></p>
@@ -318,13 +341,11 @@ if (url.pathname === "/spy") {
 <label for="f13Select">Filing quarter</label>
 <select id="f13Select" aria-label="Select 13F filing quarter" disabled><option>Worker URL needed — see Setup &amp; about ↑</option></select>
 <button id="f13Refresh" type="button">Re-fetch 13F</button>
-<div class="seg" role="group" aria-label="13F view: cards or table">
-<button type="button" data-view-btn="cards" aria-pressed="false">Cards</button>
-<button type="button" data-view-btn="table" aria-pressed="true">Table</button>
-</div>
+<label class="pagesize-label">Rows <select class="page-size" aria-label="13F rows per page"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="all">All</option></select></label>
+<details class="fold col-fold"><summary>Columns</summary><div class="fold-body col-panel"><p class="small">Click a header to sort. Drag a header, or use ← →, to move it. Order is saved in this browser.</p><div id="f13ColList"></div><div class="col-panel-btns"><button type="button" class="mini-btn" data-reset-cols="f13">Reset columns</button><button type="button" class="mini-btn" data-reset-sort="f13">Reset sort</button></div></div></details>
 </div>
 <p id="f13meta">SEC EDGAR via Worker — not connected.</p>
-<div class="rows" id="f13rows"></div>
+<div id="f13rows"></div>
 
 
 <div class="headrow"><h2 id="changesHeading">Latest changes · <span class="snap-label">December 23, 2026</span></h2><details class="fold"><summary>Sources</summary><div class="fold-body"><p id="changesSrc"><b>Source:</b> dated on each entry; single-source items are labelled.</p></div></details></div>
@@ -433,7 +454,7 @@ document.getElementById("donut").innerHTML='<circle cx="21" cy="21" r="15.9" fil
 document.getElementById("donutLegend").innerHTML='<span><span class="dot" style="background:var(--long)"></span>Long — <b>'+L+'</b> ('+Math.round(lp)+'%)</span><span><span class="dot" style="background:var(--short)"></span>Short — <b>'+S+'</b> ('+Math.round(100-lp)+'%)</span>';})()}
 var chips=document.getElementById("dirChips");
 chips.innerHTML=dirs.map(function(d){return '<button type="button" class="chip" data-d="'+d+'" aria-pressed="'+(d==="All")+'">'+(d==="Order not filled"?"Orders":d)+'</button>'}).join("");
-chips.addEventListener("click",function(e){if(!e.target.dataset.d)return;curDir=e.target.dataset.d;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.dataset.d===curDir)});render()});
+chips.addEventListener("click",function(e){if(!e.target.dataset.d)return;curDir=e.target.dataset.d;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.dataset.d===curDir)});posPages={};render()});
 function fill(id,idx,label){var el=document.getElementById(id),keep=el.value;
 var vals=[...new Set(P.map(function(p){return idx===4?broadSector(p[4]):idx===3?shortCountry(p[3]):p[idx]}).filter(Boolean))].sort();
 el.innerHTML='<option value="">'+label+': all</option>'+vals.map(function(v){return '<option>'+esc(v)+'</option>'}).join("");
@@ -451,7 +472,7 @@ var el=document.getElementById("fType"),keep=el.value;
 var vals=["Common","Calls","Puts","Preferred","Order","Watch"].filter(function(v){return P.some(function(p){return typeLegs(p[5]).indexOf(v)>-1})});
 el.innerHTML='<option value="">Type: all</option>'+vals.map(function(v){return '<option>'+v+'</option>'}).join("");
 if(vals.indexOf(keep)>-1)el.value=keep}
-["q","fCountry","fSector","fType","groupBy","sortBy"].forEach(function(id){document.getElementById(id).addEventListener("input",render)});
+["q","fCountry","fSector","fType","groupBy"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){posPages={};render()})});
 var gIdx={direction:2,country:3,sector:4,type:5};
 // Source for every position. Dated where the disclosure date is known;
 // otherwise honestly tagged as the curated Dec 22 snapshot — never a guessed date.
@@ -572,63 +593,225 @@ else if(p[2]==="Order not filled")wt="None";
 else if(p[2]==="Closed")wt="None";
 else wt=stated||"Not disclosed"}
 return[qty,wt]}
-function sizeFields(p){
-var src=sourceOf(p),qw=qtyWt(p);
-function sub(v,kind){if(v.indexOf("Not disclosed")===0)return shortSource(src);
-if(v.indexOf("None")===0)return kind+" — "+src;
-return src}
-var qty=[qw[0],sub(qw[0],"No quantity"),qw[0].indexOf("Not disclosed")===0?1:0];
-var wt=[qw[1],isStatedWt(qw[1])?shortSource(src):sub(qw[1],"No weight"),qw[1].indexOf("Not disclosed")===0?1:0];
-function f(l,a,wide){var v=isStatedWt(a[0])?'<span class="wtwords">'+esc(a[0])+'</span>':esc(a[0]);return '<div class="field'+(wide?" wide":"")+'"><div class="fl">'+l+'</div><div class="fv'+(a[2]?" undisclosed":"")+'">'+v+'</div><div class="fs">'+esc(a[1])+'</div></div>'}
-var extra="";
-if(p[10]&&qw[1].indexOf(String(p[10]))===-1)extra=f("Disclosed figure",[String(p[10]),src,0],true);
-return '<div class="fields">'+f("Quantity",qty)+f("Portfolio weight",wt)+extra+'</div>'}
-
-// View mode: compact tabular list (default) or cards. Remembered in localStorage.
-var viewMode="table";
-try{var savedView=localStorage.getItem("burryTrackerView");if(savedView==="cards"||savedView==="table")viewMode=savedView}catch(e){}
-function syncViewButtons(){[].forEach.call(document.querySelectorAll("[data-view-btn]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-view-btn")===viewMode))})}
-function setView(v){if(v!=="cards"&&v!=="table")return;viewMode=v;
-try{localStorage.setItem("burryTrackerView",v)}catch(e){}
-syncViewButtons();render();
-if(typeof f13State!=="undefined"&&f13State)render13F()}
-function tableRow(p){var bc=p[2]==="Order not filled"?"Order":p[2],src=sourceOf(p),single=/single-source/.test(src),qw=qtyWt(p);
-var dirLabel=p[2]==="Order not filled"?"Order":p[2];
+// Table only. Columns: click header to sort (asc/desc), drag header (or
+// Columns panel arrows) to reorder — order + page size saved in localStorage.
+var SUBSTACK_URL="https://michaeljburry.substack.com/";
+function sourceUrlOf(p){var u=p[12];
+if(u&&/^https?:\/\//i.test(String(u)))return String(u);
+if(/substack|stocktwits/i.test(sourceOf(p)))return SUBSTACK_URL;
+return ""} // e.g. TTM + Cointime: no verified URL in source, shown unlinked
+function sourcePillHtml(p){var src=sourceOf(p),url=sourceUrlOf(p),single=/single-source/.test(src);
+var inner=esc(shortSource(src))+(url?' ↗':"");
+var cls="srcpill"+(single?" single":"");
+return url?'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(src)+' — open source">'+inner+'</a>'
+:'<span class="'+cls+'" title="'+esc(src)+'">'+inner+'</span>'}
+var TV_SPECIAL={"LVMH":"EURONEXT:MC","Xiaomi":"HKEX:1810","BYD":"HKEX:1211","NDX":"TVC:NDX"};
+function tvSymbol(p){if(p[13])return String(p[13]);
+var t=String(p[0]||"").trim();
+if(!t||t==="—"||/anthropic/i.test(String(p[1]||"")))return "";
+if(TV_SPECIAL[t])return TV_SPECIAL[t];
+var m;
+if(m=t.match(/^(.+)\.AX$/i))return "ASX:"+m[1].toUpperCase();
+if(m=t.match(/^(\d+)\.HK$/i))return "HKEX:"+String(parseInt(m[1],10));
+if(m=t.match(/^(\d+)\.T$/i))return "TSE:"+m[1];
+if(m=t.match(/^(.+)\.[A-Z]{1,3}$/i))return m[1].toUpperCase();
+return t.toUpperCase()}
+function tvUrl(p){var s=tvSymbol(p);
+return s?"https://www.tradingview.com/chart/?symbol="+encodeURIComponent(s):""}
+function tickerHtml(p){var url=tvUrl(p);
+if(!url)return esc(p[0]);
+return '<a class="tvlink" href="'+esc(url)+'" target="_blank" rel="noopener" title="Open '+esc(tvSymbol(p))+' on TradingView">'+esc(p[0])+' <span class="ext">↗</span></a>'}
+var POS_COLS=[
+{id:"ticker",label:"Ticker",cls:"c-ticker"},
+{id:"company",label:"Company",cls:"c-company"},
+{id:"direction",label:"Direction",short:"Dir.",cls:"c-dir"},
+{id:"country",label:"Country",cls:"c-country"},
+{id:"sector",label:"Sector",cls:"c-sector"},
+{id:"type",label:"Type",cls:"c-type"},
+{id:"qty",label:"Qty / weight",cls:"c-qty",numeric:true},
+{id:"source",label:"Source",cls:"c-source"}];
+var F13_COLS=[
+{id:"issuer",label:"Issuer",cls:"f-issuer"},
+{id:"type",label:"Type",cls:"f-type"},
+{id:"qty",label:"Quantity",cls:"f-qty",numeric:true},
+{id:"value",label:"Value",cls:"f-value",numeric:true},
+{id:"weight",label:"Weight % (filed)",cls:"f-weight",numeric:true},
+{id:"source",label:"Source",cls:"f-source"}];
+function colById(cols,id){for(var i=0;i<cols.length;i++)if(cols[i].id===id)return cols[i];return cols[0]}
+function loadOrder(key,cols){var ids=cols.map(function(c){return c.id});
+try{var a=JSON.parse(localStorage.getItem(key)||"null");
+if(Array.isArray(a)){var out=a.filter(function(id){return ids.indexOf(id)>-1});
+ids.forEach(function(id){if(out.indexOf(id)<0)out.push(id)});return out}}catch(e){}
+return ids}
+var posOrder=loadOrder("burryTrackerPosCols",POS_COLS);
+var f13Order=loadOrder("burryTrackerF13Cols",F13_COLS);
+var posSort=null,f13Sort=null; // {id,dir:1 asc|-1 desc}; null = default order
+var pageSize=10,posPages={},f13Page=1,preserveOpenOnce=false;
+try{var ps=localStorage.getItem("burryTrackerPageSize");
+if(ps==="all")pageSize="all";else if([10,25,50].indexOf(+ps)>-1)pageSize=+ps}catch(e){}
+function saveOrder(scope){try{localStorage.setItem(scope==="pos"?"burryTrackerPosCols":"burryTrackerF13Cols",
+JSON.stringify(scope==="pos"?posOrder:f13Order))}catch(e){}}
+function headerHtml(cols,order,sort,scope){return order.map(function(id){
+var c=colById(cols,id),active=sort&&sort.id===id;
+var label=c.short?'<span class="h-full">'+esc(c.label)+'</span><span class="h-short">'+esc(c.short)+'</span>':esc(c.label);
+return '<th scope="col" class="sortable '+c.cls+(active?" sorted":"")+'" draggable="true" data-scope="'+scope+'" data-col="'+id+'" tabindex="0"'
++(active?' aria-sort="'+(sort.dir===1?"ascending":"descending")+'"':"")
++' aria-label="'+esc(c.label)+' — click to sort, drag to move column" title="Click to sort · drag to move column">'+label
++'<span class="sort-arrow" aria-hidden="true">'+(active?(sort.dir===1?" ▲":" ▼"):"")+'</span></th>'}).join("")}
+function pageSlice(rows,page){
+if(pageSize==="all")return{rows:rows,page:1,pages:1,from:rows.length?1:0,to:rows.length};
+var pages=Math.max(1,Math.ceil(rows.length/pageSize));
+page=Math.min(Math.max(1,page||1),pages);
+var start=(page-1)*pageSize;
+return{rows:rows.slice(start,start+pageSize),page:page,pages:pages,
+from:rows.length?start+1:0,to:Math.min(rows.length,start+pageSize)}}
+function pagerHtml(scope,key,info,total){
+return '<div class="pager"><span>'+info.from+'–'+info.to+' of '+total+'</span>'
++'<span class="pager-btns"><button type="button" class="pager-btn" data-pager="'+scope+'" data-key="'+esc(key)+'" data-dir="-1"'+(info.page<=1?" disabled":"")+'>‹ Prev</button>'
++'<span>Page '+info.page+' / '+info.pages+'</span>'
++'<button type="button" class="pager-btn" data-pager="'+scope+'" data-key="'+esc(key)+'" data-dir="1"'+(info.page>=info.pages?" disabled":"")+'>Next ›</button></span></div>'}
+function posCellHtml(p,id){var bc=p[2]==="Order not filled"?"Order":p[2],qw=qtyWt(p);
+if(id==="ticker")return '<td class="tkcell">'+tickerHtml(p)+'</td>';
+if(id==="company")return '<td><span class="coname">'+esc(p[1])+'</span><span class="cellmeta">'+esc(shortCountry(p[3]))+' · '+esc(broadSector(p[4]))+'<span class="meta-type"> · '+esc(shortType(p[5],p[2]))+'</span></span><span class="cellnote" title="'+esc(p[6])+'">'+esc(p[6])+'</span></td>';
+if(id==="direction")return '<td><span class="badge b-'+bc+'" title="'+esc(p[2])+'">'+esc(bc)+'</span></td>';
+if(id==="country")return '<td class="c-country">'+esc(shortCountry(p[3]))+'</td>';
+if(id==="sector")return '<td class="c-sector">'+esc(broadSector(p[4]))+'</td>';
+if(id==="type")return '<td class="c-type">'+esc(shortType(p[5],p[2]))+'</td>';
+if(id==="source")return '<td>'+sourcePillHtml(p)+'</td>';
 var qwHtml;
-if(isStatedWt(qw[1])){var chip=qw[1].replace(/ · (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}$/,"");qwHtml='<span class="wtwords" title="'+esc(qw[1])+'">'+esc(chip).replace(/· /g,"·<wbr> ")+'</span><span class="qtyline">Qty: '+esc(qw[0])+'</span>'}
+if(isStatedWt(qw[1])){var chip=qw[1].replace(/ · (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}$/,"");
+qwHtml='<span class="wtwords" title="'+esc(qw[1])+'">'+esc(chip).replace(/· /g,"·<wbr> ")+'</span><span class="qtyline">Qty: '+esc(qw[0])+'</span>'}
 else if(qw[0]===qw[1])qwHtml=esc(qw[0]);
 else qwHtml=esc(qw[0])+'<span class="qtyline">Weight: '+esc(qw[1])+'</span>';
-return '<tr><td class="tkcell">'+esc(p[0])+'</td>'
-+'<td><span class="coname">'+esc(p[1])+'</span><span class="cellmeta">'+esc(shortCountry(p[3]))+' · '+esc(broadSector(p[4]))+'<span class="meta-type"> · '+esc(shortType(p[5],p[2]))+'</span></span><span class="cellnote" title="'+esc(p[6])+'">'+esc(p[6])+'</span></td>'
-+'<td><span class="badge b-'+bc+'" title="'+esc(p[2])+'">'+esc(dirLabel)+'</span></td>'
-+'<td class="c-country">'+esc(shortCountry(p[3]))+'</td><td class="c-sector">'+esc(broadSector(p[4]))+'</td><td class="c-type">'+esc(shortType(p[5],p[2]))+'</td>'
-+'<td class="num'+(!isStatedWt(qw[1])&&qw[0].indexOf("Not disclosed")===0?" undisclosed":"")+'">'+qwHtml+'</td>'
-+'<td><span class="srcpill'+(single?" single":"")+'" title="'+esc(src)+'">'+esc(shortSource(src))+'</span></td></tr>'}
-function positionsTable(rows){
-return '<div class="tblwrap"><table class="pos-table"><colgroup><col class="c-ticker"><col class="c-company"><col class="c-dir"><col class="c-country"><col class="c-sector"><col class="c-type"><col class="c-qty"><col class="c-source"></colgroup>'
-+'<thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col"><span class="h-full">Direction</span><span class="h-short">Dir.</span></th><th scope="col" class="c-country">Country</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="c-type">Type</th><th scope="col">Qty / weight</th><th scope="col">Source</th></tr></thead>'
-+'<tbody>'+rows.map(tableRow).join("")+'</tbody></table></div>'}
-function card(p){var bc=p[2]==="Order not filled"?"Order":p[2],src=sourceOf(p),single=/single-source/.test(src);
-return '<article class="pos"><div class="top"><div><span class="tk">'+esc(p[0])+'</span> <span class="nm">'+esc(p[1])+'</span></div><span class="badge b-'+bc+'">'+esc(p[2])+'</span></div><div class="meta"><span>'+esc(shortCountry(p[3]))+'</span><span>'+esc(broadSector(p[4]))+'</span><span>'+esc(shortType(p[5],p[2]))+'</span></div>'+sizeFields(p)+'<p class="note">'+esc(p[6])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(src)+'">'+esc(shortSource(src))+'</p></article>'}
+return '<td class="num'+(!isStatedWt(qw[1])&&qw[0].indexOf("Not disclosed")===0?" undisclosed":"")+'">'+qwHtml+'</td>'}
+function positionsTable(rows,key){
+var info=pageSlice(rows,posPages[key]||1);posPages[key]=info.page;
+return '<div class="tblwrap"><table class="pos-table"><colgroup>'
++posOrder.map(function(id){return '<col class="'+colById(POS_COLS,id).cls+'">'}).join("")
++'</colgroup><thead><tr>'+headerHtml(POS_COLS,posOrder,posSort,"pos")+'</tr></thead>'
++'<tbody>'+info.rows.map(function(p){return '<tr>'+posOrder.map(function(id){return posCellHtml(p,id)}).join("")+'</tr>'}).join("")+'</tbody></table>'
++pagerHtml("pos",key,info,rows.length)+'</div>'}
+function posSortValue(p,id){
+if(id==="ticker")return String(p[0]).toLowerCase();
+if(id==="company")return String(p[1]).toLowerCase();
+if(id==="direction")return dirs.indexOf(p[2]);
+if(id==="country")return shortCountry(p[3]).toLowerCase();
+if(id==="sector")return broadSector(p[4]).toLowerCase();
+if(id==="type")return shortType(p[5],p[2]).toLowerCase();
+if(id==="source")return shortSource(sourceOf(p)).toLowerCase();
+return -statedRank(p)} // qty/weight: higher = larger stated size
+function compareVals(a,b){return (typeof a==="number"&&typeof b==="number")?a-b:String(a).localeCompare(String(b))}
 function render(){var q=document.getElementById("q").value.toLowerCase(),fc=document.getElementById("fCountry").value,fs=document.getElementById("fSector").value,ft=document.getElementById("fType").value,gb=document.getElementById("groupBy").value;
-var sortBy=document.getElementById("sortBy").value;
 var rows=P.filter(function(p){return (curDir==="All"||p[2]===curDir)&&(!fc||shortCountry(p[3])===fc)&&(!fs||broadSector(p[4])===fs)&&(!ft||typeLegs(p[5]).indexOf(ft)>-1)&&(!q||(p.join(" ")+" "+sourceOf(p)).toLowerCase().indexOf(q)>-1)});
-rows=rows.map(function(p,i){return[p,i]}).sort(function(a,b){return sortBy==="az"?a[0][0].localeCompare(b[0][0]):statedRank(a[0])-statedRank(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
-document.getElementById("count").textContent=rows.reduce(function(a,p){return a+w(p)},0)+" positions · largest first";
+rows=rows.map(function(p,i){return[p,i]}).sort(function(a,b){
+if(posSort){var c=compareVals(posSortValue(a[0],posSort.id),posSortValue(b[0],posSort.id));
+if(c)return posSort.dir*c}
+else{var d=statedRank(a[0])-statedRank(b[0]);if(d)return d}
+return a[1]-b[1]}).map(function(x){return x[0]});
+var sortLabel=posSort?("sorted by "+colById(POS_COLS,posSort.id).label+" "+(posSort.dir===1?"▲":"▼")):"largest first";
+document.getElementById("count").textContent=rows.reduce(function(a,p){return a+w(p)},0)+" positions · "+sortLabel+" · click a header to sort, drag to reorder";
 var el=document.getElementById("list");
-if(!rows.length){el.innerHTML='<div class="empty">No positions match those filters.</div>';return}
-function block(list){return viewMode==="table"?positionsTable(list):'<div class="rows">'+list.map(card).join("")+'</div>'}
-if(gb==="none"){el.innerHTML=block(rows);return}
+if(!rows.length){el.innerHTML='<div class="empty">No positions match those filters.</div>';preserveOpenOnce=false;return}
+var openState=null;
+if(preserveOpenOnce){openState={};
+[].forEach.call(el.querySelectorAll("details.pos-group"),function(d){openState[d.getAttribute("data-group")]=d.open})}
+preserveOpenOnce=false;
+if(gb==="none"){el.innerHTML=positionsTable(rows,"__all");return}
 var groups={},order=[];rows.forEach(function(p){var k=gb==="sector"?broadSector(p[4]):gb==="country"?shortCountry(p[3]):gb==="type"?shortType(p[5],p[2]):p[gIdx[gb]];if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(p)});
 if(gb==="direction")order.sort(function(a,b){return dirs.indexOf(a)-dirs.indexOf(b)});
 else order.sort(function(a,b){return groups[b].reduce(function(x,p){return x+w(p)},0)-groups[a].reduce(function(x,p){return x+w(p)},0)});
 var searching=!!q||!!fc||!!fs||!!ft;
 el.innerHTML=order.map(function(k,i){
-var open=searching||curDir!=="All"||(gb==="direction"?k==="Long":i===0);
-return '<details class="pos-group"'+(open?" open":"")+'><summary>'+esc(k)+' <span class="gcount">'+groups[k].reduce(function(a,p){return a+w(p)},0)+'</span></summary>'+block(groups[k])+'</details>'}).join("")}
+var open=openState&&k in openState?openState[k]:(searching||curDir!=="All"||(gb==="direction"?k==="Long":i===0));
+return '<details class="pos-group" data-group="'+esc(k)+'"'+(open?" open":"")+'><summary>'+esc(k)+' <span class="gcount">'+groups[k].reduce(function(a,p){return a+w(p)},0)+'</span></summary>'+positionsTable(groups[k],k)+'</details>'}).join("")}
+function renderColList(elId,cols,order,scope){var el=document.getElementById(elId);if(!el)return;
+el.innerHTML=order.map(function(id,i){var c=colById(cols,id);
+return '<div class="colrow"><span>'+esc(c.label)+'</span><span class="colrow-btns">'
++'<button type="button" class="mini-btn" data-move="'+scope+'" data-col="'+id+'" data-dir="-1"'+(i===0?" disabled":"")+' aria-label="Move '+esc(c.label)+' left">←</button>'
++'<button type="button" class="mini-btn" data-move="'+scope+'" data-col="'+id+'" data-dir="1"'+(i===order.length-1?" disabled":"")+' aria-label="Move '+esc(c.label)+' right">→</button>'
++'</span></div>'}).join("")}
+function renderColLists(){renderColList("posColList",POS_COLS,posOrder,"pos");
+renderColList("f13ColList",F13_COLS,f13Order,"f13")}
+function refreshTable(scope){
+if(scope==="pos"){preserveOpenOnce=true;render()}
+else if(typeof f13State!=="undefined"&&f13State)render13F()}
+function moveColumn(scope,id,dir){var order=scope==="pos"?posOrder:f13Order;
+var i=order.indexOf(id),j=i+dir;
+if(i<0||j<0||j>=order.length)return;
+order.splice(j,0,order.splice(i,1)[0]);
+saveOrder(scope);renderColLists();refreshTable(scope)}
+function toggleSort(scope,id){var cols=scope==="pos"?POS_COLS:F13_COLS,c=colById(cols,id);
+var cur=scope==="pos"?posSort:f13Sort;
+var next=cur&&cur.id===id?{id:id,dir:-cur.dir}:{id:id,dir:c.numeric?-1:1};
+if(scope==="pos"){posSort=next;posPages={}}else{f13Sort=next;f13Page=1}
+refreshTable(scope)}
+function syncPageSize(){[].forEach.call(document.querySelectorAll(".page-size"),function(sel){sel.value=String(pageSize)})}
+document.addEventListener("click",function(e){
+var t=e.target;
+var pager=t.closest?t.closest("[data-pager]"):null;
+if(pager&&!pager.disabled){var scope=pager.getAttribute("data-pager"),dir=+pager.getAttribute("data-dir");
+if(scope==="pos"){var key=pager.getAttribute("data-key");posPages[key]=(posPages[key]||1)+dir;preserveOpenOnce=true;render()}
+else{f13Page+=dir;if(typeof f13State!=="undefined"&&f13State)render13F()}
+return}
+var mv=t.closest?t.closest("[data-move]"):null;
+if(mv&&!mv.disabled){moveColumn(mv.getAttribute("data-move"),mv.getAttribute("data-col"),+mv.getAttribute("data-dir"));return}
+var rc=t.closest?t.closest("[data-reset-cols]"):null;
+if(rc){var sc=rc.getAttribute("data-reset-cols");
+if(sc==="pos")posOrder=POS_COLS.map(function(c){return c.id});
+else f13Order=F13_COLS.map(function(c){return c.id});
+saveOrder(sc);renderColLists();refreshTable(sc);return}
+var rs=t.closest?t.closest("[data-reset-sort]"):null;
+if(rs){var sc2=rs.getAttribute("data-reset-sort");
+if(sc2==="pos"){posSort=null;posPages={}}else{f13Sort=null;f13Page=1}
+refreshTable(sc2);return}
+var th=t.closest?t.closest("th.sortable"):null;
+if(th)toggleSort(th.getAttribute("data-scope"),th.getAttribute("data-col"))});
+document.addEventListener("keydown",function(e){
+var th=e.target&&e.target.closest?e.target.closest("th.sortable"):null;
+if(th&&(e.key==="Enter"||e.key===" ")){e.preventDefault();
+toggleSort(th.getAttribute("data-scope"),th.getAttribute("data-col"))}});
+[].forEach.call(document.querySelectorAll(".page-size"),function(sel){
+sel.addEventListener("change",function(){
+pageSize=sel.value==="all"?"all":+sel.value;
+try{localStorage.setItem("burryTrackerPageSize",String(pageSize))}catch(e){}
+posPages={};f13Page=1;syncPageSize();preserveOpenOnce=true;render();
+if(typeof f13State!=="undefined"&&f13State)render13F()})});
+var dragCol=null;
+document.addEventListener("dragstart",function(e){
+var th=e.target&&e.target.closest?e.target.closest("th.sortable"):null;
+if(!th)return;
+dragCol={scope:th.getAttribute("data-scope"),id:th.getAttribute("data-col")};
+th.classList.add("dragging");
+if(e.dataTransfer){e.dataTransfer.effectAllowed="move";
+try{e.dataTransfer.setData("text/plain",dragCol.scope+":"+dragCol.id)}catch(err){}}});
+document.addEventListener("dragover",function(e){
+if(!dragCol)return;
+var th=e.target&&e.target.closest?e.target.closest("th.sortable"):null;
+if(!th||th.getAttribute("data-scope")!==dragCol.scope)return;
+e.preventDefault();
+if(e.dataTransfer)e.dataTransfer.dropEffect="move";
+[].forEach.call(document.querySelectorAll("th.drag-over"),function(x){if(x!==th)x.classList.remove("drag-over")});
+th.classList.add("drag-over")});
+document.addEventListener("drop",function(e){
+if(!dragCol)return;
+var th=e.target&&e.target.closest?e.target.closest("th.sortable"):null;
+if(!th||th.getAttribute("data-scope")!==dragCol.scope){dragCol=null;return}
+e.preventDefault();
+var scope=dragCol.scope,fromId=dragCol.id,toId=th.getAttribute("data-col");
+dragCol=null;
+if(fromId===toId)return;
+var order=scope==="pos"?posOrder:f13Order;
+var rect=th.getBoundingClientRect();
+var after=e.clientX>rect.left+rect.width/2;
+order.splice(order.indexOf(fromId),1);
+var at=order.indexOf(toId)+(after?1:0);
+order.splice(at,0,fromId);
+saveOrder(scope);renderColLists();refreshTable(scope)});
+document.addEventListener("dragend",function(){dragCol=null;
+[].forEach.call(document.querySelectorAll("th.dragging,th.drag-over"),function(x){x.classList.remove("dragging");x.classList.remove("drag-over")})});
 render();
-syncViewButtons();
-[].forEach.call(document.querySelectorAll("[data-view-btn]"),function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view-btn"))})});
+renderColLists();
+syncPageSize();
 
 // ---- The warnings, scored: market-comments feed ----
 // Data lives in data/book.json as "warnings": [{date,quote,kind,source,sourceUrl}]
@@ -750,7 +933,7 @@ function loadSpy(){
 
 // ---- Current book data file: ./data/book.json in the same repo (no KV) ----
 // Schema: {snapshotDate, updatedAt, sourceNote, positions:[{ticker,company,
-// direction,country,sector,type,quantity,weight,disclosedFigure,source,note}],
+// direction,country,sector,type,quantity,weight,disclosedFigure,source,sourceUrl,tradingView,note}],
 // changes:[{date,text,source}]}  (optional extras: cash, cashNote, position count)
 var FIGURES={"JD|Long":"IV15 $26.12","3690.HK|Long":"IV15 HK$75.66","PLTR|Short":"~$208 short entry (Dec 21, 2026)"};
 function embeddedBook(){
@@ -761,17 +944,20 @@ positions:EMBEDDED_P.map(function(p){var key=p[0]+"|"+p[2],stated=STATED[key];
 var o={ticker:p[0],company:p[1],direction:p[2],country:shortCountry(p[3]),sector:broadSector(p[4]),type:shortType(p[5],p[2]),
 quantity:null,weight:stated||null,
 disclosedFigure:FIGURES[key]||stated||null,
-source:SRC[key]||SNAP,note:p[6]};
+source:SRC[key]||SNAP,sourceUrl:sourceUrlOf(p)||null,tradingView:tvSymbol(p)||null,note:p[6]};
 if(w(p)>1)o.count=w(p);
 return o}),
 warnings:JSON.parse(JSON.stringify(EMBEDDED_WARNINGS)),
 changes:EMBEDDED_TL.map(function(t){var m=/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d+)$/.exec(t[0]);
 var months={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
-return{date:m?"2026-"+months[m[1]]+"-"+("0"+m[2]).slice(-2):t[0],text:t[1],source:t[2]}})}}
+return{date:m?"2026-"+months[m[1]]+"-"+("0"+m[2]).slice(-2):t[0],text:t[1],source:t[2],sourceUrl:/substack/i.test(t[2]||"")?SUBSTACK_URL:null}})}}
 function renderTimeline(){
 document.getElementById("timeline").innerHTML=TL.length?TL.map(function(t){
 var single=/single-source/.test(t[2]||"");
-return '<li><time>'+esc(fmtDateShort(t[0])||t[0])+'</time><div><p>'+esc(t[1])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(t[2]||"")+'">'+esc(shortSource(t[2]||"Not disclosed"))+'</p></div></li>'}).join("")
+var url=t[3]&&/^https?:\/\//i.test(t[3])?t[3]:(/substack/i.test(t[2]||"")?SUBSTACK_URL:"");
+var label=esc(shortSource(t[2]||"Not disclosed"))+(url?' ↗':"");
+var srcHtml=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a>':label;
+return '<li><time>'+esc(fmtDateShort(t[0])||t[0])+'</time><div><p>'+esc(t[1])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(t[2]||"")+'">'+srcHtml+'</p></div></li>'}).join("")
 :'<li><div><p>No changes listed in source.</p><p class="src"><b>Source:</b> '+(BOOK_ORIGIN==="data/book.json"?"data/book.json":"embedded fallback snapshot — data/book.json not reachable")+'</p></div></li>'}
 function applyBook(book,origin,error){
 if(!book||!Array.isArray(book.positions)||!book.positions.length)throw new Error("book data has no positions array");
@@ -784,9 +970,11 @@ broadSector(o.sector),shortType(o.type,dir),
 String(o.note||""),Number(o.count)>0?Number(o.count):1,
 (o.quantity===undefined?null:o.quantity),(o.weight===undefined?null:o.weight),
 (o.disclosedFigure===undefined?null:o.disclosedFigure),
-o.source?String(o.source):"Not disclosed"]});
+o.source?String(o.source):"Not disclosed",
+o.sourceUrl?String(o.sourceUrl):null,
+(o.tradingView||o.tv)?String(o.tradingView||o.tv):null]});
 TL=(Array.isArray(book.changes)?book.changes:[]).map(function(c){c=c||{};
-return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Not disclosed"]});
+return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Not disclosed",c.sourceUrl?String(c.sourceUrl):null]});
 var snap=fmtDateLabel(book.snapshotDate);
 [].forEach.call(document.querySelectorAll(".snap-label"),function(el){el.textContent=snap});
 var originText=origin==="data/book.json"
@@ -834,7 +1022,10 @@ document.getElementById("downloadBook").addEventListener("click",function(){
 var data=BOOK&&BOOK_ORIGIN==="data/book.json"?JSON.parse(JSON.stringify(BOOK)):embeddedBook();
 if(!normalizeWarnings(data.warnings))data.warnings=JSON.parse(JSON.stringify(EMBEDDED_WARNINGS));
 (data.positions||[]).forEach(function(o){var st=STATED[o.ticker+"|"+o.direction];
-if(st&&(!o.weight||(isStatedWt(o.weight)&&String(o.weight).indexOf("his words")===-1)))o.weight=st});
+if(st&&(!o.weight||(isStatedWt(o.weight)&&String(o.weight).indexOf("his words")===-1)))o.weight=st;
+if(!o.sourceUrl&&/substack|stocktwits/i.test(o.source||""))o.sourceUrl=SUBSTACK_URL;
+if(!o.tradingView){var tvs=tvSymbol([o.ticker,o.company]);if(tvs)o.tradingView=tvs}});
+(data.changes||[]).forEach(function(c){if(!c.sourceUrl&&/substack/i.test(c.source||""))c.sourceUrl=SUBSTACK_URL});
 var blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
 var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="book.json";
 document.body.appendChild(a);a.click();a.remove();
@@ -854,7 +1045,7 @@ function saveWorker(){var b=workerBase();try{if(b)localStorage.setItem("burryTra
 function fmtNum(n){return Number(n||0).toLocaleString("en-US")}
 function fmtUSD(n){return "$"+fmtNum(Math.round(Number(n||0)))}
 function fmtWhen(iso){var d=new Date(iso);return isNaN(d)?esc(iso):d.toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}
-function f13Error(title,detail){f13State=null;f13Rows.className="rows";f13Rows.innerHTML='<div class="empty err" style="grid-column:1/-1"><b>'+esc(title)+'</b> '+esc(detail)+'</div>'}
+function f13Error(title,detail){f13State=null;f13Rows.className="";f13Rows.innerHTML='<div class="empty err"><b>'+esc(title)+'</b> '+esc(detail)+'</div>'}
 function fetchJSON(url){return fetch(url,{cache:"no-store"}).then(function(r){return r.json().catch(function(){throw new Error("Worker returned non-JSON (HTTP "+r.status+")")}).then(function(d){if(!r.ok||d.ok===false)throw new Error(d.error||("HTTP "+r.status));return d})})}
 
 var f13State=null;
@@ -864,26 +1055,37 @@ var hasQty=r.quantity!==null&&r.quantity!==undefined&&r.quantity!=="";
 var hasVal=r.valueUSD!==null&&r.valueUSD!==undefined&&r.valueUSD!=="";
 return{badge:badge,
 qty:hasQty?fmtNum(r.quantity)+(r.quantityType==="PRN"?" (principal)":r.quantityType==="SH"?" shares":r.quantityType?" "+r.quantityType:""):"Not disclosed",
+qtyN:hasQty?Number(r.quantity):-1,
 val:hasVal?fmtUSD(r.valueUSD):"Not disclosed",
-wt:(hasVal&&st.total)?(Number(r.valueUSD)/st.total*100).toFixed(2)+"%":"Not disclosed"}}
-if(viewMode==="table"){f13Rows.className="";
-f13Rows.innerHTML='<div class="tblwrap"><table class="pos-table"><colgroup><col class="f-issuer"><col class="f-type"><col class="f-qty"><col class="f-value"><col class="f-weight"><col class="f-source"></colgroup>'
-+'<thead><tr><th scope="col">Issuer</th><th scope="col" class="f-type">Type</th><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col" class="f-weight">Weight % (filed)</th><th scope="col">Source</th></tr></thead><tbody>'
-+st.rows.map(function(r){var v=vals(r);
-return '<tr><td><span class="coname">'+esc(r.issuer||"Not disclosed")+'</span><span class="cellmeta">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'<span class="meta-type"> · '+esc(v.badge)+'</span></span></td>'
-+'<td class="f-type"><span class="badge b-Closed">'+esc(v.badge)+'</span><span class="cellnote">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'</span></td>'
-+'<td class="num'+(v.qty==="Not disclosed"?" undisclosed":"")+'">'+esc(v.qty)+'</td>'
-+'<td class="num'+(v.val==="Not disclosed"?" undisclosed":"")+'">'+esc(v.val)+'<span class="wt-mobile">Weight: '+esc(v.wt)+'</span></td>'
-+'<td class="num f-weight'+(v.wt==="Not disclosed"?" undisclosed":"")+'">'+esc(v.wt)+'</td>'
-+'<td><span class="srcpill"><b>Source:</b> SEC EDGAR '+esc(st.form)+' via Worker, fetched '+fmtWhen(st.fetchedAt)+'</span></td></tr>'}).join("")
-+'</tbody></table></div>';return}
-f13Rows.className="rows";
-f13Rows.innerHTML=st.rows.map(function(r){var v=vals(r);
-function fld(l,val){return '<div class="field"><div class="fl">'+l+'</div><div class="fv'+(val==="Not disclosed"?" undisclosed":"")+'">'+esc(val)+'</div></div>'}
-return '<article class="pos f13card"><div class="top"><div><span class="tk">'+esc(r.issuer||"Not disclosed")+'</span></div><span class="badge b-Closed">'+esc(v.badge)+'</span></div>'
-+'<div class="meta"><span>'+esc(r.titleOfClass||"Class not disclosed")+'</span><span>CUSIP '+esc(r.cusip||"not disclosed")+'</span></div>'
-+'<div class="f13fields">'+fld("Quantity (exact, as filed)",v.qty)+fld("Value (exact, as filed)",v.val)+fld("Portfolio weight (computed)",v.wt)+'</div>'
-+'<p class="src"><b>Source:</b> SEC EDGAR '+esc(st.form)+' via Worker, fetched '+fmtWhen(st.fetchedAt)+' · period ending '+esc(st.reportDate||"not disclosed")+' · filed '+esc(st.filingDate||"not disclosed")+' · accession '+esc(st.accession)+'</p></article>'}).join("")}
+valN:hasVal?Number(r.valueUSD):-1,
+wt:(hasVal&&st.total)?(Number(r.valueUSD)/st.total*100).toFixed(2)+"%":"Not disclosed",
+wtN:(hasVal&&st.total)?Number(r.valueUSD)/st.total*100:-1}}
+var edgarUrl="https://www.sec.gov/Archives/edgar/data/1649339/"
++String(st.accession).replace(/-/g,"")+"/"+st.accession+"-index.htm";
+var rows=st.rows.map(function(r,i){return[r,i]}).sort(function(a,b){
+if(f13Sort){var va=vals(a[0]),vb=vals(b[0]),x,y;
+if(f13Sort.id==="issuer"){x=String(a[0].issuer||"").toLowerCase();y=String(b[0].issuer||"").toLowerCase()}
+else if(f13Sort.id==="type"){x=va.badge.toLowerCase();y=vb.badge.toLowerCase()}
+else if(f13Sort.id==="qty"){x=va.qtyN;y=vb.qtyN}
+else if(f13Sort.id==="value"){x=va.valN;y=vb.valN}
+else if(f13Sort.id==="weight"){x=va.wtN;y=vb.wtN}
+else{x="";y=""}
+var c=compareVals(x,y);if(c)return f13Sort.dir*c}
+return (b[0].valueUSD||0)-(a[0].valueUSD||0)||a[1]-b[1]}).map(function(x){return x[0]});
+var info=pageSlice(rows,f13Page);f13Page=info.page;
+function cell(r,id){var v=vals(r);
+if(id==="issuer")return '<td><span class="coname">'+esc(r.issuer||"Not disclosed")+'</span><span class="cellmeta">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'<span class="meta-type"> · '+esc(v.badge)+'</span></span></td>';
+if(id==="type")return '<td class="f-type"><span class="badge b-Closed">'+esc(v.badge)+'</span><span class="cellnote">'+esc(r.titleOfClass||"Class not disclosed")+' · CUSIP '+esc(r.cusip||"not disclosed")+'</span></td>';
+if(id==="qty")return '<td class="num'+(v.qty==="Not disclosed"?" undisclosed":"")+'">'+esc(v.qty)+'</td>';
+if(id==="value")return '<td class="num'+(v.val==="Not disclosed"?" undisclosed":"")+'">'+esc(v.val)+'<span class="wt-mobile">Weight: '+esc(v.wt)+'</span></td>';
+if(id==="weight")return '<td class="num f-weight'+(v.wt==="Not disclosed"?" undisclosed":"")+'">'+esc(v.wt)+'</td>';
+return '<td><a class="srcpill" href="'+esc(edgarUrl)+'" target="_blank" rel="noopener" title="SEC EDGAR '+esc(st.form)+' filing index — open source">SEC EDGAR '+esc(st.form)+' ↗</a><span class="qtyline">via Worker, '+fmtWhen(st.fetchedAt)+'</span></td>'}
+f13Rows.className="";
+f13Rows.innerHTML='<div class="tblwrap"><table class="pos-table"><colgroup>'
++f13Order.map(function(id){return '<col class="'+colById(F13_COLS,id).cls+'">'}).join("")
++'</colgroup><thead><tr>'+headerHtml(F13_COLS,f13Order,f13Sort,"f13")+'</tr></thead><tbody>'
++info.rows.map(function(r){return '<tr>'+f13Order.map(function(id){return cell(r,id)}).join("")+'</tr>'}).join("")
++'</tbody></table>'+pagerHtml("f13","",info,rows.length)+'</div>'}
 function loadHoldings(accession){var base=workerBase();if(!base||!accession)return Promise.resolve(false);
 f13Meta.innerHTML="Fetching holdings…";
 return fetchJSON(base+"/13f?accession="+encodeURIComponent(accession)).then(function(d){
