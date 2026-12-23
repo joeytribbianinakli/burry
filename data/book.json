@@ -1,7 +1,7 @@
 {
   "snapshotDate": "2026-12-23",
   "updatedAt": "2026-12-23",
-  "sourceNote": "Burry Substack disclosures to Dec 22, 2026; Japanese names via TTM Financial + Cointime, Dec 22. Weight bands: Burry, Dec 7. Null = not disclosed.",
+  "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO long; second new position not yet named in secondary reporting). Weight bands: Burry, Dec 7. Null = not disclosed.",
   "cash": "10–15%",
   "cashNote": "Cash (early Dec, last stated)",
   "positions": [
@@ -396,6 +396,19 @@
       "source": "TTM Financial + Cointime, Dec 22, 2026",
       "note": "Japanese long, named Dec 22. Size not disclosed.",
       "sourceUrl": "https://ttm.financial/m/news/1137215991"
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom",
+      "direction": "Long",
+      "country": "United States",
+      "sector": "Technology",
+      "type": "Common + LEAP calls",
+      "quantity": null,
+      "weight": null,
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + TechFlow/@burrytracker, Dec 23, 2026",
+      "note": "NEW long Dec 23: common shares + long-dated LEAP calls. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase.' No size, strike or expiry disclosed. Post said two new positions today, one surprising; second new position not yet named in secondary reporting as of Dec 23 16:44 ET check. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing.",
+      "sourceUrl": "https://michaeljburry.substack.com/p/portpourri-december-23-2026"
     },
     {
       "ticker": "PLTR",
@@ -935,6 +948,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "NEW long Broadcom (AVGO): common shares + LEAP calls — \"a natural winner as Nvidia's reign fades\", \"entering a revenue hypergrowth phase.\" No size/strike/expiry disclosed. Post flagged two new positions today; second not yet named in secondary reporting.",
+      "source": "Burry Substack Portpourri, Dec 23, 2026; AIStockWire + TechFlow/@burrytracker, Dec 23, 2026"
+    },
     {
       "date": "2026-12-22",
       "text": "Bought more BIRK, LULU, JD.com and (single-source) PYPL. Japanese longs named: Azoom (3496.T), Integral Corp (5842.T), Medley (4480.T).",
