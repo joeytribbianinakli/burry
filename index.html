@@ -89,7 +89,7 @@ code{background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em;ov
 .hist{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--watchbg);color:var(--watch);vertical-align:middle;margin-left:9px}
 .bookbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:16px 0;box-shadow:var(--shadow);font-size:14.5px}
 .bookbar p{margin:0;flex:1 1 320px;min-width:0}.bookbar .setup{flex:1 1 100%;font-size:13.5px;color:var(--mut)}
-.bookbar.fallback{border-color:var(--watch);background:var(--watchbg)}
+.bookbar.empty-state{border-color:var(--watch);background:var(--watchbg)}
 .bookbar .ok{color:var(--long);font-weight:780}.bookbar .warn{color:var(--watch);font-weight:780}
 .fields .field.wide{grid-column:1/-1}
 /* Compact tabular list view */
@@ -250,8 +250,8 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 </style></head><body><main class="wrap">
 <div class="toprow"><p class="kicker">MICHAEL BURRY · SELF-DISCLOSED POSITIONS</p><button id="themeToggle" type="button" class="themebtn" aria-label="Switch colour theme"></button></div>
 <h1>What Burry owns, shorts &amp; watches</h1>
-<p class="sub"><span class="vstamp">Build vDec23c</span> Snapshot <b class="snap-label">December 23, 2026</b> · <span id="introCash">Cash ~<b>10–15%</b> (early Dec)</span></p>
-<p class="src section-src"><span class="book-origin">embedded fallback</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
+<p class="sub"><span class="vstamp">Build vDec23d</span> Snapshot <b class="snap-label">—</b> · <span id="introCash">Cash: loading from <code>data/book.json</code>…</span></p>
+<p class="src section-src"><span class="book-origin">loading data/book.json…</span> · <a href="#warnings">Warnings</a> · <a href="#final-13f">13F</a> · <a href="#changesHeading">Changes</a></p>
 <div class="bar" aria-label="Auto-refresh controls">
 <label for="period">Auto-refresh</label>
 <select id="period"><option value="0">Off</option><option value="3600">Every 1 hour</option><option value="21600" selected>Every 6 hours</option><option value="43200">Every 12 hours</option><option value="86400">Every 1 day</option><option value="custom">Custom…</option></select>
@@ -265,9 +265,9 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <span id="status">Checking…</span>
 </div>
 <details class="fold" id="setupFold"><summary>Setup &amp; about</summary><div class="fold-body">
-<div class="bookbar fallback" id="bookBar" aria-label="Current book data file status">
+<div class="bookbar" id="bookBar" aria-label="Current book data file status">
 <p id="bookStatus">Checking for <code>./data/book.json</code>…</p>
-<button id="downloadBook" type="button">Download book.json</button>
+<a href="./data/book.json" target="_blank" rel="noopener"><code>data/book.json</code> ↗</a>
 </div>
 <div class="workerrow">
 <label for="workerUrl">Cloudflare Worker URL</label>
@@ -277,9 +277,9 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <h4>Free Worker setup (one time)</h4>
 <p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → Create Worker → paste <code>worker.js</code> → Deploy → paste the <code>*.workers.dev</code> URL above. Free plan only; saved in this browser. Without it, 13F numbers stay hidden. Already deployed an older Worker? Paste the current <code>worker.js</code> over it and redeploy — it adds the <code>/spy</code> route SPY scores need.</p>
 <h4>Repo setup — no KV</h4>
-<p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Per position, optional <code>sourceUrl</code> (link target) and <code>tradingView</code> (e.g. <code>ASX:TPW</code>). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
+<p>Commit <code>index.html</code> + <code>data/book.json</code> (positions, changes, warnings). Per position, optional <code>sourceUrl</code> (link target) and <code>tradingView</code> (e.g. <code>ASX:XYZ</code>). Edit the JSON, push, done — no code change. The published <code>book.json</code> is readable by anyone who can open the site.</p>
 <h4>Sources &amp; honesty</h4>
-<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row names its source; source + ticker are links; single-source items are labelled.</li><li>Book + warnings load from <code>data/book.json</code>; embedded fallback is labelled.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
+<ul><li>Numbers only if published — otherwise “Not disclosed”.</li><li>Every row names its source; source + ticker are links; single-source items are labelled.</li><li>Book + warnings load <b>only</b> from <code>data/book.json</code> — nothing is embedded in this page. If that file is empty or unreachable, those sections show an empty state with zero rows.</li><li>13F = live EDGAR via Worker. SPY scores = fetched at runtime. No hardcoded stand-ins.</li><li>Counts are positions, not dollars. <span id="kpiCashNote">Cash as last stated.</span></li></ul>
 </div></details>
 
 <section class="kpis" id="kpis"></section>
@@ -293,7 +293,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <div class="card"><h3>Type</h3><div class="chartlist" id="chartType"></div></div>
 </section></details>
 
-<div class="headrow"><h2>Positions</h2><details class="fold"><summary>Weight: Dec 7 bands</summary><div class="fold-body"><p>No share counts, no exact %. Weight = his Dec 7 bands + tier, where stated. Else: “Not disclosed”.</p><p id="sizeNote"></p><p>Exact % only in the old 13F, from filed values (options at underlying value, not premium).</p></div></details></div>
+<div class="headrow"><h2>Positions</h2><details class="fold"><summary>Weight: as stated in book.json</summary><div class="fold-body"><p>Weight = only what <code>data/book.json</code> states (his bands / tier, where disclosed). Else: “Not disclosed”.</p><p id="sizeNote"></p><p>Exact % only in the old 13F, from filed values (options at underlying value, not premium).</p></div></details></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Search ticker, company or notes…" aria-label="Search ticker, company or notes">
 <select id="fCountry" aria-label="Filter by country"></select>
@@ -316,7 +316,7 @@ a.srcpill:hover{text-decoration:underline;color:var(--accent)}
 <div class="warn-head"><h2>The warnings, scored</h2><p class="warn-sub">SPY from its close the day each one went public</p></div>
 <details class="fold"><summary>About this feed</summary><div class="fold-body">
 <p>His own words, kept apart from 13F filings the press read as bets. Widely reported warnings only — each links its original source.</p>
-<p><b>Source:</b> <span id="warnOrigin">embedded fallback warnings</span> · SPY fetched live, never hardcoded.</p>
+<p><b>Source:</b> <span id="warnOrigin">data/book.json</span> · SPY fetched live, never hardcoded.</p>
 <h4>How scoring works</h4>
 <p>Baseline: SPY close the day it went public. “12 mo later”: last close by the 12-month mark, else “Not yet”. “Worst in 12 mo”: lowest close in that window. “SPY since”: latest fetched close vs baseline. Price only, no dividends. This scores the market move, not his profit.</p>
 <h4>SPY scores not loading?</h4>
@@ -356,84 +356,18 @@ if (url.pathname === "/spy") {
 <div id="f13rows"></div>
 
 
-<div class="headrow"><h2 id="changesHeading">Latest changes · <span class="snap-label">December 23, 2026</span></h2><details class="fold"><summary>Sources</summary><div class="fold-body"><p id="changesSrc"><b>Source:</b> dated on each entry; single-source items are labelled.</p></div></details></div>
+<div class="headrow"><h2 id="changesHeading">Latest changes · <span class="snap-label">—</span></h2><details class="fold"><summary>Sources</summary><div class="fold-body"><p id="changesSrc"><b>Source:</b> dated on each entry; single-source items are labelled.</p></div></details></div>
 <ol class="tl" id="timeline"></ol>
 
-<details class="fold" style="margin-top:42px"><summary>Caveats &amp; sources</summary><div class="fold-body"><ul><li>Self-disclosed, not filed — the book can go stale any day.</li><li>Current book: no quantities or % weights published — only his words where stated; none invented. % weights exist only in the 13F, from filed values.</li><li id="caveatSingle">Single-source items are labelled.</li><li id="caveatUnnamed">Japanese longs named Dec 22; sizes not disclosed.</li><li>13F is history; option values are underlying shares, not premium.</li><li>Orders ≠ positions. Educational only, not advice.</li></ul>
+<details class="fold" style="margin-top:42px"><summary>Caveats &amp; sources</summary><div class="fold-body"><ul><li>Self-disclosed, not filed — the book can go stale any day.</li><li>Current book: no quantities or % weights published — only his words where stated; none invented. % weights exist only in the 13F, from filed values.</li><li id="caveatSingle">Single-source items are labelled.</li><li>Sizes are shown only where <code>data/book.json</code> states them.</li><li>13F is history; option values are underlying shares, not premium.</li><li>Orders ≠ positions. Educational only, not advice.</li></ul>
 <p style="margin-top:10px"><b>Sources:</b> <a href="https://michaeljburry.substack.com/" target="_blank" rel="noopener">Cassandra Unchained</a> · SEC EDGAR · Stooq SPY.</p></div></details>
 </main>
 <script>
-// ticker, name, direction, country, sector, type, note, weight(optional)
-var P=[
-["MELI","MercadoLibre","Long","Latin America · US-listed","Consumer","Common","E-commerce / fintech. Added Dec 21."],
-["TPW.AX","Temple & Webster","Long","Australia","Consumer","Common","Online furniture retail."],
-["ADBE","Adobe","Long","United States","Technology","Common","Added Dec 16."],
-["BKNG","Booking Holdings","Long","United States","Consumer","Common","New full long Dec 9; added Dec 16. Online travel."],
-["BIRK","Birkenstock","Long","Germany · US-listed","Consumer","Common","Footwear. Added Dec 16, 21, 22."],
-["LULU","Lululemon","Long","Canada · US-listed","Consumer","Common","Athletic apparel. Added Dec 16, 21 & 22."],
-["DECK","Deckers Outdoor","Long","United States","Consumer","Common","Footwear (UGG, Hoka). Added Dec 16."],
-["BBW","Build-A-Bear Workshop","Long","United States","Consumer","Common","Added Dec 16 & 21."],
-["PYPL","PayPal","Long","United States","Financials","Common","Bought more Dec 22 — single-source, unverified."],
-["FISV","Fiserv","Long","United States","Financials","Common","Payments / bank tech. Added Dec 21."],
-["SLM","Sallie Mae","Long","United States","Financials","Common","New Dec 8. Student loans."],
-["INTU","Intuit","Long","United States","Technology","Common","New Dec 8. Tax / accounting software."],
-["MOH","Molina Healthcare","Long","United States","Healthcare","Common","Managed care / Medicaid insurer."],
-["ZTS","Zoetis","Long","United States","Healthcare","Common + calls","Animal health. Shares plus call options."],
-["SFM","Sprouts Farmers Market","Long","United States","Consumer","Common","Natural / organic grocer. Added Dec 16."],
-["FNMA","Fannie Mae","Long","United States","Financials","Common","Dec 16 swap into common; added Dec 21."],
-["FMCC","Freddie Mac","Long","United States","Financials","Common + preferred","Common added Dec 16 & 21, plus remaining junior preferred."],
-["QXO","QXO","Long","United States","Industrials","Common","Building-products distribution."],
-["ERO","Ero Copper","Long","Canada","Materials","Common","Copper miner."],
-["JD","JD.com","Long","China · HK-listed","Consumer","Common + calls","Shares + calls to 2029. Added Dec 14, 22."],
-["0700.HK","Tencent","Long","China · HK-listed","Communication","Common","Social, gaming & fintech giant."],
-["3690.HK","Meituan","Long","China · HK-listed","Consumer","Common","Food delivery / local services. IV15 HK$75.66."],
-["2618.HK","JD Logistics","Long","China · HK-listed","Industrials","Common","New Dec 14."],
-["1910.HK","Samsonite","Long","China · HK-listed","Consumer","Common","New Dec 14. Luggage."],
-["6862.HK","Haidilao","Long","China · HK-listed","Consumer","Common","Hot-pot restaurant chain. Added Dec 14."],
-["3496.T","Azoom","Long","Japan","Technology","Common","Japanese long, named Dec 22. Size not disclosed."],
-["5842.T","Integral Corp","Long","Japan","Financials","Common","Japanese long, named Dec 22. Size not disclosed."],
-["4480.T","Medley","Long","Japan","Healthcare","Common","Japanese long, named Dec 22. Size not disclosed."],
-["PLTR","Palantir","Short","United States","Technology","Common","Re-entered short ~$208 on Dec 21 (puts too expensive)."],
-["PANW","Palo Alto Networks","Short","United States","Technology","Common","Short since Dec 1; added Dec 21. Cybersecurity."],
-["CRWD","CrowdStrike","Short","United States","Technology","Common","Short since Dec 8; added Dec 21. Cybersecurity."],
-["CRBG","Corebridge Financial","Short","United States","Financials","Common","New short Dec 14; added Dec 21. Life insurer / annuities."],
-["COST","Costco","Short","United States","Consumer","Common","'Generals' short, Nov 25/27."],
-["AAPL","Apple","Short","United States","Technology","Common + puts","'Generals' short Nov 25/27, plus far-OTM puts to summer 2027."],
-["APO","Apollo Global","Short","United States","Financials","Common + puts","'Generals' short; added Dec 21. Puts to early 2029."],
-["CTAS","Cintas","Short","United States","Industrials","Common","'Generals' short, Nov 25/27."],
-["JPM","JPMorgan Chase","Short","United States","Financials","Common","'Generals' short, Nov 25/27."],
-["GE","GE Aerospace","Short","United States","Industrials","Common","'Generals' short, Nov 25/27."],
-["KO","Coca-Cola","Short","United States","Consumer","Common","'Generals' short, Nov 25/27."],
-["ARES","Ares Management","Short","United States","Financials","Common","'Generals' short, Nov 25/27."],
-["MS","Morgan Stanley","Short","United States","Financials","Common + puts","'Generals' short; added Dec 21. Puts to early 2029."],
-["WCN","Waste Connections","Short","United States","Industrials","Common","'Generals' short; added Dec 21."],
-["MET","MetLife","Short","United States","Financials","Puts","Put options only."],
-["WMT","Walmart","Order not filled","United States","Consumer","Common (short order)","Short order placed, not executed — not a position."],
-["LLY","Eli Lilly","Order not filled","United States","Healthcare","Common (short order)","Short order placed, not executed — not a position."],
-["1913.HK","Prada","Watch","Italy · HK-listed","Consumer","Common","Watch-only, no entry."],
-["LVMH","LVMH","Watch","France","Consumer","Common","Tempted in the mid-€300s; no entry."],
-["NVDA","Nvidia","Watch","United States","Technology","No position","No position Dec 21. Re-short interest near $200."],
-["—","Anthropic (private)","Watch","United States · private","Technology","Private short (not opened)","Short 'getting close', not opened — single-source."],
-["NVDA","Nvidia","Closed","United States","Technology","Puts + LEAP calls","Puts closed Dec 15; LEAP calls sold Dec 21. Now flat."],
-["BYD","BYD","Closed","China","Consumer","Common","Closed Dec 8 (tax-loss)."],
-["Xiaomi","Xiaomi","Closed","China · HK-listed","Technology","Common","Closed; not held."],
-["BABA","Alibaba","Closed","China","Consumer","Common","Closed."],
-["VEEV","Veeva Systems","Closed","United States","Healthcare","Common","Closed."],
-["HCA","HCA Healthcare","Closed","United States","Healthcare","Common","Closed."],
-["GOOG","Alphabet","Closed","United States","Communication","Common","Closed."],
-["NDX","Nasdaq-100 index","Closed","United States","Other","Puts","Index puts closed."],
-["SMH","VanEck Semiconductor ETF","Closed","United States","Other","Puts","ETF puts closed."]
-];
-var TL=[
-["Dec 22","Bought more BIRK, LULU, JD.com and (single-source) PYPL. Japanese longs named: Azoom (3496.T), Integral Corp (5842.T), Medley (4480.T).","Burry Substack, Dec 22, 2026; Japanese names via TTM Financial + Cointime, Dec 22, 2026"],
-["Dec 21","Re-entered PLTR short ~$208; sold NVDA LEAP calls (now no NVDA position). Added shorts PANW, CRWD, WCN, MS, APO, CRBG; added longs BBW, BIRK, MELI, LULU, FNMA, FMCC, FISV.","Burry Substack Trading Post, Dec 21, 2026"],
-["Dec 16","Closed final NVDA puts Dec 15 and bought far-OTM NVDA LEAP calls (2028/29 hedge). Swapped part of Freddie junior preferred into Fannie/Freddie common. Modest adds: DECK, ADBE, BIRK, SFM, BKNG, LULU, BBW.","Burry Substack Trading Post, Dec 16, 2026"],
-["Dec 14","New short CRBG. New longs JD Logistics & Samsonite; added JD.com and Haidilao. Prada / LVMH watch-only.","Burry Substack disclosure, Dec 14, 2026"],
-["Dec 9","BKNG became a new full long.","Burry Substack disclosure, Dec 9, 2026"],
-["Dec 8","New longs SLM & INTU; new short CRWD; BYD closed for tax-loss.","Burry Substack disclosure, Dec 8, 2026"]
-];
+// Positions, changes and warnings come ONLY from fetched ./data/book.json.
+// Nothing is embedded here: empty/unreachable JSON = empty state, zero rows.
+var P=[], TL=[];
 function w(p){return p[7]||1} function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-var EMBEDDED_P=P, EMBEDDED_TL=TL, BOOK=null, BOOK_ORIGIN="embedded-fallback";
+var BOOK=null, BOOK_ORIGIN="none", BOOK_STATE="loading", BOOK_ERROR=null;
 var dirs=["All","Long","Short","Watch","Order not filled","Closed"], curDir="All";
 function count(f){return P.filter(f).reduce(function(a,p){return a+w(p)},0)}
 function fmtDateLabel(v){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
@@ -442,7 +376,7 @@ return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month
 function fmtDateShort(v){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
 if(!m)return String(v||"");
 return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
-function renderKpis(){var snap=BOOK?BOOK.snapshotDate:"2026-12-23",yr=/^(\d{4})/.exec(String(snap||""));
+function renderKpis(){var snap=BOOK?BOOK.snapshotDate:"",yr=/^(\d{4})/.exec(String(snap||""));
 document.getElementById("kpis").innerHTML=[
 [count(function(p){return p[2]==="Long"}),"Long positions"],
 [count(function(p){return p[2]==="Short"}),"Short positions"],
@@ -457,7 +391,7 @@ function renderCharts(){bars("chartCountry",3);bars("chartSector",4);bars("chart
 if(!shapeInit){shapeInit=true;document.getElementById("shapeFold").removeAttribute("open")}
 var ss=document.getElementById("shapeSummary");
 if(ss)ss.textContent=count(function(p){return p[2]==="Long"})+" long · "+count(function(p){return p[2]==="Short"})+" short · "+tally(4).length+" sectors · counts, not $";
-(function(){var L=count(function(p){return p[2]==="Long"}),S=count(function(p){return p[2]==="Short"}),tot=L+S,lp=L/tot*100;
+(function(){var L=count(function(p){return p[2]==="Long"}),S=count(function(p){return p[2]==="Short"}),tot=L+S,lp=tot?L/tot*100:0;
 document.getElementById("donut").innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--short)" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--long)" stroke-width="6" stroke-dasharray="'+lp+' '+(100-lp)+'" transform="rotate(-90 21 21)"/>';
 document.getElementById("donutLegend").innerHTML='<span><span class="dot" style="background:var(--long)"></span>Long — <b>'+L+'</b> ('+Math.round(lp)+'%)</span><span><span class="dot" style="background:var(--short)"></span>Short — <b>'+S+'</b> ('+Math.round(100-lp)+'%)</span>';})()}
 var chips=document.getElementById("dirChips");
@@ -482,48 +416,6 @@ el.innerHTML='<option value="">Type: all</option>'+vals.map(function(v){return '
 if(vals.indexOf(keep)>-1)el.value=keep}
 ["q","fCountry","fSector","fType","groupBy"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){posPages={};render()})});
 var gIdx={direction:2,country:3,sector:4,type:5};
-// Source for every position. Dated where the disclosure date is known;
-// otherwise honestly tagged as the curated Dec 22 snapshot — never a guessed date.
-var SNAP="Burry Substack, Dec 22, 2026";
-var GEN="Burry Substack, Nov 25/27, 2026";
-var SRC={
-"MELI|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
-"TPW.AX|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
-"ADBE|Long":"Burry Substack, Dec 7 (band) & Dec 8–9, 2026",
-"BKNG|Long":"Burry Substack disclosures, Dec 9 & 16, 2026",
-"BIRK|Long":"Burry Substack, Dec 7 (band) & Dec 22, 2026",
-"LULU|Long":"Burry Substack, Dec 7 (band) & Dec 16–22, 2026",
-"DECK|Long":"Burry Substack, Dec 7 (band) & Dec 16, 2026",
-"BBW|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
-"PYPL|Long":"Stocktwits report of Substack post, Dec 22, 2026 — single-source, unverified",
-"FISV|Long":"Burry Substack disclosure, Dec 21, 2026",
-"SLM|Long":"Burry Substack disclosure, Dec 8, 2026",
-"INTU|Long":"Burry Substack disclosure, Dec 8, 2026",
-"SFM|Long":"Burry Substack disclosure, Dec 16, 2026",
-"FNMA|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
-"FMCC|Long":"Burry Substack disclosures, Dec 16 & 21, 2026",
-"JD|Long":"Burry Substack, Dec 7 (band) & Nov 25, 2026",
-"3690.HK|Long":"Burry Substack disclosure, Dec 13–14, 2026",
-"2618.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
-"1910.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
-"6862.HK|Long":"Burry Substack disclosure, Dec 14, 2026",
-"3496.T|Long":"TTM Financial + Cointime, Dec 22, 2026","5842.T|Long":"TTM Financial + Cointime, Dec 22, 2026","4480.T|Long":"TTM Financial + Cointime, Dec 22, 2026","MOH|Long":"Burry Substack, Dec 7 (band), 2026",
-"PLTR|Short":"Burry Substack Trading Post, Dec 21, 2026",
-"PANW|Short":"Burry Substack disclosures, Dec 1 & 21, 2026",
-"CRWD|Short":"Burry Substack disclosures, Dec 8 & 21, 2026",
-"CRBG|Short":"Burry Substack disclosures, Dec 14 & 21, 2026",
-"COST|Short":GEN,"AAPL|Short":GEN,"CTAS|Short":GEN,"JPM|Short":GEN,"GE|Short":GEN,"KO|Short":GEN,"ARES|Short":GEN,
-"APO|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
-"MS|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
-"WCN|Short":"Burry Substack, Nov 25/27 & Dec 21, 2026",
-"1913.HK|Watch":"Burry Substack disclosure, Dec 14, 2026",
-"LVMH|Watch":"Stocktwits report of Substack subscriber chat, Dec 16, 2026 — single-source",
-"NVDA|Watch":"Burry Substack Trading Post, Dec 21, 2026",
-"—|Watch":"Stocktwits report of Substack subscriber chat, Dec 21, 2026 — single-source, not opened",
-"NVDA|Closed":"Burry Substack disclosures, Dec 15–16 & 21, 2026",
-"BYD|Closed":"Burry Substack disclosure, Dec 8, 2026",
-"Xiaomi|Closed":"Burry Substack disclosure, Dec 13–14, 2026"
-};
 function broadSector(v){v=String(v||"Other").toLowerCase();
 if(/e-?commerce/.test(v))return "Consumer";
 if(/health|pharma|biotech/.test(v))return "Healthcare";
@@ -562,7 +454,7 @@ function shortSource(v){return String(v||"Not disclosed")
 .replace(/\bdisclosures?\b,?\s*/gi,"").replace(/\badded\s+/gi,"").replace(/\bnew\s+(?=[A-Z][a-z]{2}\s)/g,"")
 .replace(/\s*\(band\)/gi,"").replace(/\s*\(single-source\)/gi," · single-source")
 .replace(/ — single-source(?:, (?:unverified|not opened))?/gi," · single-source")
-.replace(/,?\s*2026\b/g,"").replace(/\s+,/g,",").replace(/,\s*·/g," ·")
+.replace(/,?\s*\d{4}\b/g,"").replace(/\s+,/g,",").replace(/,\s*·/g," ·")
 .replace(/\s·\s·\s/g," · ").replace(/\s{2,}/g," ").trim()}
 function cleanUndisclosed(v){return String(v).replace(/not disclosed in source/gi,"Not disclosed").trim()}
 function normalizeWeight(v){if(v===null||v===undefined||v==="")return null;
@@ -577,21 +469,17 @@ return v.length>28?v.slice(0,27).trim()+"…":v}
 function shortCash(v){if(!v)return null;
 var m=String(v).match(/~?\s*\d+\s*[–-]\s*\d+%|~?\s*\d+%/);
 return m?m[0].replace(/\s+/g,""):String(v).length<=12?String(v):"Not disclosed"}
-function sourceOf(p){return p[11]||SRC[p[0]+"|"+p[2]]||SNAP}
-// Stated relative size only — Burry discloses no share quantities or % weights.
-var STATED={"MELI|Long":"8–20%+ · Largest · Nov 25","TPW.AX|Long":"8–20%+ · Largest · Nov 25","JD|Long":"8–20%+ · Largest · Nov 25","BIRK|Long":"3–6% · Top · Dec 22","ADBE|Long":"3–6% · Top-4 · Dec 9","DECK|Long":"3–6% · Dec 7","MOH|Long":"3–6% · Dec 7","LULU|Long":"3–6% · Dec 7"};
+function sourceOf(p){return p[11]||"Not disclosed"}
+// Stated relative size only — taken from data/book.json weight field, never from this page.
 function isStatedWt(v){return !!v&&/\d+–\d+%|largest|top-\d|top ·/i.test(String(v))}
 function statedRank(p){var t=String(qtyWt(p)[1]).toLowerCase();
-if(t.indexOf("8–20%")===0)return 1;
-if(t.indexOf("3–6%")===0&&t.indexOf("top ·")>-1)return 2;
-if(t.indexOf("3–6%")===0&&t.indexOf("top-4")>-1)return 3;
-if(t.indexOf("3–6%")===0)return 4;
-if(isStatedWt(t))return 5;
-return t.indexOf("none")===0?10:9}
-function qtyWt(p){var stated=STATED[p[0]+"|"+p[2]];
+if(!isStatedWt(t))return t.indexOf("none")===0?100:90;
+var m=t.match(/(\d+)\s*[–-]\s*(\d+)%/),rank=m?60-(+m[2]):50;
+if(/largest/.test(t))rank-=6;else if(/top/.test(t))rank-=3;
+return rank}
+function qtyWt(p){
 var qty=(p[8]!==null&&p[8]!==undefined&&p[8]!=="")?cleanUndisclosed(p[8]):null;
 var wt=normalizeWeight(p[9]);
-if(stated)wt=stated;
 if(!qty){if(p[2]==="Watch")qty="None";
 else if(p[2]==="Order not filled")qty="None";
 else if(p[2]==="Closed")qty="None";
@@ -599,7 +487,7 @@ else qty="Not disclosed"}
 if(!wt){if(p[2]==="Watch")wt="None";
 else if(p[2]==="Order not filled")wt="None";
 else if(p[2]==="Closed")wt="None";
-else wt=stated||"Not disclosed"}
+else wt="Not disclosed"}
 return[qty,wt]}
 // Table only. Columns: click header to sort (asc/desc), drag header (or
 // Columns panel arrows) to reorder — order + page size saved in localStorage.
@@ -613,11 +501,9 @@ var inner=esc(shortSource(src))+(url?' ↗':"");
 var cls="srcpill"+(single?" single":"");
 return url?'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(src)+' — open source">'+inner+'</a>'
 :'<span class="'+cls+'" title="'+esc(src)+'">'+inner+'</span>'}
-var TV_SPECIAL={"LVMH":"EURONEXT:MC","Xiaomi":"HKEX:1810","BYD":"HKEX:1211","NDX":"TVC:NDX"};
 function tvSymbol(p){if(p[13])return String(p[13]);
 var t=String(p[0]||"").trim();
-if(!t||t==="—"||/anthropic/i.test(String(p[1]||"")))return "";
-if(TV_SPECIAL[t])return TV_SPECIAL[t];
+if(!t||t==="—")return "";
 var m;
 if(m=t.match(/^(.+)\.AX$/i))return "ASX:"+m[1].toUpperCase();
 if(m=t.match(/^(\d+)\.HK$/i))return "HKEX:"+String(parseInt(m[1],10));
@@ -717,8 +603,9 @@ if(c)return posSort.dir*c}
 else{var d=statedRank(a[0])-statedRank(b[0]);if(d)return d}
 return a[1]-b[1]}).map(function(x){return x[0]});
 var sortLabel=posSort?("sorted by "+colById(POS_COLS,posSort.id).label+" "+(posSort.dir===1?"▲":"▼")):"largest first";
-document.getElementById("count").textContent=rows.reduce(function(a,p){return a+w(p)},0)+" positions · "+sortLabel+" · click a header to sort, drag to reorder";
+document.getElementById("count").textContent=P.length?rows.reduce(function(a,p){return a+w(p)},0)+" positions · "+sortLabel+" · click a header to sort, drag to reorder":"0 positions";
 var el=document.getElementById("list");
+if(!P.length){el.innerHTML='<div class="empty">'+(BOOK_STATE==="loading"?"Loading book data from <code>data/book.json</code>…":"<b>No book data — data/book.json empty or unreachable.</b>"+(BOOK_ERROR?"<br><span class=\"small\">"+esc(BOOK_ERROR)+"</span>":""))+'</div>';preserveOpenOnce=false;return}
 if(!rows.length){el.innerHTML='<div class="empty">No positions match those filters.</div>';preserveOpenOnce=false;return}
 var openState=null;
 if(preserveOpenOnce){openState={};
@@ -825,8 +712,7 @@ syncPageSize();
 // Data lives in data/book.json as "warnings": [{date,quote,kind,source,sourceUrl}]
 // kind is "his-words" or "13f-press". Optional: origin, note, quoteExact:false.
 // SPY closes are fetched at runtime (Worker /spy, else Stooq direct) — never hardcoded.
-var EMBEDDED_WARNINGS=[{"date": "2026-12-21", "quote": "The AI bubble has popped, and this will become apparent in 2027. Also, the dollar will weaken tremendously.", "kind": "his-words", "origin": "Substack subscriber chat", "source": "Stocktwits, via TheStreet", "sourceUrl": "https://www.thestreet.com/investing/stocks/michael-burry-makes-a-bold-call-on-the-stock-market-in-2027", "note": "Single-source report of a subscriber chat. Also: an Anthropic short was “getting close” (not opened); insurers in the AI buildout “likely will find trouble before 2027 is up.”"}, {"date": "2026-10-06", "quote": "The stock market is quite obviously in its first stage of grief, denial. Per 2000 and 2008, this stage lasts 6-9 months.", "kind": "his-words", "origin": "X", "source": "24/7 Wall St via Yahoo", "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-stock-market-233000803.html"}, {"date": "2026-09-28", "quote": "Fundamentally, I am moving timelines up.", "kind": "his-words", "origin": "Substack", "source": "CNBC", "sourceUrl": "https://www.cnbc.com/2026/09/28/michael-burry-believes-the-ai-bubble-may-burst-sooner-than-he-first-believed.html", "note": "He swapped AI stock shorts for put options and pulled his AI-bust timeline forward from 2028."}, {"date": "2026-08-04", "quote": "I continue to believe it is possible we are near a major top, and possible a 1987-type fall, but the S&P 500 making new highs likely will bring new money into the market.", "kind": "his-words", "origin": "Substack", "source": "CNBC", "sourceUrl": "https://www.cnbc.com/2026/08/04/michael-burry-bets-against-rally-we-are-near-a-major-top.html"}, {"date": "2026-05-08", "quote": "Feeling like the last months of the 1999-2000 bubble.", "kind": "his-words", "origin": "Substack", "source": "CNBC", "sourceUrl": "https://www.cnbc.com/2026/05/08/michael-burry-says-the-market-today-feels-like-the-last-months-of-the-1999-2000-bubble.html"}, {"date": "2025-11-10", "quote": "Understating depreciation by extending useful life of assets artificially boosts earnings - one of the more common frauds of the modern era.", "kind": "his-words", "origin": "X", "source": "CNBC", "sourceUrl": "https://www.cnbc.com/2025/11/11/big-short-investor-michael-burry-accuses-ai-hyperscalers-of-artificially-boosting-earnings.html", "note": "His estimate: hyperscalers would understate depreciation by $176 billion from 2026 to 2028."}, {"date": "2025-11-03", "quote": "Puts on 5M Palantir shares ($912.1M notional) and 1M Nvidia shares ($186.6M notional), read by the press as a $1.1B bet against AI.", "kind": "13f-press", "origin": "SEC 13F, Q3 2025", "source": "SEC EDGAR filing", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1649339/000164933925000007/0001649339-25-000007-index.htm", "note": "Not his words — a filing. The $ values are the underlying shares, not premium paid; he later said the Palantir puts cost about $9.2M, not $912M.", "quoteExact": false}, {"date": "2025-10-30", "quote": "Sometimes, we see bubbles. Sometimes, there is something to do about it. Sometimes, the only winning move is not to play.", "kind": "his-words", "origin": "X", "source": "Bloomberg via AOL", "sourceUrl": "https://www.aol.com/news/big-short-investor-michael-burry-054411647.html"}, {"date": "2023-08-14", "quote": "Puts on SPY ($886.6M notional) and QQQ ($738.8M notional), about $1.6B in all, read by the press as a crash bet.", "kind": "13f-press", "origin": "SEC 13F, Q2 2023", "source": "SEC EDGAR filing", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1649339/000090514823000689/0000905148-23-000689-index.htm", "note": "Not his words — a filing, and gone by the next 13F. A filing shows positions, not reasons.", "quoteExact": false}, {"date": "2023-01-31", "quote": "Sell.", "kind": "his-words", "origin": "X, deleted", "source": "Yahoo Finance", "sourceUrl": "https://finance.yahoo.com/news/big-short-legend-michael-burry-111211043.html", "note": "Two months later, on Mar 30, 2023, he posted: “I was wrong to say sell.”"}, {"date": "2021-06-17", "quote": "All hype/speculation is doing is drawing in retail before the mother of all crashes. When crypto falls from trillions, or meme stocks fall from tens of billions, #MainStreet losses will approach the size of countries. History ain’t changed.", "kind": "his-words", "origin": "X, deleted", "source": "CoinDesk (Bloomberg reported)", "sourceUrl": "https://www.coindesk.com/markets/2021/06/21/big-short-fund-manager-warns-of-mother-of-all-crashes-in-crypto"}, {"date": "2021-06-15", "quote": "Greatest Speculative Bubble of All Time in All Things. By two orders of magnitude.", "kind": "his-words", "origin": "X, deleted", "source": "Fortune", "sourceUrl": "https://fortune.com/2022/07/01/michael-burry-stocks-crypto-havent-come-close-to-bottom-the-big-short/"}, {"date": "2019-09-04", "quote": "And now passive investing has removed price discovery from the equity markets. This is very much like the bubble in synthetic asset-backed CDOs before the Great Financial Crisis.", "kind": "his-words", "origin": "Bloomberg email interview", "source": "Bloomberg via WealthManagement.com", "sourceUrl": "https://www.wealthmanagement.com/etfs/the-big-short-s-michael-burry-explains-why-index-funds-are-like-subprime-cdos", "note": "On index funds: “Like most bubbles, the longer it goes on, the worse the crash will be.” He also said he did not know the timeline."}];
-var warnRows=EMBEDDED_WARNINGS.slice(), warnOrigin="embedded-fallback", warnFilter="all";
+var warnRows=[], warnOrigin="none", warnFilter="all";
 var spyState={status:"idle",rows:[],fetchedAt:null,via:null,error:null};
 function normalizeWarnings(list){
  if(!Array.isArray(list))return null;
@@ -835,7 +721,7 @@ function normalizeWarnings(list){
    origin:w.origin?String(w.origin):"",source:w.source?String(w.source):"Not disclosed",
    sourceUrl:w.sourceUrl?String(w.sourceUrl):"",note:w.note?String(w.note):"",
    quoteExact:w.quoteExact!==false}});
- return out.length?out.sort(function(a,b){return b.date.localeCompare(a.date)}):null}
+ return out.sort(function(a,b){return b.date.localeCompare(a.date)})}
 function fmtPct(v){return (v>0?"+":"")+v.toFixed(1)+"%"}
 function spyScore(dateStr){
  var rows=spyState.rows; if(!rows.length)return null;
@@ -885,8 +771,9 @@ function renderWarnings(){
   "<span><b>"+warnRows.length+"</b> warnings</span><span><b>"+his+"</b> his words</span><span><b>"+f13+"</b> 13F press-read</span><span>"+spyBit+"</span>";
  document.getElementById("warnOrigin").textContent=warnOrigin==="data/book.json"
   ?"warnings from data/book.json in this repo"
-  :"embedded fallback warnings — data/book.json not reachable";
+  :"data/book.json — no warnings loaded";
  document.getElementById("warnCount").textContent=rows.length+" shown";
+ if(!warnRows.length){listEl.innerHTML='<div class="empty">'+(BOOK_STATE==="loading"?"Loading warnings from <code>data/book.json</code>…":"<b>No book data — data/book.json empty or unreachable.</b>")+'</div>';return}
  if(!rows.length){listEl.innerHTML='<div class="empty">No warnings match that filter.</div>';return}
  listEl.innerHTML='<div class="warn-list">'+rows.map(function(w){
   var isHis=w.kind==="his-words";
@@ -943,22 +830,6 @@ function loadSpy(){
 // Schema: {snapshotDate, updatedAt, sourceNote, positions:[{ticker,company,
 // direction,country,sector,type,quantity,weight,disclosedFigure,source,sourceUrl,tradingView,note}],
 // changes:[{date,text,source}]}  (optional extras: cash, cashNote, position count)
-var FIGURES={"JD|Long":"IV15 $26.12","3690.HK|Long":"IV15 HK$75.66","PLTR|Short":"~$208 short entry (Dec 21, 2026)"};
-function embeddedBook(){
-return{snapshotDate:"2026-12-23",updatedAt:"2026-12-23",
-sourceNote:"Burry Substack disclosures to Dec 22, 2026; Japanese names via TTM Financial + Cointime, Dec 22. Weight bands: Burry, Dec 7. Null = not disclosed.",
-cash:"10–15%",cashNote:"Cash (early Dec, last stated)",
-positions:EMBEDDED_P.map(function(p){var key=p[0]+"|"+p[2],stated=STATED[key];
-var o={ticker:p[0],company:p[1],direction:p[2],country:shortCountry(p[3]),sector:broadSector(p[4]),type:shortType(p[5],p[2]),
-quantity:null,weight:stated||null,
-disclosedFigure:FIGURES[key]||stated||null,
-source:SRC[key]||SNAP,sourceUrl:sourceUrlOf(p)||null,tradingView:tvSymbol(p)||null,note:p[6]};
-if(w(p)>1)o.count=w(p);
-return o}),
-warnings:JSON.parse(JSON.stringify(EMBEDDED_WARNINGS)),
-changes:EMBEDDED_TL.map(function(t){var m=/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d+)$/.exec(t[0]);
-var months={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
-return{date:m?"2026-"+months[m[1]]+"-"+("0"+m[2]).slice(-2):t[0],text:t[1],source:t[2],sourceUrl:/substack/i.test(t[2]||"")?SUBSTACK_URL:null}})}}
 function renderTimeline(){
 document.getElementById("timeline").innerHTML=TL.length?TL.map(function(t){
 var single=/single-source/.test(t[2]||"");
@@ -966,10 +837,11 @@ var url=t[3]&&/^https?:\/\//i.test(t[3])?t[3]:(/substack/i.test(t[2]||"")?SUBSTA
 var label=esc(shortSource(t[2]||"Not disclosed"))+(url?' ↗':"");
 var srcHtml=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a>':label;
 return '<li><time>'+esc(fmtDateShort(t[0])||t[0])+'</time><div><p>'+esc(t[1])+'</p><p class="src'+(single?" src-single":"")+'" title="'+esc(t[2]||"")+'">'+srcHtml+'</p></div></li>'}).join("")
-:'<li><div><p>No changes listed in source.</p><p class="src"><b>Source:</b> '+(BOOK_ORIGIN==="data/book.json"?"data/book.json":"embedded fallback snapshot — data/book.json not reachable")+'</p></div></li>'}
+:BOOK_STATE==="loading"?'<li><div><p>Loading changes from <code>data/book.json</code>…</p></div></li>'
+:'<li><div><p><b>No book data — data/book.json empty or unreachable.</b></p></div></li>'}
 function applyBook(book,origin,error){
-if(!book||!Array.isArray(book.positions)||!book.positions.length)throw new Error("book data has no positions array");
-BOOK=book;BOOK_ORIGIN=origin;
+if(!book||!Array.isArray(book.positions))throw new Error("data/book.json has no positions array");
+BOOK=book;BOOK_ORIGIN=origin;BOOK_STATE=book.positions.length?"loaded":"empty";BOOK_ERROR=book.positions.length?null:"positions array is empty";
 P=book.positions.map(function(o){o=o||{};
 var dir=String(o.direction||"Watch");
 return[String(o.ticker||"—"),String(o.company||"Not disclosed"),
@@ -985,36 +857,32 @@ TL=(Array.isArray(book.changes)?book.changes:[]).map(function(c){c=c||{};
 return[String(c.date||""),String(c.text||""),c.source?String(c.source):"Not disclosed",c.sourceUrl?String(c.sourceUrl):null]});
 var snap=fmtDateLabel(book.snapshotDate);
 [].forEach.call(document.querySelectorAll(".snap-label"),function(el){el.textContent=snap});
-var originText=origin==="data/book.json"
-?"data/book.json · snapshot "+snap
-:"embedded fallback · snapshot "+snap;
+var originText=book.positions.length?"data/book.json · snapshot "+snap:"No book data — data/book.json empty or unreachable";
 [].forEach.call(document.querySelectorAll(".book-origin"),function(el){el.textContent=originText});
 var bar=document.getElementById("bookBar"),st=document.getElementById("bookStatus");
-if(origin==="data/book.json"){bar.className="bookbar";
+if(book.positions.length){bar.className="bookbar";
 st.innerHTML='<span class="ok">Loaded from data/book.json</span> · snapshot <b>'+esc(snap)+'</b>'
 +(book.sourceNote?' · '+esc(book.sourceNote):"")}
-else{bar.className="bookbar fallback";
-st.innerHTML='<span class="warn">Embedded fallback</span> — <code>data/book.json</code> not reachable · snapshot <b>'+esc(snap)+'</b>'}
-var cashTxt=book.cash?("Cash ~<b>"+esc(shortCash(book.cash))+"</b> (early Dec).")
+else{bar.className="bookbar empty-state";
+st.innerHTML='<span class="warn">No book data — data/book.json empty or unreachable.</span>'}
+var cashTxt=book.cash?("Cash ~<b>"+esc(shortCash(book.cash))+"</b>"+(book.cashNote?" ("+esc(book.cashNote)+")":"")+".")
 :"Cash % was not disclosed.";
 var elIntro=document.getElementById("introCash");if(elIntro)elIntro.innerHTML=cashTxt;
 var elKpiCash=document.getElementById("kpiCashNote");
-if(elKpiCash)elKpiCash.textContent=book.cash?("cash "+book.cash+(book.cashNote?" — "+book.cashNote:"")+" — an exact % beyond that was not disclosed"):"cash ";
+if(elKpiCash)elKpiCash.textContent=book.cash?("cash "+book.cash+(book.cashNote?" — "+book.cashNote:"")+" — an exact % beyond that was not disclosed"):"cash not disclosed in data/book.json.";
 var multi=P.filter(function(x){return w(x)>1});
 var elShape=document.getElementById("shapeNote");
 if(elShape)elShape.textContent="Active only · counts, not $."
 +(multi.length?" "+multi.map(function(x){return x[1]+" counts as "+w(x)+"."}).join(" "):"");
 var elSize=document.getElementById("sizeNote");
-if(elSize)elSize.innerHTML="<b>8–20%+:</b> MELI, TPW, JD · <b>3–6%:</b> DECK, MOH, LULU, BIRK, ADBE (Dec 7). "+cashTxt;
+if(elSize){var stated=P.filter(function(x){return isStatedWt(qtyWt(x)[1])});
+elSize.innerHTML=(stated.length?stated.map(function(x){return "<b>"+esc(x[0])+"</b> "+esc(qtyWt(x)[1])}).join(" · "):"No stated weights in data/book.json.")+" "+cashTxt}
 var elChanges=document.getElementById("changesSrc");
-if(elChanges)elChanges.innerHTML="<b>Source:</b> "+(origin==="data/book.json"?"data/book.json":"embedded fallback")+" · snapshot "+esc(snap);
+if(elChanges)elChanges.innerHTML="<b>Source:</b> data/book.json · snapshot "+esc(snap);
 var singles=P.filter(function(x){return /single-source/.test(sourceOf(x))});
 var elSingle=document.getElementById("caveatSingle");
 if(elSingle)elSingle.innerHTML="<b>Single-source:</b> "+(singles.length?singles.map(function(x){return esc(x[0]==="—"?x[1]:x[0])}).join(", ")+"." : "none in this snapshot.");
-var elUnnamed=document.getElementById("caveatUnnamed");
-if(elUnnamed)elUnnamed.innerHTML="<b>Japanese:</b> Azoom, Integral Corp, Medley — named Dec 22; sizes not disclosed.";
-var nw=normalizeWarnings(book.warnings);
-if(nw){warnRows=nw;warnOrigin=origin}else{warnRows=EMBEDDED_WARNINGS.slice();warnOrigin="embedded-fallback"}
+warnRows=normalizeWarnings(book.warnings)||[];warnOrigin=warnRows.length?origin:"none";
 renderKpis();renderCharts();fillFilters();render();renderTimeline();renderWarnings()}
 function fetchBook(){
 // Cache-busting query on every pull so a fresh push is picked up immediately.
@@ -1022,24 +890,28 @@ return fetch("./data/book.json?t="+Date.now(),{cache:"no-store",headers:{"Accept
 .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);
 return r.json().catch(function(){throw new Error("data/book.json is not valid JSON")})})
 .then(function(book){applyBook(book,"data/book.json");
-return{ok:true,snapshotDate:book.snapshotDate,updatedAt:book.updatedAt}})
+return{ok:book.positions.length>0,snapshotDate:book.snapshotDate,updatedAt:book.updatedAt}})
 .catch(function(e){var msg=String(e&&e.message||e);
-try{applyBook(embeddedBook(),"embedded-fallback",msg)}catch(e2){}
+applyEmptyBook(msg);
 return{ok:false,error:msg}})}
-document.getElementById("downloadBook").addEventListener("click",function(){
-var data=BOOK&&BOOK_ORIGIN==="data/book.json"?JSON.parse(JSON.stringify(BOOK)):embeddedBook();
-if(!normalizeWarnings(data.warnings))data.warnings=JSON.parse(JSON.stringify(EMBEDDED_WARNINGS));
-(data.positions||[]).forEach(function(o){var st=STATED[o.ticker+"|"+o.direction];
-if(st&&(!o.weight||(isStatedWt(o.weight)&&String(o.weight).indexOf("his words")===-1)))o.weight=st;
-if(!o.sourceUrl&&/substack|stocktwits/i.test(o.source||""))o.sourceUrl=SUBSTACK_URL;
-if(!o.tradingView){var tvs=tvSymbol([o.ticker,o.company]);if(tvs)o.tradingView=tvs}});
-(data.changes||[]).forEach(function(c){if(!c.sourceUrl&&/substack/i.test(c.source||""))c.sourceUrl=SUBSTACK_URL});
-var blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
-var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="book.json";
-document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
-applyBook(embeddedBook(),"embedded-fallback");
-renderWarnings();
+function applyEmptyBook(error){
+BOOK=null;BOOK_ORIGIN="none";BOOK_STATE=error?"empty":"loading";BOOK_ERROR=error||null;
+P=[];TL=[];warnRows=[];warnOrigin="none";
+[].forEach.call(document.querySelectorAll(".snap-label"),function(el){el.textContent="—"});
+[].forEach.call(document.querySelectorAll(".book-origin"),function(el){el.textContent=error?"No book data — data/book.json empty or unreachable":"loading data/book.json…"});
+var bar=document.getElementById("bookBar"),st=document.getElementById("bookStatus");
+bar.className="bookbar"+(error?" empty-state":"");
+st.innerHTML=error?'<span class="warn">No book data — data/book.json empty or unreachable.</span> <span class="small">'+esc(error)+'</span>'
+:'Checking for <code>./data/book.json</code>…';
+var elIntro=document.getElementById("introCash");
+if(elIntro)elIntro.innerHTML=error?"Cash: not disclosed (no book data)":"Cash: loading from <code>data/book.json</code>…";
+var elSize=document.getElementById("sizeNote");if(elSize)elSize.textContent="";
+var elChanges=document.getElementById("changesSrc");
+if(elChanges)elChanges.innerHTML="<b>Source:</b> data/book.json";
+var elSingle=document.getElementById("caveatSingle");
+if(elSingle)elSingle.textContent="Single-source items are labelled in data/book.json.";
+renderKpis();renderCharts();fillFilters();render();renderTimeline();renderWarnings()}
+applyEmptyBook(null);
 // 13F: fetched live from EDGAR via the user's free Cloudflare Worker. No hardcoded rows.
 var workerInput=document.getElementById("workerUrl"),f13Select=document.getElementById("f13Select"),f13Meta=document.getElementById("f13meta"),f13Rows=document.getElementById("f13rows");
 var filingsCache=[];
@@ -1151,7 +1023,7 @@ return {ok:true,via:base?"your Worker":"direct (no Worker set)",latest:titles.le
 function check(){saveWorker();var base=workerBase();
 setStatus("Refreshing…");
 Promise.all([fetchBook(),load13F(),checkFeed(),loadSpy()]).then(function(res){var book=res[0],f13ok=res[1],feed=res[2],spyok=res[3],when=new Date().toLocaleTimeString(),parts=[];
-parts.push(book.ok?"<b>Book</b> ✓":"<b>Book</b> embedded");
+parts.push(book.ok?"<b>Book</b> ✓":"<b>Book</b> ✗ no data");
 parts.push(!base?"<b>13F</b> no Worker":f13ok?"<b>13F</b> ✓":"<b>13F</b> ✗");
 parts.push(spyok?"<b>SPY</b> ✓":"<b>SPY</b> ✗");
 parts.push(feed.ok?"<b>Feed</b> ✓":"<b>Feed</b> ✗");
