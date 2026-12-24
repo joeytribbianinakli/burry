@@ -419,10 +419,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller size (his words) · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); named by AIStockWire Dec 23, 2026; corroborated by Seeking Alpha Dec 24, 2026",
-      "note": "NEW long Dec 23 — the second new position in Portpourri, unnamed in reporting at 16:44 ET check, now named. Largest UK homebuilder; expects benefit from UK housing shortage; shares trade about 40% below tangible net asset value (AIStockWire; Seeking Alpha Dec 24). No size disclosed. Self-disclosed, no filing.",
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); named by AIStockWire Dec 23, 2026; corroborated by Seeking Alpha, Reuters and Bloomberg, Dec 24, 2026",
+      "note": "NEW long Dec 23 — the second new position in Portpourri, unnamed in reporting at 16:44 ET check, now named. Largest UK homebuilder; Britain 'dramatically short on housing' and struggling to build; shares trade at 0.6x tangible book value (~40% below tangible NAV). 'The company is buying back shares aggressively, and is a winner that will come out the other side of this cycle in great shape. I own the common stock at a smaller size' (Reuters/Bloomberg, Dec 24, quoting Dec 23 post). No exact size/price disclosed; UK holdings under 3% need not be disclosed (Reuters). Shares closed Dec 24 +2.6% at 293.3p, -23% YTD (Reuters). Self-disclosed, no filing.",
       "sourceUrl": "https://seekingalpha.com/news/4686535-michael-burry-calls-broadcom-natural-winner-as-nvidias-ai-dominance-fades",
       "tradingView": "LSE:BTRW"
     },
@@ -964,6 +964,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Barratt Redrow (BTRW.L) sizing refinement: 'I own the common stock at a smaller size'; company 'buying back shares aggressively', 0.6x tangible book value, Britain 'dramatically short on housing' (Reuters + Bloomberg, Dec 24, quoting Dec 23 Portpourri). No exact size disclosed. No new trade.",
+      "source": "Reuters, Dec 24, 2026; Bloomberg via Investing.com/finwire, Dec 24, 2026; Burry Substack Portpourri, Dec 23, 2026"
+    },
     {
       "date": "2026-12-24",
       "text": "Barratt Redrow (BTRW.L) new long corroborated by Seeking Alpha Dec 24 (UK housing shortage, ~40% discount to tangible NAV) — no longer single-source. No new trade.",
