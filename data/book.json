@@ -223,10 +223,10 @@
       "sector": "Financials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Large combined with junior preferreds · Dec 23",
       "disclosedFigure": null,
       "source": "Burry Substack disclosures, Dec 16 & 21, 2026",
-      "note": "Dec 16 swap into common; added Dec 21.",
+      "note": "Dec 16 swap into common; added Dec 21. Dec 23: Fannie/Freddie common + junior preferreds together a large long (from2028 summary). Individual split not disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -237,10 +237,10 @@
       "sector": "Financials",
       "type": "Common + Preferred",
       "quantity": null,
-      "weight": null,
+      "weight": "Large combined with junior preferreds · Dec 23",
       "disclosedFigure": null,
       "source": "Burry Substack disclosures, Dec 16 & 21, 2026",
-      "note": "Common added Dec 16 & 21, plus remaining junior preferred.",
+      "note": "Common added Dec 16 & 21, plus remaining junior preferred. Dec 23: Fannie/Freddie common + junior preferreds together a large long (from2028 summary). Individual split not disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -307,10 +307,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": "IV15 HK$75.66",
       "source": "Burry Substack disclosure, Dec 13–14, 2026",
-      "note": "Food delivery / local services. IV15 HK$75.66.",
+      "note": "Food delivery / local services. IV15 HK$75.66. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -321,10 +321,10 @@
       "sector": "Industrials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "Burry Substack disclosure, Dec 14, 2026",
-      "note": "New Dec 14.",
+      "note": "New Dec 14. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -335,10 +335,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "Burry Substack disclosure, Dec 14, 2026",
-      "note": "New Dec 14. Luggage.",
+      "note": "New Dec 14. Luggage. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -349,10 +349,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "Burry Substack disclosure, Dec 14, 2026",
-      "note": "Hot-pot restaurant chain. Added Dec 14.",
+      "note": "Hot-pot restaurant chain. Added Dec 14. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -363,10 +363,10 @@
       "sector": "Technology",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "TTM Financial + Cointime, Dec 22, 2026",
-      "note": "Japanese long, named Dec 22. Size not disclosed.",
+      "note": "Japanese long, named Dec 22. Size not disclosed. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://ttm.financial/m/news/1137215991"
     },
     {
@@ -377,10 +377,10 @@
       "sector": "Financials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "TTM Financial + Cointime, Dec 22, 2026",
-      "note": "Japanese long, named Dec 22. Size not disclosed.",
+      "note": "Japanese long, named Dec 22. Size not disclosed. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://ttm.financial/m/news/1137215991"
     },
     {
@@ -391,10 +391,10 @@
       "sector": "Healthcare",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
       "source": "TTM Financial + Cointime, Dec 22, 2026",
-      "note": "Japanese long, named Dec 22. Size not disclosed.",
+      "note": "Japanese long, named Dec 22. Size not disclosed. Dec 23 Portpourri: smaller international basket; he has recently added to most of the basket (from2028 summary). No size disclosed.",
       "sourceUrl": "https://ttm.financial/m/news/1137215991"
     },
     {
@@ -679,18 +679,19 @@
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
-      "ticker": "LVMH",
+      "ticker": "MC.PA",
       "company": "LVMH",
-      "direction": "Watch",
+      "direction": "Long",
       "country": "France",
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
-      "source": "Stocktwits report of Substack subscriber chat, Dec 16, 2026 — single-source",
-      "note": "Tempted in the mid-€300s; no entry.",
-      "sourceUrl": "https://michaeljburry.substack.com"
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported Stocktwits Dec 23, 2026 + from2028 tracker summary Dec 24, 2026",
+      "note": "Held as smaller international-basket long in Dec 23 Portpourri; recently added to most of basket. Contrasts Dec 16 chat: tempted mid-€300s, no entry reported then — entry date/price/size not disclosed. Self-disclosed, no filing.",
+      "sourceUrl": "https://stocktwits.com/news-articles/markets/equity/big-short-investor-michael-burry-goes-long-avgo-after-quick-nvda-exit-says-broadcom-is-a-natural-winner-as-nvidia-reign-fades/cNdK6QjRa7c",
+      "tradingView": "EURONEXT:MC"
     },
     {
       "ticker": "NVDA",
@@ -750,18 +751,19 @@
       "tradingView": "HKEX:1211"
     },
     {
-      "ticker": "Xiaomi",
+      "ticker": "1810.HK",
       "company": "Xiaomi",
-      "direction": "Closed",
+      "direction": "Long",
       "country": "China",
       "sector": "Technology",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Smaller international basket · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosure, Dec 13–14, 2026",
-      "note": "Closed; not held.",
-      "sourceUrl": "https://michaeljburry.substack.com"
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported Stocktwits Dec 23, 2026 + from2028 tracker summary Dec 24, 2026",
+      "note": "Held as smaller international-basket long in Dec 23 Portpourri; recently added to most of basket. Contrasts Dec 13-14: sold entire position, watch for teens (IV15 HK$19.04) — re-entry date/price/size not disclosed. Self-disclosed, no filing.",
+      "sourceUrl": "https://stocktwits.com/news-articles/markets/equity/big-short-investor-michael-burry-goes-long-avgo-after-quick-nvda-exit-says-broadcom-is-a-natural-winner-as-nvidia-reign-fades/cNdK6QjRa7c",
+      "tradingView": "HKEX:1810"
     },
     {
       "ticker": "BABA",
@@ -846,6 +848,21 @@
       "source": "Burry Substack, Dec 22, 2026",
       "note": "ETF puts closed.",
       "sourceUrl": "https://michaeljburry.substack.com"
+    },
+    {
+      "ticker": "RMS.PA",
+      "company": "Hermès",
+      "direction": "Long",
+      "country": "France",
+      "sector": "Consumer",
+      "type": "Common",
+      "quantity": null,
+      "weight": "Smaller international basket · Dec 23",
+      "disclosedFigure": null,
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported Stocktwits Dec 23, 2026 + from2028 tracker summary Dec 24, 2026",
+      "sourceUrl": "https://stocktwits.com/news-articles/markets/equity/big-short-investor-michael-burry-goes-long-avgo-after-quick-nvda-exit-says-broadcom-is-a-natural-winner-as-nvidia-reign-fades/cNdK6QjRa7c",
+      "tradingView": "EURONEXT:RMS",
+      "note": "Held as smaller international-basket long in Dec 23 Portpourri; recently added to most of basket. Contrasts Dec 16 chat: ~€1,000 interesting, no entry reported then — entry date/price/size not disclosed. Self-disclosed, no filing."
     }
   ],
   "warnings": [
@@ -964,6 +981,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Dec 23 Portpourri international basket detail (missed in Dec 23 pings): LVMH (MC.PA), Hermès (RMS.PA) and Xiaomi (1810.HK) listed as held smaller longs, recently added to most of basket — vs Dec 14 Xiaomi sold/watch and Dec 16 LVMH/Hermès no entry; entry dates/sizes undisclosed. Basket also Samsonite, JD Logistics, Meituan, Haidilao, Azoom, Medley, Integral, Barratt Redrow. FNMA/FMCC + junior preferreds = large combined long.",
+      "source": "Stocktwits, Dec 23, 2026; from2028 tracker, Dec 24, 2026; Burry Substack Portpourri, Dec 23, 2026"
+    },
     {
       "date": "2026-12-24",
       "text": "Barratt Redrow (BTRW.L) sizing refinement: 'I own the common stock at a smaller size'; company 'buying back shares aggressively', 0.6x tangible book value, Britain 'dramatically short on housing' (Reuters + Bloomberg, Dec 24, quoting Dec 23 Portpourri). No exact size disclosed. No new trade.",
