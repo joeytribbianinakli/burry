@@ -1,7 +1,7 @@
 {
   "snapshotDate": "2026-12-23",
   "updatedAt": "2026-12-23",
-  "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO long; second new position not yet named in secondary reporting). Weight bands: Burry, Dec 7. Null = not disclosed.",
+  "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO + Barratt Redrow longs; Dec 23 largest/second-tier full-long tiers via Stocktwits). Weight bands: Burry, Dec 7. Null = not disclosed.",
   "cash": "10–15%",
   "cashNote": "Cash (early Dec, last stated)",
   "positions": [
@@ -13,10 +13,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": "8–20%+ · Largest · Nov 25",
+      "weight": "Largest full long · Dec 23 (was: 8–20%+ · Largest · Nov 25)",
       "disclosedFigure": "8–20%+ · Largest · Nov 25",
-      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026",
-      "note": "E-commerce / fintech. Added Dec 21.",
+      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "E-commerce / fintech. Added Dec 21. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -27,10 +27,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": "8–20%+ · Largest · Nov 25",
+      "weight": "Second-tier smaller full long · Dec 23 (was: 8–20%+ · Largest · Nov 25)",
       "disclosedFigure": "8–20%+ · Largest · Nov 25",
-      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026",
-      "note": "Online furniture retail.",
+      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Online furniture retail. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -41,10 +41,10 @@
       "sector": "Technology",
       "type": "Common",
       "quantity": null,
-      "weight": "3–6% · Top-4 · Dec 9",
+      "weight": "Largest full long · Dec 23 (was: 3–6% · Top-4 · Dec 9)",
       "disclosedFigure": "3–6% · Top-4 · Dec 9",
-      "source": "Burry Substack, Dec 7 (band) & Dec 8–9, 2026",
-      "note": "Added Dec 16.",
+      "source": "Burry Substack, Dec 7 (band) & Dec 8–9, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Added Dec 16. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -55,10 +55,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosures, Dec 9 & 16, 2026",
-      "note": "New full long Dec 9; added Dec 16. Online travel.",
+      "source": "Burry Substack disclosures, Dec 9 & 16, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "New full long Dec 9; added Dec 16. Online travel. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -69,10 +69,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": "3–6% · Top · Dec 22",
+      "weight": "Largest full long · Dec 23 (was: 3–6% · Top · Dec 22)",
       "disclosedFigure": "3–6% · Top · Dec 22",
-      "source": "Burry Substack, Dec 7 (band) & Dec 22, 2026",
-      "note": "Footwear. Added Dec 16, 21, 22.",
+      "source": "Burry Substack, Dec 7 (band) & Dec 22, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Footwear. Added Dec 16, 21, 22. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -83,10 +83,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": "3–6% · Dec 7",
+      "weight": "Largest full long · Dec 23 (was: 3–6% · Dec 7)",
       "disclosedFigure": "3–6% · Dec 7",
-      "source": "Burry Substack, Dec 7 (band) & Dec 16–22, 2026",
-      "note": "Athletic apparel. Added Dec 16, 21 & 22.",
+      "source": "Burry Substack, Dec 7 (band) & Dec 16–22, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Athletic apparel. Added Dec 16, 21 & 22. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -97,10 +97,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": "3–6% · Dec 7",
+      "weight": "Largest full long · Dec 23 (was: 3–6% · Dec 7)",
       "disclosedFigure": "3–6% · Dec 7",
-      "source": "Burry Substack, Dec 7 (band) & Dec 16, 2026",
-      "note": "Footwear (UGG, Hoka). Added Dec 16.",
+      "source": "Burry Substack, Dec 7 (band) & Dec 16, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Footwear (UGG, Hoka). Added Dec 16. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -111,10 +111,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosures, Dec 16 & 21, 2026",
-      "note": "Added Dec 16 & 21.",
+      "source": "Burry Substack disclosures, Dec 16 & 21, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Added Dec 16 & 21. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -125,10 +125,10 @@
       "sector": "Financials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Largest full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Stocktwits report of Substack post, Dec 22, 2026 — single-source, unverified",
-      "note": "Bought more Dec 22 — single-source, unverified.",
+      "source": "Stocktwits report of Substack post, Dec 22, 2026 — single-source, unverified; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Bought more Dec 22 — single-source, unverified. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -139,10 +139,10 @@
       "sector": "Financials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosure, Dec 21, 2026",
-      "note": "Payments / bank tech. Added Dec 21.",
+      "source": "Burry Substack disclosure, Dec 21, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Payments / bank tech. Added Dec 21. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -153,10 +153,10 @@
       "sector": "Financials",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosure, Dec 8, 2026",
-      "note": "New Dec 8. Student loans.",
+      "source": "Burry Substack disclosure, Dec 8, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "New Dec 8. Student loans. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -167,10 +167,10 @@
       "sector": "Technology",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Largest full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosure, Dec 8, 2026",
-      "note": "New Dec 8. Tax / accounting software.",
+      "source": "Burry Substack disclosure, Dec 8, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "New Dec 8. Tax / accounting software. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -181,10 +181,10 @@
       "sector": "Healthcare",
       "type": "Common",
       "quantity": null,
-      "weight": "3–6% · Dec 7",
+      "weight": "Largest full long · Dec 23 (was: 3–6% · Dec 7)",
       "disclosedFigure": "3–6% · Dec 7",
-      "source": "Burry Substack, Dec 7 (band), 2026",
-      "note": "Managed care / Medicaid insurer.",
+      "source": "Burry Substack, Dec 7 (band), 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Managed care / Medicaid insurer. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -195,10 +195,10 @@
       "sector": "Healthcare",
       "type": "Common + calls",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack, Dec 22, 2026",
-      "note": "Animal health. Shares plus call options.",
+      "source": "Burry Substack, Dec 22, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Animal health. Shares plus call options. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -209,10 +209,10 @@
       "sector": "Consumer",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Second-tier smaller full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack disclosure, Dec 16, 2026",
-      "note": "Natural / organic grocer. Added Dec 16.",
+      "source": "Burry Substack disclosure, Dec 16, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Natural / organic grocer. Added Dec 16. Dec 23 tier: second-tier smaller full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -279,10 +279,10 @@
       "sector": "Consumer",
       "type": "Common + calls",
       "quantity": null,
-      "weight": "8–20%+ · Largest · Nov 25",
+      "weight": "Largest full long · Dec 23 (was: 8–20%+ · Largest · Nov 25)",
       "disclosedFigure": "IV15 $26.12",
-      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026",
-      "note": "Shares + calls to 2029. Added Dec 14, 22.",
+      "source": "Burry Substack, Dec 7 (band) & Nov 25, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Shares + calls to 2029. Added Dec 14, 22. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -293,10 +293,10 @@
       "sector": "Communication",
       "type": "Common",
       "quantity": null,
-      "weight": null,
+      "weight": "Largest full long · Dec 23",
       "disclosedFigure": null,
-      "source": "Burry Substack, Dec 22, 2026",
-      "note": "Social, gaming & fintech giant.",
+      "source": "Burry Substack, Dec 22, 2026; Stocktwits Dec 23, 2026 (tier)",
+      "note": "Social, gaming & fintech giant. Dec 23 tier: largest full long (Stocktwits Dec 23, 2026, reporting Portpourri Dec 23; order within tier unknown).",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -405,10 +405,26 @@
       "sector": "Technology",
       "type": "Common + LEAP calls",
       "quantity": null,
+      "weight": "Second-tier smaller full long · Dec 23",
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + Stocktwits, Dec 23, 2026",
+      "note": "NEW long Dec 23: common shares + long-dated LEAP calls, 'in decent size, not yet a full position' (Stocktwits Dec 23) — yet listed in second tier of smaller full positions in same report; discrepancy flagged, not resolved. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase'; not cheap on trailing ratios, likely single-digit multiples several years out. No size, strike or expiry disclosed. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing.",
+      "sourceUrl": "https://michaeljburry.substack.com/p/portpourri-december-23-2026",
+      "disclosedFigure": null
+    },
+    {
+      "ticker": "BTRW.L",
+      "company": "Barratt Redrow",
+      "direction": "Long",
+      "country": "United Kingdom",
+      "sector": "Consumer",
+      "type": "Common",
+      "quantity": null,
       "weight": null,
-      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + TechFlow/@burrytracker, Dec 23, 2026",
-      "note": "NEW long Dec 23: common shares + long-dated LEAP calls. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase.' No size, strike or expiry disclosed. Post said two new positions today, one surprising; second new position not yet named in secondary reporting as of Dec 23 16:44 ET check. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing.",
-      "sourceUrl": "https://michaeljburry.substack.com/p/portpourri-december-23-2026"
+      "disclosedFigure": null,
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); named by AIStockWire Dec 23, 2026 — single-source so far, no second report found Dec 23 22:44 ET check",
+      "note": "NEW long Dec 23 — the second new position in Portpourri, unnamed in reporting at 16:44 ET check, now named. Largest UK homebuilder; expects benefit from UK housing shortage; shares trade about 40% below tangible net asset value (AIStockWire). No size disclosed. Self-disclosed, no filing.",
+      "sourceUrl": "https://aistockwire.com/funds/scion",
+      "tradingView": "LSE:BTRW"
     },
     {
       "ticker": "PLTR",
@@ -948,6 +964,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Second new position named: NEW long Barratt Redrow (BTRW.L, London), UK's largest homebuilder, ~40% below tangible NAV, housing-shortage beneficiary (AIStockWire, single-source so far). AVGO 'decent size, not yet a full position'. Dec 23 tiers — largest full longs: BIRK, JD, MELI, DECK, PYPL, INTU, ADBE, Tencent, MOH, LULU; second tier: SLM, BKNG, BBW, FISV, TPW, ZTS, SFM, AVGO (Stocktwits).",
+      "source": "Burry Substack Portpourri, Dec 23, 2026; AIStockWire + Stocktwits, Dec 23, 2026"
+    },
     {
       "date": "2026-12-23",
       "text": "NEW long Broadcom (AVGO): common shares + LEAP calls — \"a natural winner as Nvidia's reign fades\", \"entering a revenue hypergrowth phase.\" No size/strike/expiry disclosed. Post flagged two new positions today; second not yet named in secondary reporting.",
