@@ -1,6 +1,6 @@
 {
   "snapshotDate": "2026-12-23",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO + Barratt Redrow longs; Dec 23 largest/second-tier full-long tiers via Stocktwits). Weight bands: Burry, Dec 7. Null = not disclosed.",
   "cash": "10–15%",
   "cashNote": "Cash (early Dec, last stated)",
@@ -421,9 +421,9 @@
       "quantity": null,
       "weight": null,
       "disclosedFigure": null,
-      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); named by AIStockWire Dec 23, 2026 — single-source so far, no second report found Dec 23 22:44 ET check",
-      "note": "NEW long Dec 23 — the second new position in Portpourri, unnamed in reporting at 16:44 ET check, now named. Largest UK homebuilder; expects benefit from UK housing shortage; shares trade about 40% below tangible net asset value (AIStockWire). No size disclosed. Self-disclosed, no filing.",
-      "sourceUrl": "https://aistockwire.com/funds/scion",
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); named by AIStockWire Dec 23, 2026; corroborated by Seeking Alpha Dec 24, 2026",
+      "note": "NEW long Dec 23 — the second new position in Portpourri, unnamed in reporting at 16:44 ET check, now named. Largest UK homebuilder; expects benefit from UK housing shortage; shares trade about 40% below tangible net asset value (AIStockWire; Seeking Alpha Dec 24). No size disclosed. Self-disclosed, no filing.",
+      "sourceUrl": "https://seekingalpha.com/news/4686535-michael-burry-calls-broadcom-natural-winner-as-nvidias-ai-dominance-fades",
       "tradingView": "LSE:BTRW"
     },
     {
@@ -964,6 +964,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Barratt Redrow (BTRW.L) new long corroborated by Seeking Alpha Dec 24 (UK housing shortage, ~40% discount to tangible NAV) — no longer single-source. No new trade.",
+      "source": "Seeking Alpha, Dec 24, 2026; Burry Substack Portpourri, Dec 23, 2026"
+    },
     {
       "date": "2026-12-23",
       "text": "Second new position named: NEW long Barratt Redrow (BTRW.L, London), UK's largest homebuilder, ~40% below tangible NAV, housing-shortage beneficiary (AIStockWire, single-source so far). AVGO 'decent size, not yet a full position'. Dec 23 tiers — largest full longs: BIRK, JD, MELI, DECK, PYPL, INTU, ADBE, Tencent, MOH, LULU; second tier: SLM, BKNG, BBW, FISV, TPW, ZTS, SFM, AVGO (Stocktwits).",
