@@ -1,6 +1,6 @@
 {
-  "snapshotDate": "2026-12-23",
-  "updatedAt": "2026-12-24",
+  "snapshotDate": "2026-12-25",
+  "updatedAt": "2026-12-25",
   "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO + Barratt Redrow longs; Dec 23 largest/second-tier full-long tiers via Stocktwits). Weight bands: Burry, Dec 7. Null = not disclosed.",
   "cash": "10–15%",
   "cashNote": "Cash (early Dec, last stated)",
@@ -981,6 +981,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "New Substack post Dec 25 14:26 ET: 'Short Thoughts: Netflix, and about Broadcom' — All-Map & Master Ranking places Netflix, Uber and Broadcom. Free preview: Netflix maturing (>325m memberships end-2025, ~40% penetrated, growth skewing to price/ARM + ads, competition fully arrived, stock back to 2021 level, operating-margin rise flagged), then paywall. No new trade, direction or size for NFLX/UBER/AVGO confirmed in free preview or secondary reporting yet; no rows added. Prior NFLX interest was high-$30s (Nov 18 chat), no position reported.",
+      "source": "Burry Substack, Dec 25, 2026 (free preview read directly)"
+    },
     {
       "date": "2026-12-24",
       "text": "Dec 23 Portpourri international basket detail (missed in Dec 23 pings): LVMH (MC.PA), Hermès (RMS.PA) and Xiaomi (1810.HK) listed as held smaller longs, recently added to most of basket — vs Dec 14 Xiaomi sold/watch and Dec 16 LVMH/Hermès no entry; entry dates/sizes undisclosed. Basket also Samsonite, JD Logistics, Meituan, Haidilao, Azoom, Medley, Integral, Barratt Redrow. FNMA/FMCC + junior preferreds = large combined long.",
