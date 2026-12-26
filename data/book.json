@@ -1,7 +1,7 @@
 {
-  "snapshotDate": "2026-12-25",
-  "updatedAt": "2026-12-25",
-  "sourceNote": "Burry Substack disclosures to Dec 23, 2026 (Portpourri: new AVGO + Barratt Redrow longs; Dec 23 largest/second-tier full-long tiers via Stocktwits). Weight bands: Burry, Dec 7. Null = not disclosed.",
+  "snapshotDate": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "sourceNote": "Burry Substack disclosures to Dec 25, 2026 (Short Thoughts: Netflix No.14 Master Ranking, cautious, 'big dumb deal' NBCUniversal worry; AVGO bullish/'buy for me' reiterated, no new trade/size; Uber ranking still undisclosed in reporting). Dec 23 Portpourri tiers via Stocktwits. Weight bands: Burry, Dec 7. Null = not disclosed.",
   "cash": "10–15%",
   "cashNote": "Cash (early Dec, last stated)",
   "positions": [
@@ -406,8 +406,8 @@
       "type": "Common + LEAP calls",
       "quantity": null,
       "weight": "Second-tier smaller full long · Dec 23",
-      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + Stocktwits, Dec 23, 2026",
-      "note": "NEW long Dec 23: common shares + long-dated LEAP calls, 'in decent size, not yet a full position' (Stocktwits Dec 23) — yet listed in second tier of smaller full positions in same report; discrepancy flagged, not resolved. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase'; not cheap on trailing ratios, likely single-digit multiples several years out. No size, strike or expiry disclosed. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing.",
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + Stocktwits, Dec 23, 2026; Burry Substack Short Thoughts, Dec 25, 2026, reported Stocktwits Dec 26, 2026",
+      "note": "NEW long Dec 23: common shares + long-dated LEAP calls, 'in decent size, not yet a full position' (Stocktwits Dec 23) — yet listed in second tier of smaller full positions in same report; discrepancy flagged, not resolved. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase'; not cheap on trailing ratios, likely single-digit multiples several years out. No size, strike or expiry disclosed. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing. Dec 25 Short Thoughts (reported Stocktwits Dec 26 02:19 ET): view changed as Nvidia troubles come to light; weaker Nvidia good for Broadcom/custom silicon (~50% of latest quarter) and Google TPUs, near-term hypergrowth more likely, 'This makes it a buy for me.' No new add/size disclosed. Anthropic financing via AVGO convertible notes up to $42B noted; Google/Amazon/Broadcom backing makes him less concerned re Anthropic.",
       "sourceUrl": "https://michaeljburry.substack.com/p/portpourri-december-23-2026",
       "disclosedFigure": null
     },
@@ -981,6 +981,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Dec 25 Short Thoughts detail surfaced (Stocktwits Dec 26 02:19 ET): Netflix No.14 in Master Ranking, cautious on valuation/earnings; ~2/3 of 13.5pp operating-margin expansion since 2022 from lower content amortization; worries Netflix does a 'big dumb deal' (possible Comcast NBCUniversal assets: studios, parks, broadcast, Peacock, Sky) as penetration hits diminishing returns, reversing margin gains vs buybacks. No NFLX position/trade reported. AVGO: bullish again, 'buy for me' as weaker Nvidia aids custom silicon/Google TPUs; no new add/size. Uber ranking still not in reporting. No new rows.",
+      "source": "Stocktwits, Dec 26, 2026 (02:19 ET), reporting Burry Substack Dec 25, 2026; Averytin summary of same Stocktwits report"
+    },
     {
       "date": "2026-12-25",
       "text": "New Substack post Dec 25 14:26 ET: 'Short Thoughts: Netflix, and about Broadcom' — All-Map & Master Ranking places Netflix, Uber and Broadcom. Free preview: Netflix maturing (>325m memberships end-2025, ~40% penetrated, growth skewing to price/ARM + ads, competition fully arrived, stock back to 2021 level, operating-margin rise flagged), then paywall. No new trade, direction or size for NFLX/UBER/AVGO confirmed in free preview or secondary reporting yet; no rows added. Prior NFLX interest was high-$30s (Nov 18 chat), no position reported.",
