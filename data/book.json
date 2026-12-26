@@ -406,8 +406,8 @@
       "type": "Common + LEAP calls",
       "quantity": null,
       "weight": "Second-tier smaller full long · Dec 23",
-      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + Stocktwits, Dec 23, 2026; Burry Substack Short Thoughts, Dec 25, 2026, reported Stocktwits Dec 26, 2026",
-      "note": "NEW long Dec 23: common shares + long-dated LEAP calls, 'in decent size, not yet a full position' (Stocktwits Dec 23) — yet listed in second tier of smaller full positions in same report; discrepancy flagged, not resolved. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase'; not cheap on trailing ratios, likely single-digit multiples several years out. No size, strike or expiry disclosed. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing. Dec 25 Short Thoughts (reported Stocktwits Dec 26 02:19 ET): view changed as Nvidia troubles come to light; weaker Nvidia good for Broadcom/custom silicon (~50% of latest quarter) and Google TPUs, near-term hypergrowth more likely, 'This makes it a buy for me.' No new add/size disclosed. Anthropic financing via AVGO convertible notes up to $42B noted; Google/Amazon/Broadcom backing makes him less concerned re Anthropic.",
+      "source": "Burry Substack Portpourri, Dec 23, 2026 (paywalled); reported AIStockWire + Stocktwits, Dec 23, 2026; Burry Substack Short Thoughts, Dec 25, 2026, reported Stocktwits Dec 26, 2026; from2028 tracker summary Dec 26, 2026 (single-source for IV15 figures)",
+      "note": "NEW long Dec 23: common shares + long-dated LEAP calls, 'in decent size, not yet a full position' (Stocktwits Dec 23) — yet listed in second tier of smaller full positions in same report; discrepancy flagged, not resolved. 'A natural winner as Nvidia's reign fades'; 'entering a revenue hypergrowth phase'; not cheap on trailing ratios, likely single-digit multiples several years out. No size, strike or expiry disclosed. AVGO closed Dec 23 $399.65, +2.8% (AIStockWire). Self-disclosed, no filing. Dec 25 Short Thoughts (reported Stocktwits Dec 26 02:19 ET): view changed as Nvidia troubles come to light; weaker Nvidia good for Broadcom/custom silicon (~50% of latest quarter) and Google TPUs, near-term hypergrowth more likely, 'This makes it a buy for me.' No new add/size disclosed. Anthropic financing via AVGO convertible notes up to $42B noted; Google/Amazon/Broadcom backing makes him less concerned re Anthropic. Dec 25 detail surfaced Dec 26 (from2028 tracker summary of paywalled post, single-source for these figures): hypergrowth stage roughly doubles IV15 to $261.63; at 1.53x IV15 priced to return ~13%/yr over 15 years, hence a buy; Anthropic is Broadcom's second-largest customer. No new add/size.",
       "sourceUrl": "https://michaeljburry.substack.com/p/portpourri-december-23-2026",
       "disclosedFigure": null
     },
@@ -817,8 +817,8 @@
       "quantity": null,
       "weight": null,
       "disclosedFigure": null,
-      "source": "Burry Substack, Dec 22, 2026",
-      "note": "Closed.",
+      "source": "AIStockWire tracker, Dec 2026; Burry Substack Nov 16, 2026 via Stocktwits; from2028 summary Dec 26, 2026 (conflicting)",
+      "note": "Closed as of Nov 30 per AIStockWire tracker (exit date undisclosed); held since COVID, Nov 16 donating a significant portion, 'akin to a sell'. DISCREPANCY Dec 26: from2028 summary of Dec 25 post says he still holds Alphabet from COVID lows as one of his largest positions, not added since, too expensive to buy now. Unresolved — direction kept Closed pending corroboration.",
       "sourceUrl": "https://michaeljburry.substack.com"
     },
     {
@@ -863,6 +863,20 @@
       "sourceUrl": "https://stocktwits.com/news-articles/markets/equity/big-short-investor-michael-burry-goes-long-avgo-after-quick-nvda-exit-says-broadcom-is-a-natural-winner-as-nvidia-reign-fades/cNdK6QjRa7c",
       "tradingView": "EURONEXT:RMS",
       "note": "Held as smaller international-basket long in Dec 23 Portpourri; recently added to most of basket. Contrasts Dec 16 chat: ~€1,000 interesting, no entry reported then — entry date/price/size not disclosed. Self-disclosed, no filing."
+    },
+    {
+      "ticker": "NFLX",
+      "company": "Netflix",
+      "direction": "Watch",
+      "country": "United States",
+      "sector": "Communication",
+      "type": "Watch — no position reported",
+      "quantity": null,
+      "weight": null,
+      "disclosedFigure": "Entry interest low-to-mid $40s (Dec 25); No.14 Master Ranking",
+      "source": "Burry Substack Short Thoughts, Dec 25, 2026 (paywalled); from2028 tracker summary Dec 26, 2026 + Blossom Social Dec 25, 2026 (mid-$40s); Stocktwits Dec 26, 2026 (No.14, big dumb deal)",
+      "note": "No position/trade reported. No.14 Master Ranking but not a fat pitch on All Map; wants low-to-mid $40s (up from high-$30s Nov 18 chat), will watch results over next year. 'Castle' (perhaps 'Chapel'), IV15 well below price. ~2/3 of 13.5pp operating-margin gain since 2022 from lower content amortization; content cash spend rising. Fears 'big dumb deal' e.g. NBCUniversal (~$60B Morningstar est. if Comcast spins it with Sky in 2027) vs buybacks returning 10.8%/yr on his figures; 93% of earnings retained as owners' earnings LTM. Longer piece promised on this and Uber; Uber ranking not yet in reporting.",
+      "sourceUrl": "https://michaeljburry.substack.com/p/short-thoughts-netflix-and-about"
     }
   ],
   "warnings": [
@@ -981,6 +995,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Dec 25 Short Thoughts further detail surfaced Dec 26 (from2028 summary, single-source for figures; Blossom corroborates mid-$40s): NFLX No.14 but not a fat pitch, entry interest raised to low-to-mid $40s from high-$30s in Nov, no position; NBCUniversal ~$60B risk vs 10.8%/yr buyback return. AVGO IV15 roughly doubled to $261.63, 1.53x IV15 = ~13%/yr over 15y, buy; Anthropic 2nd-largest customer; no new add/size. Longer pieces promised on Netflix/Broadcom and Uber — Uber ranking still not reported. GOOG discrepancy flagged: from2028 says legacy Alphabet still held among largest vs AIStockWire/book closed as of Nov 30; unresolved, row kept Closed. NFLX Watch row added.",
+      "source": "from2028 tracker summary Dec 26, 2026; Blossom Social Dec 25, 2026; Stocktwits Dec 26, 2026; AIStockWire tracker Dec 2026"
+    },
     {
       "date": "2026-12-26",
       "text": "Dec 25 Short Thoughts detail surfaced (Stocktwits Dec 26 02:19 ET): Netflix No.14 in Master Ranking, cautious on valuation/earnings; ~2/3 of 13.5pp operating-margin expansion since 2022 from lower content amortization; worries Netflix does a 'big dumb deal' (possible Comcast NBCUniversal assets: studios, parks, broadcast, Peacock, Sky) as penetration hits diminishing returns, reversing margin gains vs buybacks. No NFLX position/trade reported. AVGO: bullish again, 'buy for me' as weaker Nvidia aids custom silicon/Google TPUs; no new add/size. Uber ranking still not in reporting. No new rows.",
